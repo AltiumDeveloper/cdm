@@ -1,0 +1,23 @@
+# Example for a valid touch configuration: three buttons sensed with self capacitance and a slider sensed with
+# mutual capacitance (values are illustrative)
+---
+id: grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:touch-configuration/5b7e9c1a-3d2f-4e6a-8b0c-9d1e2f3a4b5c
+presetNumber: 1
+locked: false
+touchInterfaces:
+  - {id: button1, type: button, pins: [{pinNumber: TS01, resistance: 560}]}
+  - {id: button2, type: button, pins: [{pinNumber: TS02, resistance: 560}]}
+  - {id: button3, type: button, pins: [{pinNumber: TS03, resistance: 560}]}
+  - id: slider
+    type: slider
+    pins:
+      - {pinNumber: TS04, resistance: 560}
+      - {pinNumber: TS05, resistance: 560}
+      - {pinNumber: TS06, resistance: 560}
+groupConfigurations:
+  - {id: group1, touchInterfaces: [button1, button2, button3], sensingMethod: Self, enable1: true, enable2: false}
+  - {id: group2, touchInterfaces: [slider], sensingMethod: Mutual, enable1: true, enable2: true}
+tuningResults:
+  - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:touch-tuning-result/0e4a6c8b-2d1f-4a3b-9c5d-7e8f9a0b1c2d
+monitoringLogs:
+  - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:touch-monitoring-log/6f2b4d8e-1a3c-4b5d-8e7f-0a1b2c3d4e5f
