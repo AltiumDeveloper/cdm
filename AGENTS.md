@@ -216,9 +216,9 @@ classes:
 
 ### 4.1 Class Names
 
-Pattern: `{subsetName}_{ClassName}`
+Pattern: `{prefix}_{ClassName}`
 
-- `subsetName`: camelCase (e.g., `system`, `deviceModel`, `design`)
+- `prefix`: the class prefix of the subset's schema file, which is the file's `default_prefix` (e.g., `des`, `lib`, `dm`), except in `system.yaml`, whose classes use `system`
 - `ClassName`: PascalCase (e.g., `FunctionalBlock`, `ESDDocument`)
 
 ```yaml
@@ -232,9 +232,9 @@ dm_Peripheral:
   in_subset: deviceModel
 
 # ❌ INVALID — wrong cases
-System_functionalBlock:    # subset not camelCase, class not PascalCase
+System_functionalBlock:    # prefix not lowercase, class not PascalCase
 system_functional_block:   # class name is snake_case, not PascalCase
-FunctionalBlock:           # missing subset prefix entirely
+FunctionalBlock:           # missing prefix entirely
 ```
 
 ### 4.2 Slot Names
@@ -243,9 +243,9 @@ CDM uses two valid slot naming patterns, depending on where the slot is defined 
 
 #### Class-specific slots (defined under `attributes:` in a class)
 
-Pattern: `{subsetName}_{ClassName}_{fieldName}`
+Pattern: `{prefix}_{ClassName}_{fieldName}`
 
-- `subsetName`: camelCase (matches the owning subset)
+- `prefix`: the class prefix of the owning class (Section 4.1)
 - `ClassName`: PascalCase (matches the class that owns the slot)
 - `fieldName`: camelCase
 
@@ -269,9 +269,9 @@ system_functionalBlocks:               # missing class name component
 
 #### Shared slots (defined in top-level `slots:` section)
 
-Pattern: `{subsetName}_{slotName}`
+Pattern: `{prefix}_{slotName}`
 
-- `subsetName`: camelCase (matches the bounded context that owns the slot)
+- `prefix`: the class prefix of the bounded context that owns the slot (Section 4.1)
 - `slotName`: camelCase or underscore-separated words
 
 Use this pattern for slots that are **reused by multiple classes** across the schema. Common cross-context slots like `core_id`, `core_name`, and `core_localId` belong here. Domain-shared slots like `pro_bom_issues` (used by `pro_Bom`, `pro_BomItem`, `pro_BomItemElement`) also use this pattern.
@@ -562,7 +562,8 @@ Follow these steps for any schema addition or modification:
    ```
    Regenerates all downstream artifacts: Python dataclasses, Pydantic models, JSON Schema,
    OWL/Turtle, SHACL, GraphQL, TypeScript, Java, Protobuf, SQL DDL, JSON-LD context, prefix map.
-   Commit generated artifacts alongside schema changes.
+   The generated artifacts are git-ignored; don't commit them. The pull request holds the schema YAML,
+   any example instances and the CHANGELOG entry.
 
 5. **Add example YAML** to `src/data/examples/valid/`
    Provide at least one valid instance YAML for each new class. Optionally add an invalid

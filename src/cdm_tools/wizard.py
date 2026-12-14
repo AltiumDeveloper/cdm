@@ -15,7 +15,7 @@ from typing import Optional
 
 import yaml
 
-from cdm_tools.conventions import CLASS_NAME_RE, SLOT_NAME_RE
+from cdm_tools.conventions import CLASS_NAME_RE, GRID_RE, SLOT_NAME_RE
 
 ROOT_SCHEMA = (
     Path(__file__).parents[2]
@@ -37,7 +37,7 @@ SUBSET_GRID_PREFIX: dict[str, str] = {
     "insights": "grid:workspace:{workspace-id}:insights",
     "library": "grid:workspace:{workspace-id}:library",
     "ota": "grid:workspace:{workspace-id}:ota",
-    "platform": "grid:workspace:{workspace-id}:team",
+    "platform": "grid:workspace:{workspace-id}:platform",
     "procurement": "grid:workspace:{workspace-id}:procurement",
     "requirements": "grid:workspace:{workspace-id}:requirements",
     "software": "grid:workspace:{workspace-id}:software",
@@ -47,21 +47,30 @@ SUBSET_GRID_PREFIX: dict[str, str] = {
 }
 
 SUBSET_URI_PREFIX: dict[str, str] = {
-    "collaboration": "collab",
-    "configuration": "cfg",
-    "customization": "custom",
+    "collaboration": "col",
+    "configuration": "con",
+    "customization": "cus",
     "design": "des",
     "deviceModel": "dm",
     "insights": "ins",
     "library": "lib",
     "ota": "ota",
-    "platform": "plat",
+    "platform": "plt",
     "procurement": "pro",
     "requirements": "req",
-    "software": "sw",
+    "software": "sft",
     "supply": "sup",
     "system": "sys",
     "system-sdm": "sys",
+}
+
+# Class-name prefixes: the URI prefix, except in system.yaml, whose classes are named system_<Name>
+SUBSET_CLASS_PREFIX: dict[str, str] = {**SUBSET_URI_PREFIX, "system": "system", "system-sdm": "system"}
+
+# Parent classes the wizard offers (core.yaml)
+ENTITY_TYPES: dict[str, str] = {
+    "core_Artifact": "Artifact — persistent data object (created, stored, versioned, consumed)",
+    "core_Activity": "Activity — process/work object (uses inputs, produces outputs, orchestrates)",
 }
 
 # Interactive layer imports — only resolved when wizard runs in a TTY context
@@ -112,25 +121,28 @@ def generate_entity_yaml(
     title: str,
     description: str,
     slots: list[dict],
+    grid_template: Optional[str] = None,
 ) -> str:
     """
     Generate a paste-ready YAML block for a new CDM entity class (pure function, no I/O).
 
-    slots: list of dicts with keys: name (str), range (str), required (bool), multivalued (bool)
+    slots: list of dicts with keys: name (str), range (str), required (bool), multivalued (bool),
+    description (str). grid_template defaults to make_grid_template(subset, pascal_class).
     """
-    class_name = f"{subset}_{pascal_class}"
+    class_prefix = SUBSET_CLASS_PREFIX.get(subset, subset)
+    class_name = f"{class_prefix}_{pascal_class}"
     uri_prefix = SUBSET_URI_PREFIX.get(subset, subset[:3].lower())
-    grid_template = make_grid_template(subset, pascal_class)
+    grid_template = grid_template or make_grid_template(subset, pascal_class)
 
     # Build attributes dict (slot definitions under attributes:)
     attributes: dict = {}
     for slot in slots:
-        slot_name = f"{subset}_{pascal_class}_{slot['name']}"
+        slot_name = f"{class_prefix}_{pascal_class}_{slot['name']}"
         attributes[slot_name] = {
             "slot_uri": f"{uri_prefix}:{pascal_class}_{slot['name']}",
             "alias": slot["name"],
             "title": _camel_to_title(slot["name"]),
-            "description": f"The {slot['name']} of this {pascal_class}.",
+            "description": slot["description"],
             "range": slot["range"],
             "multivalued": bool(slot["multivalued"]),
             "required": bool(slot["required"]),
@@ -192,7 +204,7 @@ def validate_yaml(
                     rule_id="LINT-03",
                     file="<generated>",
                     line=0,
-                    message=f"Class name '{class_key}' does not follow {{subset}}_{{PascalCase}} convention.",
+                    message=f"Class name '{class_key}' does not follow {{prefix}}_{{PascalCase}} convention.",
                 )
             )
         for field in CLASS_REQUIRED_FIELDS:
@@ -270,28 +282,21 @@ def run_wizard() -> None:
     # WIZ-02: Entity type with domain explanation
     entity_type: str = questionary.select(
         "Entity type:",
-        choices=[
-            questionary.Choice(
-                "Artifact — persistent data object (created, stored, versioned, consumed)",
-                value="Artifact",
-            ),
-            questionary.Choice(
-                "Activity — process/work object (uses inputs, produces outputs, orchestrates)",
-                value="Activity",
-            ),
-        ],
+        choices=[questionary.Choice(label, value=value) for value, label in ENTITY_TYPES.items()],
     ).ask()
     if entity_type is None:
         _console.print("[yellow]Wizard cancelled.[/yellow]")
         return
 
     # WIZ-04: Class name — PascalCase component only; validated as compound name in real-time
+    class_prefix = SUBSET_CLASS_PREFIX.get(subset, subset)
+
     def validate_class_name(val: str) -> bool | str:
-        compound = f"{subset}_{val}"
+        compound = f"{class_prefix}_{val}"
         if not val:
             return "Class name cannot be empty."
         if not CLASS_NAME_RE.match(compound):
-            return f"'{compound}' is not valid. PascalCase required (e.g. FunctionalBlock). Full name will be: {subset}_<YourClass>"
+            return f"'{compound}' is not valid. PascalCase required (e.g. FunctionalBlock). Full name will be: {class_prefix}_<YourClass>"
         if compound in all_classes:
             return (
                 f"'{compound}' already exists in the schema. Choose a different name."
@@ -299,7 +304,7 @@ def run_wizard() -> None:
         return True
 
     pascal_class: str = questionary.text(
-        f"Class name (PascalCase, e.g. FunctionalBlock) — will become {subset}_<Name>:",
+        f"Class name (PascalCase, e.g. FunctionalBlock) — will become {class_prefix}_<Name>:",
         validate=validate_class_name,
     ).ask()
     if pascal_class is None:
@@ -333,14 +338,22 @@ def run_wizard() -> None:
         _console.print(f"\n[bold]Define slot {len(slots) + 1}[/bold]")
 
         slot_name: str = questionary.text(
-            f"Slot name (camelCase, e.g. portCount) — will become {subset}_{pascal_class}_<name>:",
+            f"Slot name (camelCase, e.g. portCount) — will become {class_prefix}_{pascal_class}_<name>:",
             validate=lambda v: (
                 True
-                if SLOT_NAME_RE.match(f"{subset}_{pascal_class}_{v}")
-                else f"'{subset}_{pascal_class}_{v}' is not valid. camelCase required (e.g. portCount)."
+                if SLOT_NAME_RE.match(f"{class_prefix}_{pascal_class}_{v}")
+                else f"'{class_prefix}_{pascal_class}_{v}' is not valid. camelCase required (e.g. portCount)."
             ),
         ).ask()
         if slot_name is None:
+            _console.print("[yellow]Wizard cancelled.[/yellow]")
+            return
+
+        slot_description: str = questionary.text(
+            "Slot description (what the field holds, in domain terms):",
+            validate=lambda v: True if v.strip() else "Description cannot be empty.",
+        ).ask()
+        if slot_description is None:
             _console.print("[yellow]Wizard cancelled.[/yellow]")
             return
 
@@ -369,6 +382,7 @@ def run_wizard() -> None:
                 "range": slot_range,
                 "required": required,
                 "multivalued": multivalued,
+                "description": slot_description,
             }
         )
 
@@ -377,7 +391,16 @@ def run_wizard() -> None:
             _console.print("[yellow]Wizard cancelled.[/yellow]")
             return
 
-    # WIZ-07: Generate GRID template (auto-filled from subset, D-05)
+    # WIZ-07: GRID template, prefilled from the subset (D-05); some subsets use several areas or contexts
+    grid_template: str = questionary.text(
+        "GRID template (check the area and context against other classes in the file):",
+        default=make_grid_template(subset, pascal_class),
+        validate=lambda v: True if GRID_RE.match(v) else "Not a GRID: grid:<area>:<tenant>:<context>:<resource-type>/{id}",
+    ).ask()
+    if grid_template is None:
+        _console.print("[yellow]Wizard cancelled.[/yellow]")
+        return
+
     # WIZ-08 / WIZ-09: Generate YAML, validate, then display with Rich
     _console.print("\n[cyan]Generating YAML...[/cyan]")
     yaml_output = generate_entity_yaml(
@@ -387,10 +410,11 @@ def run_wizard() -> None:
         title=title,
         description=description,
         slots=slots,
+        grid_template=grid_template,
     )
 
     # WIZ-09: Validate before displaying (D-07)
-    _console.print("[cyan]Running linkml-validate...[/cyan]")
+    _console.print("[cyan]Checking CDM naming and metadata conventions...[/cyan]")
     passed, errors = validate_yaml(yaml_output)
 
     if not passed:
@@ -422,7 +446,7 @@ def run_wizard() -> None:
         )
     else:
         _console.print(
-            "\n[yellow]The YAML above did not pass linkml-validate. Fix the issues reported before using it.[/yellow]"
+            "\n[yellow]The YAML above does not follow the CDM conventions. Fix the issues reported before using it.[/yellow]"
         )
 
 

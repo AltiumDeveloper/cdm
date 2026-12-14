@@ -4,7 +4,7 @@ Common Data Model
 
 ## Website
 
-[https://altium.github.io/common-data-model](https://altium.github.io/common-data-model)
+[https://docs.developer.altium.com/cdm](https://docs.developer.altium.com/cdm/)
 
 ## Repository Structure
 
@@ -49,10 +49,10 @@ poetry run cdm-wizard
 
 1. **Asks which subset** the new entity belongs to (tab-autocomplete from the live schema).
 2. **Asks the entity type** — `Artifact` (persistent data object) or `Activity` (process/work object) — with a plain-English explanation of each.
-3. **Asks for a PascalCase class name** and validates it in real-time against the naming rules (`{subset}_{PascalCase}`). Duplicate detection runs against the live schema so you can't accidentally shadow an existing class.
+3. **Asks for a PascalCase class name** and validates it in real-time against the naming rules (`{prefix}_{PascalCase}`, where the prefix is the one the subset's classes use, such as `req` for requirements). Duplicate detection runs against the live schema so you can't accidentally shadow an existing class.
 4. **Asks for title and description** (both required by the schema conventions).
-5. **Collects slot definitions** — name (camelCase), range, required flag, multivalued flag. You can add as many slots as needed.
-6. **Auto-generates the GRID annotation template** for the subset.
+5. **Collects slot definitions** — name (camelCase), description, range, required flag, multivalued flag. You can add as many slots as needed.
+6. **Proposes the GRID annotation template** for the subset. Check its area and context against the other classes in the file: some subsets use more than one.
 7. **Runs built-in convention checks** on the generated YAML structure and naming to catch common schema issues before you paste it into the schema files.
 8. **Displays the generated YAML** in a Rich-highlighted panel, along with the wizard's validation/check status.
 
@@ -62,7 +62,7 @@ A complete, paste-ready YAML block:
 
 ```yaml
 system_MyNewEntity:
-  is_a: Artifact
+  is_a: core_Artifact
   in_subset: system
   class_uri: sys:MyNewEntity
   title: My New Entity
@@ -75,7 +75,7 @@ system_MyNewEntity:
       slot_uri: sys:MyNewEntity_mySlot
       alias: mySlot
       title: my slot
-      description: The mySlot of this MyNewEntity.
+      description: What the slot holds, in domain terms.
       range: string
       multivalued: false
       required: true
@@ -102,7 +102,7 @@ poetry install
 2. **Use `make wizard`** to generate a correctly structured YAML block for any new entity  
 3. Paste the generated YAML into the appropriate schema file  
 4. Include recommended example instances  
-5. Run `make lint` and `make gen-project` to validate and regenerate artifacts  
+5. Run `make lint` and `make gen-project` to validate and regenerate artifacts (they are git-ignored, so the PR holds only YAML and the changelog)  
 6. Submit PR using Conventional Commits  
 
 ## Automated Agents
