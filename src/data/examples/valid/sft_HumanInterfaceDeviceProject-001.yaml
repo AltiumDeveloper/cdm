@@ -1,0 +1,7 @@
+# Example for a valid human interface device project in a solution, with one touch configuration
+---
+id: grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:human-interface-device-project/2c4e6a8b-0d1f-4b3a-9c5e-7f8a9b0c1d2e
+partOfSolution:
+  - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:platform:solution/9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
+touchConfigurations:
+  - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:touch-configuration/5b7e9c1a-3d2f-4e6a-8b0c-9d1e2f3a4b5c

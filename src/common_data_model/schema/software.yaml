@@ -16,15 +16,34 @@ subsets:
     title: Software
     description: >-
       Models the embedded software of a Renesas 365 solution: software projects with their releases and build
-      artifacts, device configurations (with revisions) and their pin assignments, and AI models. In Renesas
-      365 the software project is the software part of a solution, edited in the built-in Web IDE or in e²
-      studio; a device configuration there also covers the ports, package information and peripherals of a
-      hardware component.
+      artifacts, device configurations (with revisions) and their pin assignments, AI models, and human
+      interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring
+      logs. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web
+      IDE or in e² studio; a device configuration there also covers the ports, package information and
+      peripherals of a hardware component.
     see_also:
       - https://www.altium.com/documentation/altium-365/renesas-365
       - https://www.altium.com/documentation/altium-365/esd#using_the_device_configuration
     annotations:
       style: "fill:#3c78d8"
+
+enums:
+
+  sft_TouchSensingMethod:
+    title: Touch Sensing Method
+    is_a: Enumeration
+    in_subset: software
+    enum_uri: sft:TouchSensingMethod
+    description: The capacitive sensing method used for a group of touch interfaces.
+    implements:
+      - owl:NamedIndividual
+    permissible_values:
+      Self:
+        description: Self-capacitance sensing, which measures each electrode against ground.
+      Mutual:
+        description: >-
+          Mutual-capacitance sensing, which measures the capacitance between a transmit (TX) and a receive (RX)
+          electrode.
 
 classes:
 
@@ -270,3 +289,446 @@ classes:
     description: TBD
     annotations:
       productDocs: none
+
+  ### Human interface devices: capacitive touch sensing (data model shared by Renesas)
+
+  sft_HumanInterfaceDeviceProject:
+    is_a: core_Activity
+    in_subset: software
+    class_uri: sft:HumanInterfaceDeviceProject
+    title: Human Interface Device Project
+    description: >-
+      A human interface device (HID) project of a Renesas 365 solution: the setup of the capacitive touch inputs,
+      such as buttons, sliders and wheels, of a device. It holds the touch configurations that set up and tune
+      the capacitive touch sensing.
+    annotations:
+      grid: grid:workspace:{workspace-id}:software:human-interface-device-project/{id}
+      maturity: EXPERIMENTAL
+    mixins:
+      - plt_SolutionItem
+    attributes:
+      sft_HumanInterfaceDeviceProject_touchConfigurations:
+        is_a: core_hasPart
+        slot_uri: sft:HumanInterfaceDeviceProject_touchConfigurations
+        alias: touchConfigurations
+        title: touch configurations
+        description: The touch configurations of the project.
+        range: sft_TouchConfiguration
+        multivalued: true
+        required: false
+
+  sft_TouchConfiguration:
+    is_a: core_Artifact
+    in_subset: software
+    class_uri: sft:TouchConfiguration
+    title: Touch Configuration
+    description: >-
+      The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the
+      pins they use, and the groups they are sensed in. Tuning results and monitoring logs are recorded against
+      it.
+    todos:
+      - Confirm with Renesas what the preset number selects.
+    annotations:
+      grid: grid:workspace:{workspace-id}:software:touch-configuration/{id}
+      maturity: EXPERIMENTAL
+    attributes:
+      sft_TouchConfiguration_presetNumber:
+        slot_uri: sft:TouchConfiguration_presetNumber
+        alias: presetNumber
+        title: preset number
+        description: The number of the preset the configuration uses.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchConfiguration_locked:
+        slot_uri: sft:TouchConfiguration_locked
+        alias: locked
+        title: locked
+        description: Whether the configuration is locked against changes.
+        range: boolean
+        multivalued: false
+        required: false
+      sft_TouchConfiguration_touchInterfaces:
+        slot_uri: sft:TouchConfiguration_touchInterfaces
+        alias: touchInterfaces
+        title: touch interfaces
+        description: The touch interfaces of the configuration.
+        range: sft_TouchInterface
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+      sft_TouchConfiguration_groupConfigurations:
+        slot_uri: sft:TouchConfiguration_groupConfigurations
+        alias: groupConfigurations
+        title: group configurations
+        description: The groups the touch interfaces are sensed in.
+        range: sft_TouchGroupConfiguration
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+      sft_TouchConfiguration_tuningResults:
+        is_a: core_hasPart
+        slot_uri: sft:TouchConfiguration_tuningResults
+        alias: tuningResults
+        title: tuning results
+        description: The tuning results recorded for the configuration.
+        range: sft_TouchTuningResult
+        multivalued: true
+        required: false
+      sft_TouchConfiguration_monitoringLogs:
+        is_a: core_hasPart
+        slot_uri: sft:TouchConfiguration_monitoringLogs
+        alias: monitoringLogs
+        title: monitoring logs
+        description: The monitoring logs recorded for the configuration.
+        range: sft_TouchMonitoringLog
+        multivalued: true
+        required: false
+
+  sft_TouchInterface:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchInterface
+    title: Touch Interface
+    description: >-
+      A touch input of a touch configuration, such as a button, slider or wheel, sensed through one or more pins
+      of the device.
+    slots:
+      - core_localId
+    attributes:
+      sft_TouchInterface_type:
+        slot_uri: sft:TouchInterface_type
+        alias: type
+        title: type
+        description: The kind of touch interface, for example button, slider or wheel.
+        range: string
+        multivalued: false
+        required: false
+      sft_TouchInterface_pins:
+        slot_uri: sft:TouchInterface_pins
+        alias: pins
+        title: pins
+        description: The device pins the touch interface is sensed through.
+        range: sft_TouchInterfacePin
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+
+  sft_TouchInterfacePin:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchInterfacePin
+    title: Touch Interface Pin
+    description: A device pin that a touch interface is sensed through, with the resistance on its sensor line.
+    todos:
+      - Confirm with Renesas the unit of the resistance.
+    attributes:
+      sft_TouchInterfacePin_pinNumber:
+        slot_uri: sft:TouchInterfacePin_pinNumber
+        alias: pinNumber
+        title: pin number
+        description: The number of the device pin.
+        range: string
+        multivalued: false
+        required: true
+      sft_TouchInterfacePin_resistance:
+        slot_uri: sft:TouchInterfacePin_resistance
+        alias: resistance
+        title: resistance
+        description: The resistance on the sensor line connected to the pin.
+        range: float
+        multivalued: false
+        required: false
+
+  sft_TouchGroupConfiguration:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchGroupConfiguration
+    title: Touch Group Configuration
+    description: >-
+      A group of touch interfaces of a touch configuration that share one sensing method (self or mutual
+      capacitance) and its settings.
+    todos:
+      - Confirm with Renesas what enable1 and enable2 switch on. Their data model marks more group
+        fields as still to be added.
+    slots:
+      - core_localId
+    attributes:
+      sft_TouchGroupConfiguration_touchInterfaces:
+        slot_uri: sft:TouchGroupConfiguration_touchInterfaces
+        alias: touchInterfaces
+        title: touch interfaces
+        description: The touch interfaces in the group, referenced by their IDs.
+        range: sft_TouchInterface
+        multivalued: true
+        required: false
+        inlined: false
+      sft_TouchGroupConfiguration_sensingMethod:
+        slot_uri: sft:TouchGroupConfiguration_sensingMethod
+        alias: sensingMethod
+        title: sensing method
+        description: Whether the group uses self-capacitance or mutual-capacitance sensing.
+        range: sft_TouchSensingMethod
+        multivalued: false
+        required: false
+      sft_TouchGroupConfiguration_enable1:
+        slot_uri: sft:TouchGroupConfiguration_enable1
+        alias: enable1
+        title: enable 1
+        description: The first enable flag of the group.
+        range: boolean
+        multivalued: false
+        required: false
+      sft_TouchGroupConfiguration_enable2:
+        slot_uri: sft:TouchGroupConfiguration_enable2
+        alias: enable2
+        title: enable 2
+        description: The second enable flag of the group.
+        range: boolean
+        multivalued: false
+        required: false
+
+  sft_TouchTuningResult:
+    is_a: core_Artifact
+    in_subset: software
+    class_uri: sft:TouchTuningResult
+    title: Touch Tuning Result
+    description: >-
+      The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces
+      and groups.
+    annotations:
+      grid: grid:workspace:{workspace-id}:software:touch-tuning-result/{id}
+      maturity: EXPERIMENTAL
+    attributes:
+      sft_TouchTuningResult_parameters:
+        slot_uri: sft:TouchTuningResult_parameters
+        alias: parameters
+        title: parameters
+        description: The tuning parameters, one set per touch interface and group.
+        range: sft_TouchTuningParameters
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+
+  sft_TouchTuningParameters:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchTuningParameters
+    title: Touch Tuning Parameters
+    description: >-
+      The tuned sensing parameters of one touch interface in one group: detection settings (threshold,
+      hysteresis and offset), parasitic capacitances, drive and measurement timing, and the settings of the
+      device's capacitive touch sensing unit (CTSU).
+    todos:
+      - Confirm with Renesas the units of the capacitances, the drive pulse and the measurement time.
+    attributes:
+      sft_TouchTuningParameters_group:
+        slot_uri: sft:TouchTuningParameters_group
+        alias: group
+        title: group
+        description: The group the parameters apply to, referenced by its ID.
+        range: sft_TouchGroupConfiguration
+        multivalued: false
+        required: false
+        inlined: false
+      sft_TouchTuningParameters_touchInterface:
+        slot_uri: sft:TouchTuningParameters_touchInterface
+        alias: touchInterface
+        title: touch interface
+        description: The touch interface the parameters apply to, referenced by its ID.
+        range: sft_TouchInterface
+        multivalued: false
+        required: false
+        inlined: false
+      sft_TouchTuningParameters_interfaceKind:
+        slot_uri: sft:TouchTuningParameters_interfaceKind
+        alias: interfaceKind
+        title: interface kind
+        description: The kind of the tuned touch interface, for example button, slider or wheel.
+        range: string
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_parasiticCapacitance:
+        slot_uri: sft:TouchTuningParameters_parasiticCapacitance
+        alias: parasiticCapacitance
+        title: parasitic capacitance
+        description: The parasitic capacitance of the sensor electrode.
+        range: float
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_txParasiticCapacitance:
+        slot_uri: sft:TouchTuningParameters_txParasiticCapacitance
+        alias: txParasiticCapacitance
+        title: tx parasitic capacitance
+        description: The parasitic capacitance of the transmit (TX) electrode, for mutual-capacitance sensing.
+        range: float
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_rxParasiticCapacitance:
+        slot_uri: sft:TouchTuningParameters_rxParasiticCapacitance
+        alias: rxParasiticCapacitance
+        title: rx parasitic capacitance
+        description: The parasitic capacitance of the receive (RX) electrode, for mutual-capacitance sensing.
+        range: float
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_drivePulse:
+        slot_uri: sft:TouchTuningParameters_drivePulse
+        alias: drivePulse
+        title: drive pulse
+        description: The drive pulse setting used to charge the sensor electrode.
+        range: float
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_threshold:
+        slot_uri: sft:TouchTuningParameters_threshold
+        alias: threshold
+        title: threshold
+        description: The measurement change above which a touch is detected.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_offsetValue:
+        slot_uri: sft:TouchTuningParameters_offsetValue
+        alias: offsetValue
+        title: offset value
+        description: The offset value applied to the measurement.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_hysteresis:
+        slot_uri: sft:TouchTuningParameters_hysteresis
+        alias: hysteresis
+        title: hysteresis
+        description: The hysteresis applied to the threshold, so that a touch is not released on small changes.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_measurementTime:
+        slot_uri: sft:TouchTuningParameters_measurementTime
+        alias: measurementTime
+        title: measurement time
+        description: The time one measurement takes.
+        range: float
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_ctsuDiv:
+        slot_uri: sft:TouchTuningParameters_ctsuDiv
+        alias: ctsuDiv
+        title: CTSUDIV
+        description: The value of the CTSUDIV setting of the CTSU.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_ctsuSnum:
+        slot_uri: sft:TouchTuningParameters_ctsuSnum
+        alias: ctsuSnum
+        title: CTSUSNUM
+        description: The value of the CTSUSNUM setting of the CTSU.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_ctsuSo:
+        slot_uri: sft:TouchTuningParameters_ctsuSo
+        alias: ctsuSo
+        title: CTSUSO
+        description: The value of the CTSUSO setting of the CTSU.
+        range: integer
+        multivalued: false
+        required: false
+      sft_TouchTuningParameters_ctsuSdpa:
+        slot_uri: sft:TouchTuningParameters_ctsuSdpa
+        alias: ctsuSdpa
+        title: CTSUSDPA
+        description: The value of the CTSUSDPA setting of the CTSU.
+        range: integer
+        multivalued: false
+        required: false
+
+  sft_TouchMonitoringLog:
+    is_a: core_Artifact
+    in_subset: software
+    class_uri: sft:TouchMonitoringLog
+    title: Touch Monitoring Log
+    description: >-
+      A record of the capacitive touch measurements a device reported while running a touch configuration, as a
+      series of measurement packets over time.
+    annotations:
+      grid: grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}
+      maturity: EXPERIMENTAL
+    attributes:
+      sft_TouchMonitoringLog_packets:
+        slot_uri: sft:TouchMonitoringLog_packets
+        alias: packets
+        title: packets
+        description: The measurement packets of the log, in time order.
+        range: sft_TouchMeasurementPacket
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+
+  sft_TouchMeasurementPacket:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchMeasurementPacket
+    title: Touch Measurement Packet
+    description: The measurement results a device reported at one point in time, with a header of metadata.
+    todos:
+      - Confirm with Renesas whether a packet carries a clock time or a sample index.
+    attributes:
+      sft_TouchMeasurementPacket_timestamp:
+        slot_uri: sft:TouchMeasurementPacket_timestamp
+        alias: timestamp
+        title: timestamp
+        description: The time the measurements were taken.
+        range: datetime
+        multivalued: false
+        required: false
+      sft_TouchMeasurementPacket_header:
+        slot_uri: sft:TouchMeasurementPacket_header
+        alias: header
+        title: header
+        description: The metadata header of the packet.
+        range: string
+        multivalued: false
+        required: false
+      sft_TouchMeasurementPacket_values:
+        slot_uri: sft:TouchMeasurementPacket_values
+        alias: values
+        title: values
+        description: The measured values in the packet.
+        range: sft_TouchMeasurementValue
+        multivalued: true
+        required: false
+        inlined: true
+        inlined_as_list: true
+
+  sft_TouchMeasurementValue:
+    is_a: core_Resource
+    in_subset: software
+    class_uri: sft:TouchMeasurementValue
+    title: Touch Measurement Value
+    description: >-
+      One named value in a measurement packet, such as the measurement of a button or the threshold of a slider.
+    attributes:
+      sft_TouchMeasurementValue_name:
+        slot_uri: sft:TouchMeasurementValue_name
+        alias: name
+        title: name
+        description: What the value measures, for example Button1 or Slider Threshold.
+        range: string
+        multivalued: false
+        required: true
+      sft_TouchMeasurementValue_value:
+        slot_uri: sft:TouchMeasurementValue_value
+        alias: value
+        title: value
+        description: The measured value.
+        range: float
+        multivalued: false
+        required: true
