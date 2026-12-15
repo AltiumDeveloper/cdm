@@ -29,6 +29,11 @@ def _subset_classes(view: SchemaView, subset: str):
     return [(str(name), cls) for name, cls in view.all_classes().items() if subset in (cls.in_subset or [])]
 
 
+def test_tables_cover_every_bounded_context(view):
+    # A new bounded context must be added to the tables; the wizard doesn't guess its prefixes
+    assert set(view.all_subsets()) - {"core"} == set(SUBSET_URI_PREFIX) == set(SUBSET_GRID_PREFIX)
+
+
 @pytest.mark.parametrize("subset", sorted(SUBSET_URI_PREFIX))
 def test_prefixes_match_the_schema(view, subset):
     classes = _subset_classes(view, subset)

@@ -223,7 +223,7 @@ def _validate_class_naming(
         message=(
             f"class name '{name}' must match pattern "
             r"^[a-z][a-zA-Z0-9]*_[A-Z][a-zA-Z0-9]*$ "
-            "(subsetName_ClassName)"
+            "(prefix_ClassName)"
         ),
     )
     return _apply_baseline(issue, baseline, name, "naming_class")
@@ -240,11 +240,11 @@ def _validate_slot_naming(
     """LINT-04: slot name validation.
 
     Named slots (top-level ``slots:`` section, ``is_shared=True``) accept EITHER:
-    - Shared pattern:  ``{subsetName}_{slotName}``    (e.g. core_id, pro_bom_items)
-    - Class pattern:   ``{subsetName}_{ClassName}_{fieldName}``  (legacy; flag via LINT-08)
+    - Shared pattern:  ``{prefix}_{slotName}``    (e.g. core_id, pro_bom_items)
+    - Class pattern:   ``{prefix}_{ClassName}_{fieldName}``  (legacy; flag via LINT-08)
 
     Attribute slots (``attributes:`` in a class, ``is_shared=False``) must use:
-    - Class pattern only: ``{subsetName}_{ClassName}_{fieldName}``
+    - Class pattern only: ``{prefix}_{ClassName}_{fieldName}``
     """
     if is_shared:
         if SLOT_NAME_RE.match(name) or SHARED_SLOT_NAME_RE.match(name):
@@ -260,9 +260,9 @@ def _validate_slot_naming(
         message=(
             f"slot name '{name}' must match pattern "
             r"^[a-z][a-zA-Z0-9]*_[A-Z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9]*$ "
-            "(subsetName_ClassName_fieldName) for class-specific slots, or "
+            "(prefix_ClassName_fieldName) for class-specific slots, or "
             r"^[a-z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9_]*$ "
-            "(subsetName_slotName) for shared slots"
+            "(prefix_slotName) for shared slots"
         ),
     )
     return _apply_baseline(issue, baseline, name, "naming")
@@ -329,25 +329,31 @@ def _validate_slot_uri_format(
     baseline: dict[str, set[str]],
     *,
     is_class_specific: bool,
+    default_prefix: Optional[str] = None,
 ) -> Optional[LintIssue]:
-    """CONV-01: class-specific slot_uri must be {prefix}:{ClassName}_{field}."""
+    """CONV-01: class-specific slot_uri must be {prefix}:{ClassName}_{field}, prefix = the file's default_prefix."""
     if not is_class_specific:
         return None
     uri = getattr(slot_def, "slot_uri", None)
     if not uri:
         return None
-    if SLOT_URI_CLASS_RE.match(str(uri)):
+    if not SLOT_URI_CLASS_RE.match(str(uri)):
+        message = (
+            f"slot '{name}' has slot_uri '{uri}' that does not follow "
+            "the {prefix}:{ClassName}_{field} convention (e.g. 'lib:ComponentRevision_symbols'). "
+            "Colon separates prefix from ClassName; underscore separates ClassName from field."
+        )
+    elif default_prefix and str(uri).split(":", 1)[0] != default_prefix:
+        # linkml only warns about an undeclared prefix and silently mints another IRI
+        message = f"slot '{name}' has slot_uri '{uri}'; its prefix must be the schema file's default_prefix '{default_prefix}'."
+    else:
         return None
     issue = LintIssue(
         file=file_path,
         line=line,
         severity="error",
         rule_id="CONV-01",
-        message=(
-            f"slot '{name}' has slot_uri '{uri}' that does not follow "
-            "the {prefix}:{ClassName}_{field} convention (e.g. 'lib:ComponentRevision_symbols'). "
-            "Colon separates prefix from ClassName; underscore separates ClassName from field."
-        ),
+        message=message,
     )
     return _apply_baseline(issue, baseline, name, "slot_uri_format")
 
@@ -601,6 +607,7 @@ def run_lint(
 
     baseline = _load_baseline(config_path)
     schema_file_map = _build_schema_file_map(sv, schema_path)
+    default_prefixes = {s.id: s.default_prefix for s in sv.all_schema(imports=True)}
 
     # Build line maps per file (populated lazily)
     _line_map_cache: dict[str, dict[str, int]] = {}
@@ -675,6 +682,7 @@ def run_lint(
                 attr_line,
                 baseline,
                 is_class_specific=True,
+                default_prefix=default_prefixes.get(attr_schema_id),
             )
             if conv01_issue:
                 issues.append(conv01_issue)

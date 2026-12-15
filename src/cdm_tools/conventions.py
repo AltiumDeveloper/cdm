@@ -12,19 +12,19 @@ from dataclasses import dataclass
 # Naming regexes (LINT-03, LINT-04)
 # ---------------------------------------------------------------------------
 
-# Class: {subsetName}_{ClassName}
-#   subsetName: starts with lowercase letter, followed by alphanumeric (camelCase OK)
+# Class: {prefix}_{ClassName}
+#   prefix:     the class prefix of the schema file (AGENTS.md §4.1), starts with a lowercase letter
 #   ClassName:  starts with uppercase letter, followed by alphanumeric (PascalCase)
 CLASS_NAME_RE = re.compile(r"^[a-z][a-zA-Z0-9]*_[A-Z][a-zA-Z0-9]*$")
 
 # Class-specific slot (defined under `attributes:` in a class, used by exactly one class):
-#   {subsetName}_{ClassName}_{fieldName}
+#   {prefix}_{ClassName}_{fieldName}
 #   ClassName:  starts with uppercase (PascalCase)
 #   fieldName:  starts with lowercase (camelCase)
 SLOT_NAME_RE = re.compile(r"^[a-z][a-zA-Z0-9]*_[A-Z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9]*$")
 
 # Shared slot (defined in top-level `slots:` section, intended for reuse across classes):
-#   {subsetName}_{slotName}
+#   {prefix}_{slotName}
 #   slotName may be camelCase or contain underscores (e.g. core_id, pro_bom_items, dm_boardName)
 #   Distinguished from class-specific slots by absence of a PascalCase middle component.
 SHARED_SLOT_NAME_RE = re.compile(r"^[a-z][a-zA-Z0-9]*_[a-z][a-zA-Z0-9_]*$")

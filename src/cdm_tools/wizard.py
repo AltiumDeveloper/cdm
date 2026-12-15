@@ -107,11 +107,8 @@ def _camel_to_title(name: str) -> str:
 
 def make_grid_template(subset: str, pascal_class: str) -> str:
     """Return the GRID annotation template for a class in the given subset (D-05, D-06)."""
-    prefix = SUBSET_GRID_PREFIX.get(subset)
-    if prefix is None:
-        return "grid:{area}:{tenant}:{context}:{resource-type}/{id}"
     resource_type = re.sub(r"(?<!^)(?=[A-Z])", "-", pascal_class).lower()
-    return f"{prefix}:{resource_type}/{{id}}"
+    return f"{SUBSET_GRID_PREFIX[subset]}:{resource_type}/{{id}}"
 
 
 def generate_entity_yaml(
@@ -129,9 +126,9 @@ def generate_entity_yaml(
     slots: list of dicts with keys: name (str), range (str), required (bool), multivalued (bool),
     description (str). grid_template defaults to make_grid_template(subset, pascal_class).
     """
-    class_prefix = SUBSET_CLASS_PREFIX.get(subset, subset)
+    class_prefix = SUBSET_CLASS_PREFIX[subset]
     class_name = f"{class_prefix}_{pascal_class}"
-    uri_prefix = SUBSET_URI_PREFIX.get(subset, subset[:3].lower())
+    uri_prefix = SUBSET_URI_PREFIX[subset]
     grid_template = grid_template or make_grid_template(subset, pascal_class)
 
     # Build attributes dict (slot definitions under attributes:)
@@ -263,7 +260,8 @@ def run_wizard() -> None:
 
     # Load schema for live subset list and duplicate detection
     sv = SchemaView(_schema_path)
-    all_subsets = sorted(sv.all_subsets().keys())
+    # Only the subsets whose prefixes the wizard knows (core holds the abstract base classes)
+    all_subsets = sorted(sv.all_subsets().keys() & SUBSET_URI_PREFIX.keys())
     all_classes = set(sv.all_classes().keys())
 
     _console.print("\n[bold cyan]CDM Entity Definition Wizard[/bold cyan]\n")
@@ -274,22 +272,16 @@ def run_wizard() -> None:
         choices=all_subsets,
         validate=lambda v: v in all_subsets
         or f"'{v}' is not a known bounded context. Choose from: {', '.join(all_subsets)}",
-    ).ask()
-    if subset is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     # WIZ-02: Entity type with domain explanation
     entity_type: str = questionary.select(
         "Entity type:",
         choices=[questionary.Choice(label, value=value) for value, label in ENTITY_TYPES.items()],
-    ).ask()
-    if entity_type is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     # WIZ-04: Class name — PascalCase component only; validated as compound name in real-time
-    class_prefix = SUBSET_CLASS_PREFIX.get(subset, subset)
+    class_prefix = SUBSET_CLASS_PREFIX[subset]
 
     def validate_class_name(val: str) -> bool | str:
         compound = f"{class_prefix}_{val}"
@@ -306,34 +298,22 @@ def run_wizard() -> None:
     pascal_class: str = questionary.text(
         f"Class name (PascalCase, e.g. FunctionalBlock) — will become {class_prefix}_<Name>:",
         validate=validate_class_name,
-    ).ask()
-    if pascal_class is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     # WIZ-05: Title and description
     title: str = questionary.text(
         "Title (human-readable label, e.g. 'Functional Block'):",
         validate=lambda v: True if v.strip() else "Title cannot be empty.",
-    ).ask()
-    if title is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     description: str = questionary.text(
         "Description (meaningful prose, ≥1 sentence):",
         validate=lambda v: True if v.strip() else "Description cannot be empty.",
-    ).ask()
-    if description is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     # WIZ-06: Slot definition loop — optional (D-03)
     slots: list[dict] = []
-    add_slot = questionary.confirm("Add slots?", default=True).ask()
-    if add_slot is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    add_slot = questionary.confirm("Add slots?", default=True).unsafe_ask()
     while add_slot:
         _console.print(f"\n[bold]Define slot {len(slots) + 1}[/bold]")
 
@@ -344,37 +324,22 @@ def run_wizard() -> None:
                 if SLOT_NAME_RE.match(f"{class_prefix}_{pascal_class}_{v}")
                 else f"'{class_prefix}_{pascal_class}_{v}' is not valid. camelCase required (e.g. portCount)."
             ),
-        ).ask()
-        if slot_name is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        ).unsafe_ask()
 
         slot_description: str = questionary.text(
             "Slot description (what the field holds, in domain terms):",
             validate=lambda v: True if v.strip() else "Description cannot be empty.",
-        ).ask()
-        if slot_description is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        ).unsafe_ask()
 
         # D-04: Slot range is free-text
         slot_range: str = questionary.text(
             "Range (e.g. string, integer, system_SystemModel):",
             validate=lambda v: True if v.strip() else "Range cannot be empty.",
-        ).ask()
-        if slot_range is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        ).unsafe_ask()
 
-        required = questionary.confirm("Required?", default=False).ask()
-        if required is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        required = questionary.confirm("Required?", default=False).unsafe_ask()
 
-        multivalued = questionary.confirm("Multivalued?", default=False).ask()
-        if multivalued is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        multivalued = questionary.confirm("Multivalued?", default=False).unsafe_ask()
 
         slots.append(
             {
@@ -386,20 +351,14 @@ def run_wizard() -> None:
             }
         )
 
-        add_slot = questionary.confirm("Add another slot?", default=True).ask()
-        if add_slot is None:
-            _console.print("[yellow]Wizard cancelled.[/yellow]")
-            return
+        add_slot = questionary.confirm("Add another slot?", default=True).unsafe_ask()
 
     # WIZ-07: GRID template, prefilled from the subset (D-05); some subsets use several areas or contexts
     grid_template: str = questionary.text(
         "GRID template (check the area and context against other classes in the file):",
         default=make_grid_template(subset, pascal_class),
         validate=lambda v: True if GRID_RE.match(v) else "Not a GRID: grid:<area>:<tenant>:<context>:<resource-type>/{id}",
-    ).ask()
-    if grid_template is None:
-        _console.print("[yellow]Wizard cancelled.[/yellow]")
-        return
+    ).unsafe_ask()
 
     # WIZ-08 / WIZ-09: Generate YAML, validate, then display with Rich
     _console.print("\n[cyan]Generating YAML...[/cyan]")

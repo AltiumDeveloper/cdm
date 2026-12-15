@@ -38,6 +38,19 @@ def test_open_api_questions_are_baselined_warnings():
     }
 
 
+def test_conv01_checks_the_slot_uri_prefix():
+    from types import SimpleNamespace
+
+    from cdm_tools.lint import _validate_slot_uri_format
+
+    def check(uri):
+        return _validate_slot_uri_format("col_Probe_owner", SimpleNamespace(slot_uri=uri), "collaboration.yaml", 1, {},
+                                         is_class_specific=True, default_prefix="col")
+
+    assert check("col:Probe_owner") is None
+    assert check("collab:Probe_owner").rule_id == "CONV-01"   # undeclared prefix: linkml only warns
+
+
 def _main_with(monkeypatch, tmp_path, *extra):
     from cdm_tools import lint
 
