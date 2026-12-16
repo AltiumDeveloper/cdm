@@ -4,7 +4,7 @@
 
 This file follows https://llmstxt.org/. Its links are absolute; the links in the files under `llms/` are relative to the file that contains them. `llms-ctx.txt` holds this file, the pages and the catalogues in one file, and `llms-full.txt` also the class and enumeration cards; their links are absolute.
 
-The model has 203 classes: 181 concrete domain classes, listed in the catalogues below, and 22 core, abstract and mixin classes, including LinkML's `Any`. 199 of them belong to one of the 16 bounded contexts (LinkML subsets); 4 classes belong to none and are listed in [llms/core.md](https://altiumdeveloper.github.io/cdm/llms/core.md).
+The model has 213 classes: 191 concrete domain classes, listed in the catalogues below, and 22 core, abstract and mixin classes, including LinkML's `Any`. 209 of them belong to one of the 16 bounded contexts (LinkML subsets); 4 classes belong to none and are listed in [llms/core.md](https://altiumdeveloper.github.io/cdm/llms/core.md).
 
 - Class names are `{prefix}_{ClassName}` (`lib_Component`). Each card gives the class IRI; it is usually `{prefix}:{ClassName}` (`lib:Component`) — `system_*` classes use `sys:`, and a few IRIs differ from the name (see [VIOLATIONS.md](https://github.com/AltiumDeveloper/cdm/blob/main/VIOLATIONS.md)).
 - Slot names usually follow `{prefix}_{ClassName}_{fieldName}`; the JSON key is always the slot's `alias` (the Field column of a card).
@@ -36,7 +36,7 @@ The model has 203 classes: 181 concrete domain classes, listed in the catalogues
 - [ota](https://altiumdeveloper.github.io/cdm/llms/ota.md): Models over-the-air (OTA) firmware and software updates: devices with the packages installed on them, fleets that group devices, packages with their version, size, checksums and target hardware, deployments that request packages to be rolled out to a device or fleet, the deployment results that record the outcome on each targeted device, and the metrics reported by devices. (10 classes)
 - [procurement](https://altiumdeveloper.github.io/cdm/llms/procurement.md): Models bills of materials: BOMs kept in a Workspace and worked on in the BOM Portal (managed and consolidated BOMs) with their releases, global BOMs, which are not tied to a Workspace, and BOM lines with their alternate and substitute parts and the issues found when a BOM is analysed. (8 classes; 3 base classes and mixins)
 - [supply](https://altiumdeveloper.github.io/cdm/llms/supply.md): Models the supply catalog: manufacturer parts with their aggregated sourcing data and distributor offers, the companies acting as their manufacturers or distributors, and the vendor-specific part family hierarchy, along with catalog content such as reference designs, evaluation kits, solution templates and software projects. (9 classes)
-- [software](https://altiumdeveloper.github.io/cdm/llms/software.md): Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, and AI models. (8 classes)
+- [software](https://altiumdeveloper.github.io/cdm/llms/software.md): Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. (18 classes)
 - [system](https://altiumdeveloper.github.io/cdm/llms/system.md): Models the Electronic System Design (ESD) document of a Renesas 365 solution: a system-level block diagram of functional blocks with their key (hardware) and software components, ports and parameters, the connections between blocks, and entries for the hardware and software projects that implement the system. (12 classes; 1 base class or mixin)
 - [system-sdm](https://altiumdeveloper.github.io/cdm/llms/system-sdm.md): Models the System Data Model (SDM) of a Renesas 365 solution and its versions, each combining a functional model with device, hardware and software models, plus metadata recording who created a version and with which application, and client-specific metadata (e.g. for ESD, Altium Designer or e² studio). (17 classes)
 - [requirements](https://altiumdeveloper.github.io/cdm/llms/requirements.md): Models requirements and their revisions, the specifications that group them, baselines approved for execution, change requests, the requirements projects that scope this work, and verification cases that provide evidence against requirements; most of its classes are experimental. (8 classes)
@@ -345,8 +345,12 @@ Bounded context page: [Software](https://altiumdeveloper.github.io/cdm/llms/soft
 | [AI Model](https://altiumdeveloper.github.io/cdm/llms/classes/sft_AIModel.md) | `grid:workspace:{workspace-id}:software:ai-model/{id}` |
 | [Device Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md) | `grid:workspace:{workspace-id}:software:device-configuration/{id}` |
 | [Device Configuration Revision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md) | `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}` |
+| [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) | `grid:workspace:{workspace-id}:software:hid-project/{id}` |
 | [Software Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md) | `grid:workspace:{workspace-id}:software:software-project/{id}` |
 | [Software Release](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md) | `grid:workspace:{workspace-id}:software:software-release/{id}` |
+| [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | `grid:workspace:{workspace-id}:software:touch-configuration/{id}` |
+| [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) | `grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}` |
+| [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) | `grid:workspace:{workspace-id}:software:touch-tuning-result/{id}` |
 
 ### Over-the-Air Updates
 
@@ -953,6 +957,7 @@ Product terms and class names of the model. A term used by several classes is li
 | Hardware Project Release | [Hardware Project Release](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectRelease.md) (`des_ProjectRelease`) | design | title | [Design Project Release](https://www.altium.com/documentation/altium-designer/preparing-for-manufacture/design-release) |
 | Hardware Project Variant | [Hardware Project Variant](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectVariant.md) (`des_ProjectVariant`) | design | title | [Design Variants](https://www.altium.com/documentation/altium-designer/design-variants) |
 | Harness Project | [Harness Project](https://altiumdeveloper.github.io/cdm/llms/classes/des_HarnessProject.md) (`des_HarnessProject`) | design | title | [Harness Design](https://www.altium.com/documentation/altium-designer/harness-design) |
+| Human Interface Device Project | [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) (`sft_HidProject`) | software | title |  |
 
 **Hardware Component — 2 meanings**
 
@@ -1149,6 +1154,15 @@ Product terms and class names of the model. A term used by several classes is li
 | Term | Class | Bounded context | Kind | Product documentation |
 | --- | --- | --- | --- | --- |
 | Task | [Task](https://altiumdeveloper.github.io/cdm/llms/classes/col_Task.md) (`col_Task`) | collaboration | title | [Working with Tasks](https://www.altium.com/documentation/altium-365/tasks) |
+| Touch Configuration | [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) (`sft_TouchConfiguration`) | software | title |  |
+| Touch Group Configuration | [Touch Group Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) (`sft_TouchGroupConfiguration`) | software | title |  |
+| Touch Interface | [Touch Interface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) (`sft_TouchInterface`) | software | title |  |
+| Touch Interface Pin | [Touch Interface Pin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md) (`sft_TouchInterfacePin`) | software | title |  |
+| Touch Measurement Packet | [Touch Measurement Packet](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) (`sft_TouchMeasurementPacket`) | software | title |  |
+| Touch Measurement Value | [Touch Measurement Value](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md) (`sft_TouchMeasurementValue`) | software | title |  |
+| Touch Monitoring Log | [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) (`sft_TouchMonitoringLog`) | software | title |  |
+| Touch Tuning Parameters | [Touch Tuning Parameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) (`sft_TouchTuningParameters`) | software | title |  |
+| Touch Tuning Result | [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) (`sft_TouchTuningResult`) | software | title |  |
 | Track | [Track](https://altiumdeveloper.github.io/cdm/llms/classes/des_Track.md) (`des_Track`) | design | title |  |
 
 ## U
@@ -1572,7 +1586,7 @@ HTML page: [subsets/supply/](https://altiumdeveloper.github.io/cdm/subsets/suppl
 
 # Bounded context: Software
 
-Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, and AI models. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
+Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
 
 HTML page: [subsets/software/](https://altiumdeveloper.github.io/cdm/subsets/software/)
 
@@ -1587,10 +1601,20 @@ HTML page: [subsets/software/](https://altiumdeveloper.github.io/cdm/subsets/sof
 - [Build Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/sft_BuildArtifact.md) (`sft_BuildArtifact`): Artifact
 - [Device Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md) (`sft_DeviceConfiguration`): The configuration of a device (e.g. an MCU placed as a hardware component in an ESD document), covering its ports, package information, peripherals and pin assignments. · Artifact · API SftDevCfgDeviceConfiguration · GRID `grid:workspace:{workspace-id}:software:device-configuration/{id}`
 - [Device Configuration Revision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md) (`sft_DeviceConfigurationRevision`): Artifact · API SftDevCfgDeviceConfigurationRevision · GRID `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}`
+- [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) (`sft_HidProject`): A human interface device (HID) project of a Renesas 365 solution: the setup of the capacitive touch inputs, such as buttons, sliders and wheels, of a device. · Activity · GRID `grid:workspace:{workspace-id}:software:hid-project/{id}`
 - [Pin Assignment](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignment.md) (`sft_PinAssignment`): The assignment of a function to one pin of a device, identified by pin number and name. · Resource
 - [Pin Assignment Model](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignmentModel.md) (`sft_PinAssignmentModel`): The set of pin assignments of a device, one part of its device configuration alongside ports, package information and peripherals. · Resource
 - [Software Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md) (`sft_SoftwareProject`): The software part of a Renesas 365 solution, developed in the built-in Web IDE (based on the Theia framework) or in e² studio; it can also be created with an external repository type. · Activity · API SftSoftwareProject · GRID `grid:workspace:{workspace-id}:software:software-project/{id}`
 - [Software Release](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md) (`sft_SoftwareRelease`): Artifact · GRID `grid:workspace:{workspace-id}:software:software-release/{id}`
+- [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) (`sft_TouchConfiguration`): The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the pins they use, and the groups they are sensed in. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-configuration/{id}`
+- [Touch Group Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) (`sft_TouchGroupConfiguration`): A group of touch interfaces of a touch configuration that share one sensing method (self or mutual capacitance) and its settings. · Resource
+- [Touch Interface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) (`sft_TouchInterface`): A touch input of a touch configuration, such as a button, slider or wheel, sensed through one or more pins of the device. · Resource
+- [Touch Interface Pin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md) (`sft_TouchInterfacePin`): A device pin that a touch interface is sensed through, with the resistance on its sensor line. · Resource
+- [Touch Measurement Packet](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) (`sft_TouchMeasurementPacket`): The measurement results a device reported at one point in time, with a header of metadata. · Resource
+- [Touch Measurement Value](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md) (`sft_TouchMeasurementValue`): One named value in a measurement packet, such as the measurement of a button or the threshold of a slider. · Resource
+- [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) (`sft_TouchMonitoringLog`): A record of the capacitive touch measurements a device reported while running a touch configuration, as a series of measurement packets over time. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}`
+- [Touch Tuning Parameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) (`sft_TouchTuningParameters`): The tuned sensing parameters of one touch interface in one group: detection settings (threshold, hysteresis and offset), parasitic capacitances, drive and measurement timing, and the settings of the device's capacitive touch sensing unit (CTSU). · Resource
+- [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) (`sft_TouchTuningResult`): The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces and groups. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-tuning-result/{id}`
 
 ---
 

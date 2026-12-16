@@ -4,7 +4,7 @@
 
 This file follows https://llmstxt.org/. Its links are absolute; the links in the files under `llms/` are relative to the file that contains them. `llms-ctx.txt` holds this file, the pages and the catalogues in one file, and `llms-full.txt` also the class and enumeration cards; their links are absolute.
 
-The model has 203 classes: 181 concrete domain classes, listed in the catalogues below, and 22 core, abstract and mixin classes, including LinkML's `Any`. 199 of them belong to one of the 16 bounded contexts (LinkML subsets); 4 classes belong to none and are listed in [llms/core.md](https://altiumdeveloper.github.io/cdm/llms/core.md).
+The model has 213 classes: 191 concrete domain classes, listed in the catalogues below, and 22 core, abstract and mixin classes, including LinkML's `Any`. 209 of them belong to one of the 16 bounded contexts (LinkML subsets); 4 classes belong to none and are listed in [llms/core.md](https://altiumdeveloper.github.io/cdm/llms/core.md).
 
 - Class names are `{prefix}_{ClassName}` (`lib_Component`). Each card gives the class IRI; it is usually `{prefix}:{ClassName}` (`lib:Component`) — `system_*` classes use `sys:`, and a few IRIs differ from the name (see [VIOLATIONS.md](https://github.com/AltiumDeveloper/cdm/blob/main/VIOLATIONS.md)).
 - Slot names usually follow `{prefix}_{ClassName}_{fieldName}`; the JSON key is always the slot's `alias` (the Field column of a card).
@@ -36,7 +36,7 @@ The model has 203 classes: 181 concrete domain classes, listed in the catalogues
 - [ota](https://altiumdeveloper.github.io/cdm/llms/ota.md): Models over-the-air (OTA) firmware and software updates: devices with the packages installed on them, fleets that group devices, packages with their version, size, checksums and target hardware, deployments that request packages to be rolled out to a device or fleet, the deployment results that record the outcome on each targeted device, and the metrics reported by devices. (10 classes)
 - [procurement](https://altiumdeveloper.github.io/cdm/llms/procurement.md): Models bills of materials: BOMs kept in a Workspace and worked on in the BOM Portal (managed and consolidated BOMs) with their releases, global BOMs, which are not tied to a Workspace, and BOM lines with their alternate and substitute parts and the issues found when a BOM is analysed. (8 classes; 3 base classes and mixins)
 - [supply](https://altiumdeveloper.github.io/cdm/llms/supply.md): Models the supply catalog: manufacturer parts with their aggregated sourcing data and distributor offers, the companies acting as their manufacturers or distributors, and the vendor-specific part family hierarchy, along with catalog content such as reference designs, evaluation kits, solution templates and software projects. (9 classes)
-- [software](https://altiumdeveloper.github.io/cdm/llms/software.md): Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, and AI models. (8 classes)
+- [software](https://altiumdeveloper.github.io/cdm/llms/software.md): Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. (18 classes)
 - [system](https://altiumdeveloper.github.io/cdm/llms/system.md): Models the Electronic System Design (ESD) document of a Renesas 365 solution: a system-level block diagram of functional blocks with their key (hardware) and software components, ports and parameters, the connections between blocks, and entries for the hardware and software projects that implement the system. (12 classes; 1 base class or mixin)
 - [system-sdm](https://altiumdeveloper.github.io/cdm/llms/system-sdm.md): Models the System Data Model (SDM) of a Renesas 365 solution and its versions, each combining a functional model with device, hardware and software models, plus metadata recording who created a version and with which application, and client-specific metadata (e.g. for ESD, Altium Designer or e² studio). (17 classes)
 - [requirements](https://altiumdeveloper.github.io/cdm/llms/requirements.md): Models requirements and their revisions, the specifications that group them, baselines approved for execution, change requests, the requirements projects that scope this work, and verification cases that provide evidence against requirements; most of its classes are experimental. (8 classes)
@@ -345,8 +345,12 @@ Bounded context page: [Software](https://altiumdeveloper.github.io/cdm/llms/soft
 | [AI Model](https://altiumdeveloper.github.io/cdm/llms/classes/sft_AIModel.md) | `grid:workspace:{workspace-id}:software:ai-model/{id}` |
 | [Device Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md) | `grid:workspace:{workspace-id}:software:device-configuration/{id}` |
 | [Device Configuration Revision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md) | `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}` |
+| [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) | `grid:workspace:{workspace-id}:software:hid-project/{id}` |
 | [Software Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md) | `grid:workspace:{workspace-id}:software:software-project/{id}` |
 | [Software Release](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md) | `grid:workspace:{workspace-id}:software:software-release/{id}` |
+| [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | `grid:workspace:{workspace-id}:software:touch-configuration/{id}` |
+| [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) | `grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}` |
+| [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) | `grid:workspace:{workspace-id}:software:touch-tuning-result/{id}` |
 
 ### Over-the-Air Updates
 
@@ -953,6 +957,7 @@ Product terms and class names of the model. A term used by several classes is li
 | Hardware Project Release | [Hardware Project Release](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectRelease.md) (`des_ProjectRelease`) | design | title | [Design Project Release](https://www.altium.com/documentation/altium-designer/preparing-for-manufacture/design-release) |
 | Hardware Project Variant | [Hardware Project Variant](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectVariant.md) (`des_ProjectVariant`) | design | title | [Design Variants](https://www.altium.com/documentation/altium-designer/design-variants) |
 | Harness Project | [Harness Project](https://altiumdeveloper.github.io/cdm/llms/classes/des_HarnessProject.md) (`des_HarnessProject`) | design | title | [Harness Design](https://www.altium.com/documentation/altium-designer/harness-design) |
+| Human Interface Device Project | [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) (`sft_HidProject`) | software | title |  |
 
 **Hardware Component — 2 meanings**
 
@@ -1149,6 +1154,15 @@ Product terms and class names of the model. A term used by several classes is li
 | Term | Class | Bounded context | Kind | Product documentation |
 | --- | --- | --- | --- | --- |
 | Task | [Task](https://altiumdeveloper.github.io/cdm/llms/classes/col_Task.md) (`col_Task`) | collaboration | title | [Working with Tasks](https://www.altium.com/documentation/altium-365/tasks) |
+| Touch Configuration | [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) (`sft_TouchConfiguration`) | software | title |  |
+| Touch Group Configuration | [Touch Group Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) (`sft_TouchGroupConfiguration`) | software | title |  |
+| Touch Interface | [Touch Interface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) (`sft_TouchInterface`) | software | title |  |
+| Touch Interface Pin | [Touch Interface Pin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md) (`sft_TouchInterfacePin`) | software | title |  |
+| Touch Measurement Packet | [Touch Measurement Packet](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) (`sft_TouchMeasurementPacket`) | software | title |  |
+| Touch Measurement Value | [Touch Measurement Value](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md) (`sft_TouchMeasurementValue`) | software | title |  |
+| Touch Monitoring Log | [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) (`sft_TouchMonitoringLog`) | software | title |  |
+| Touch Tuning Parameters | [Touch Tuning Parameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) (`sft_TouchTuningParameters`) | software | title |  |
+| Touch Tuning Result | [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) (`sft_TouchTuningResult`) | software | title |  |
 | Track | [Track](https://altiumdeveloper.github.io/cdm/llms/classes/des_Track.md) (`des_Track`) | design | title |  |
 
 ## U
@@ -1572,7 +1586,7 @@ HTML page: [subsets/supply/](https://altiumdeveloper.github.io/cdm/subsets/suppl
 
 # Bounded context: Software
 
-Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, and AI models. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
+Models the embedded software of a Renesas 365 solution: software projects with their releases and build artifacts, device configurations (with revisions) and their pin assignments, AI models, and human interface device (HID) projects with their capacitive touch configurations, tuning results and monitoring logs. In Renesas 365 the software project is the software part of a solution, edited in the built-in Web IDE or in e² studio; a device configuration there also covers the ports, package information and peripherals of a hardware component.
 
 HTML page: [subsets/software/](https://altiumdeveloper.github.io/cdm/subsets/software/)
 
@@ -1587,10 +1601,20 @@ HTML page: [subsets/software/](https://altiumdeveloper.github.io/cdm/subsets/sof
 - [Build Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/sft_BuildArtifact.md) (`sft_BuildArtifact`): Artifact
 - [Device Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md) (`sft_DeviceConfiguration`): The configuration of a device (e.g. an MCU placed as a hardware component in an ESD document), covering its ports, package information, peripherals and pin assignments. · Artifact · API SftDevCfgDeviceConfiguration · GRID `grid:workspace:{workspace-id}:software:device-configuration/{id}`
 - [Device Configuration Revision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md) (`sft_DeviceConfigurationRevision`): Artifact · API SftDevCfgDeviceConfigurationRevision · GRID `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}`
+- [Human Interface Device Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) (`sft_HidProject`): A human interface device (HID) project of a Renesas 365 solution: the setup of the capacitive touch inputs, such as buttons, sliders and wheels, of a device. · Activity · GRID `grid:workspace:{workspace-id}:software:hid-project/{id}`
 - [Pin Assignment](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignment.md) (`sft_PinAssignment`): The assignment of a function to one pin of a device, identified by pin number and name. · Resource
 - [Pin Assignment Model](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignmentModel.md) (`sft_PinAssignmentModel`): The set of pin assignments of a device, one part of its device configuration alongside ports, package information and peripherals. · Resource
 - [Software Project](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md) (`sft_SoftwareProject`): The software part of a Renesas 365 solution, developed in the built-in Web IDE (based on the Theia framework) or in e² studio; it can also be created with an external repository type. · Activity · API SftSoftwareProject · GRID `grid:workspace:{workspace-id}:software:software-project/{id}`
 - [Software Release](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md) (`sft_SoftwareRelease`): Artifact · GRID `grid:workspace:{workspace-id}:software:software-release/{id}`
+- [Touch Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) (`sft_TouchConfiguration`): The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the pins they use, and the groups they are sensed in. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-configuration/{id}`
+- [Touch Group Configuration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) (`sft_TouchGroupConfiguration`): A group of touch interfaces of a touch configuration that share one sensing method (self or mutual capacitance) and its settings. · Resource
+- [Touch Interface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) (`sft_TouchInterface`): A touch input of a touch configuration, such as a button, slider or wheel, sensed through one or more pins of the device. · Resource
+- [Touch Interface Pin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md) (`sft_TouchInterfacePin`): A device pin that a touch interface is sensed through, with the resistance on its sensor line. · Resource
+- [Touch Measurement Packet](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) (`sft_TouchMeasurementPacket`): The measurement results a device reported at one point in time, with a header of metadata. · Resource
+- [Touch Measurement Value](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md) (`sft_TouchMeasurementValue`): One named value in a measurement packet, such as the measurement of a button or the threshold of a slider. · Resource
+- [Touch Monitoring Log](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) (`sft_TouchMonitoringLog`): A record of the capacitive touch measurements a device reported while running a touch configuration, as a series of measurement packets over time. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}`
+- [Touch Tuning Parameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) (`sft_TouchTuningParameters`): The tuned sensing parameters of one touch interface in one group: detection settings (threshold, hysteresis and offset), parasitic capacitances, drive and measurement timing, and the settings of the device's capacitive touch sensing unit (CTSU). · Resource
+- [Touch Tuning Result](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) (`sft_TouchTuningResult`): The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces and groups. · Artifact · GRID `grid:workspace:{workspace-id}:software:touch-tuning-result/{id}`
 
 ---
 
@@ -1990,7 +2014,7 @@ None declared.
 - Bounded context: [core](https://altiumdeveloper.github.io/cdm/llms/core.md)
 - Kind: Activity, abstract
 - Is a: [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md)
-- Subclasses: [col_CommentThread](https://altiumdeveloper.github.io/cdm/llms/classes/col_CommentThread.md), [col_DesignReview](https://altiumdeveloper.github.io/cdm/llms/classes/col_DesignReview.md), [col_Task](https://altiumdeveloper.github.io/cdm/llms/classes/col_Task.md), [cus_Workflow](https://altiumdeveloper.github.io/cdm/llms/classes/cus_Workflow.md), [des_Project](https://altiumdeveloper.github.io/cdm/llms/classes/des_Project.md), [des_RuleCheckExecution](https://altiumdeveloper.github.io/cdm/llms/classes/des_RuleCheckExecution.md), [ins_Insight](https://altiumdeveloper.github.io/cdm/llms/classes/ins_Insight.md), [lib_PartRequest](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartRequest.md), [ota_Deployment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Deployment.md), [plt_Solution](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Solution.md), [pro_BomWIP](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomWIP.md), [pro_GlobalBOM](https://altiumdeveloper.github.io/cdm/llms/classes/pro_GlobalBOM.md), [req_Project](https://altiumdeveloper.github.io/cdm/llms/classes/req_Project.md), [req_RequirementChangeRequest](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementChangeRequest.md), [req_VerificationCase](https://altiumdeveloper.github.io/cdm/llms/classes/req_VerificationCase.md), [sft_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md), [system_ESDDocument](https://altiumdeveloper.github.io/cdm/llms/classes/system_ESDDocument.md), [system_GlobalESD](https://altiumdeveloper.github.io/cdm/llms/classes/system_GlobalESD.md), [system_SdmSystemModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModel.md)
+- Subclasses: [col_CommentThread](https://altiumdeveloper.github.io/cdm/llms/classes/col_CommentThread.md), [col_DesignReview](https://altiumdeveloper.github.io/cdm/llms/classes/col_DesignReview.md), [col_Task](https://altiumdeveloper.github.io/cdm/llms/classes/col_Task.md), [cus_Workflow](https://altiumdeveloper.github.io/cdm/llms/classes/cus_Workflow.md), [des_Project](https://altiumdeveloper.github.io/cdm/llms/classes/des_Project.md), [des_RuleCheckExecution](https://altiumdeveloper.github.io/cdm/llms/classes/des_RuleCheckExecution.md), [ins_Insight](https://altiumdeveloper.github.io/cdm/llms/classes/ins_Insight.md), [lib_PartRequest](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartRequest.md), [ota_Deployment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Deployment.md), [plt_Solution](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Solution.md), [pro_BomWIP](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomWIP.md), [pro_GlobalBOM](https://altiumdeveloper.github.io/cdm/llms/classes/pro_GlobalBOM.md), [req_Project](https://altiumdeveloper.github.io/cdm/llms/classes/req_Project.md), [req_RequirementChangeRequest](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementChangeRequest.md), [req_VerificationCase](https://altiumdeveloper.github.io/cdm/llms/classes/req_VerificationCase.md), [sft_HidProject](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md), [sft_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md), [system_ESDDocument](https://altiumdeveloper.github.io/cdm/llms/classes/system_ESDDocument.md), [system_GlobalESD](https://altiumdeveloper.github.io/cdm/llms/classes/system_GlobalESD.md), [system_SdmSystemModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModel.md)
 - HTML page: [classes/core_Activity/](https://altiumdeveloper.github.io/cdm/classes/core_Activity/)
 
 Abstract base for process and work objects — things that happen, use inputs, and produce outputs. Examples: projects, design reviews, design workflows.
@@ -2023,7 +2047,7 @@ Abstract base for process and work objects — things that happen, use inputs, a
 - Bounded context: [core](https://altiumdeveloper.github.io/cdm/llms/core.md)
 - Kind: Artifact, abstract
 - Is a: [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md)
-- Subclasses: [con_EnvironmentConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/con_EnvironmentConfiguration.md), [con_SchematicTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/con_SchematicTemplate.md), [con_SchematicTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/con_SchematicTemplateRevision.md), [cus_Script](https://altiumdeveloper.github.io/cdm/llms/classes/cus_Script.md), [cus_ScriptExecution](https://altiumdeveloper.github.io/cdm/llms/classes/cus_ScriptExecution.md), [cus_ScriptVersion](https://altiumdeveloper.github.io/cdm/llms/classes/cus_ScriptVersion.md), [des_ManufacturingPackage](https://altiumdeveloper.github.io/cdm/llms/classes/des_ManufacturingPackage.md), [des_ProjectRelease](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectRelease.md), [des_ProjectTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectTemplate.md), [des_ProjectTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectTemplateRevision.md), [des_RuleCheck](https://altiumdeveloper.github.io/cdm/llms/classes/des_RuleCheck.md), [dm_FullStackDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/dm_FullStackDeviceModel.md), [lib_Component](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Component.md), [lib_ComponentRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentRevision.md), [lib_ComponentTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentTemplate.md), [lib_ComponentTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentTemplateRevision.md), [lib_Datasheet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Datasheet.md), [lib_Footprint](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Footprint.md), [lib_FootprintRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_FootprintRevision.md), [lib_ManagedSheet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ManagedSheet.md), [lib_ManagedSheetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ManagedSheetRevision.md), [lib_Part](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Part.md), [lib_PcbSnippet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PcbSnippet.md), [lib_PcbSnippetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PcbSnippetRevision.md), [lib_ReuseBlock](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ReuseBlock.md), [lib_ReuseBlockRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ReuseBlockRevision.md), [lib_SchSnippet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SchSnippet.md), [lib_SchSnippetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SchSnippetRevision.md), [lib_Symbol](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Symbol.md), [lib_SymbolRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SymbolRevision.md), [ota_DeploymentResult](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentResult.md), [ota_Device](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Device.md), [ota_Fleet](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Fleet.md), [ota_Package](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Package.md), [plt_Application](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Application.md), [plt_EventSubscription](https://altiumdeveloper.github.io/cdm/llms/classes/plt_EventSubscription.md), [plt_LifecycleDefinition](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleDefinition.md), [plt_NamingScheme](https://altiumdeveloper.github.io/cdm/llms/classes/plt_NamingScheme.md), [plt_Organization](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Organization.md), [plt_SolutionRelease](https://altiumdeveloper.github.io/cdm/llms/classes/plt_SolutionRelease.md), [plt_User](https://altiumdeveloper.github.io/cdm/llms/classes/plt_User.md), [plt_UserGroup](https://altiumdeveloper.github.io/cdm/llms/classes/plt_UserGroup.md), [plt_Workspace](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Workspace.md), [plt_WorkspaceGroup](https://altiumdeveloper.github.io/cdm/llms/classes/plt_WorkspaceGroup.md), [plt_WorkspaceUser](https://altiumdeveloper.github.io/cdm/llms/classes/plt_WorkspaceUser.md), [pro_BomRelease](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomRelease.md), [req_Requirement](https://altiumdeveloper.github.io/cdm/llms/classes/req_Requirement.md), [req_RequirementBaseline](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementBaseline.md), [req_RequirementRevision](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementRevision.md), [req_RequirementSpecification](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementSpecification.md), [sft_AIModel](https://altiumdeveloper.github.io/cdm/llms/classes/sft_AIModel.md), [sft_BuildArtifact](https://altiumdeveloper.github.io/cdm/llms/classes/sft_BuildArtifact.md), [sft_DeviceConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md), [sft_DeviceConfigurationRevision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md), [sft_SoftwareRelease](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md), [sup_Company](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Company.md), [sup_EvalKit](https://altiumdeveloper.github.io/cdm/llms/classes/sup_EvalKit.md), [sup_Offer](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Offer.md), [sup_Part](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Part.md), [sup_PartFamily](https://altiumdeveloper.github.io/cdm/llms/classes/sup_PartFamily.md), [sup_PartGroup](https://altiumdeveloper.github.io/cdm/llms/classes/sup_PartGroup.md), [sup_ReferenceDesign](https://altiumdeveloper.github.io/cdm/llms/classes/sup_ReferenceDesign.md), [sup_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/sup_SoftwareProject.md), [sup_SolutionTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/sup_SolutionTemplate.md), [system_SdmSystemModelVersion](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModelVersion.md)
+- Subclasses: [con_EnvironmentConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/con_EnvironmentConfiguration.md), [con_SchematicTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/con_SchematicTemplate.md), [con_SchematicTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/con_SchematicTemplateRevision.md), [cus_Script](https://altiumdeveloper.github.io/cdm/llms/classes/cus_Script.md), [cus_ScriptExecution](https://altiumdeveloper.github.io/cdm/llms/classes/cus_ScriptExecution.md), [cus_ScriptVersion](https://altiumdeveloper.github.io/cdm/llms/classes/cus_ScriptVersion.md), [des_ManufacturingPackage](https://altiumdeveloper.github.io/cdm/llms/classes/des_ManufacturingPackage.md), [des_ProjectRelease](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectRelease.md), [des_ProjectTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectTemplate.md), [des_ProjectTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectTemplateRevision.md), [des_RuleCheck](https://altiumdeveloper.github.io/cdm/llms/classes/des_RuleCheck.md), [dm_FullStackDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/dm_FullStackDeviceModel.md), [lib_Component](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Component.md), [lib_ComponentRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentRevision.md), [lib_ComponentTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentTemplate.md), [lib_ComponentTemplateRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentTemplateRevision.md), [lib_Datasheet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Datasheet.md), [lib_Footprint](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Footprint.md), [lib_FootprintRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_FootprintRevision.md), [lib_ManagedSheet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ManagedSheet.md), [lib_ManagedSheetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ManagedSheetRevision.md), [lib_Part](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Part.md), [lib_PcbSnippet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PcbSnippet.md), [lib_PcbSnippetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PcbSnippetRevision.md), [lib_ReuseBlock](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ReuseBlock.md), [lib_ReuseBlockRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ReuseBlockRevision.md), [lib_SchSnippet](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SchSnippet.md), [lib_SchSnippetRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SchSnippetRevision.md), [lib_Symbol](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Symbol.md), [lib_SymbolRevision](https://altiumdeveloper.github.io/cdm/llms/classes/lib_SymbolRevision.md), [ota_DeploymentResult](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentResult.md), [ota_Device](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Device.md), [ota_Fleet](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Fleet.md), [ota_Package](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Package.md), [plt_Application](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Application.md), [plt_EventSubscription](https://altiumdeveloper.github.io/cdm/llms/classes/plt_EventSubscription.md), [plt_LifecycleDefinition](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleDefinition.md), [plt_NamingScheme](https://altiumdeveloper.github.io/cdm/llms/classes/plt_NamingScheme.md), [plt_Organization](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Organization.md), [plt_SolutionRelease](https://altiumdeveloper.github.io/cdm/llms/classes/plt_SolutionRelease.md), [plt_User](https://altiumdeveloper.github.io/cdm/llms/classes/plt_User.md), [plt_UserGroup](https://altiumdeveloper.github.io/cdm/llms/classes/plt_UserGroup.md), [plt_Workspace](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Workspace.md), [plt_WorkspaceGroup](https://altiumdeveloper.github.io/cdm/llms/classes/plt_WorkspaceGroup.md), [plt_WorkspaceUser](https://altiumdeveloper.github.io/cdm/llms/classes/plt_WorkspaceUser.md), [pro_BomRelease](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomRelease.md), [req_Requirement](https://altiumdeveloper.github.io/cdm/llms/classes/req_Requirement.md), [req_RequirementBaseline](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementBaseline.md), [req_RequirementRevision](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementRevision.md), [req_RequirementSpecification](https://altiumdeveloper.github.io/cdm/llms/classes/req_RequirementSpecification.md), [sft_AIModel](https://altiumdeveloper.github.io/cdm/llms/classes/sft_AIModel.md), [sft_BuildArtifact](https://altiumdeveloper.github.io/cdm/llms/classes/sft_BuildArtifact.md), [sft_DeviceConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfiguration.md), [sft_DeviceConfigurationRevision](https://altiumdeveloper.github.io/cdm/llms/classes/sft_DeviceConfigurationRevision.md), [sft_SoftwareRelease](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareRelease.md), [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md), [sft_TouchMonitoringLog](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md), [sft_TouchTuningResult](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md), [sup_Company](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Company.md), [sup_EvalKit](https://altiumdeveloper.github.io/cdm/llms/classes/sup_EvalKit.md), [sup_Offer](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Offer.md), [sup_Part](https://altiumdeveloper.github.io/cdm/llms/classes/sup_Part.md), [sup_PartFamily](https://altiumdeveloper.github.io/cdm/llms/classes/sup_PartFamily.md), [sup_PartGroup](https://altiumdeveloper.github.io/cdm/llms/classes/sup_PartGroup.md), [sup_ReferenceDesign](https://altiumdeveloper.github.io/cdm/llms/classes/sup_ReferenceDesign.md), [sup_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/sup_SoftwareProject.md), [sup_SolutionTemplate](https://altiumdeveloper.github.io/cdm/llms/classes/sup_SolutionTemplate.md), [system_SdmSystemModelVersion](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModelVersion.md)
 - HTML page: [classes/core_Artifact/](https://altiumdeveloper.github.io/cdm/classes/core_Artifact/)
 
 Abstract base for persistent data objects that are created, stored, versioned, and consumed. Examples: components, documents, system models.
@@ -2101,7 +2125,7 @@ Abstract base for all CDM mixin classes. Provides a common root for mixins witho
 - IRI: `core:Resource` (https://w3id.org/altium/cdm/core/Resource)
 - Bounded context: [core](https://altiumdeveloper.github.io/cdm/llms/core.md)
 - Kind: Resource, abstract
-- Subclasses: [col_Comment](https://altiumdeveloper.github.io/cdm/llms/classes/col_Comment.md), [des_BoardLayer](https://altiumdeveloper.github.io/cdm/llms/classes/des_BoardLayer.md), [des_CompiledDesign](https://altiumdeveloper.github.io/cdm/llms/classes/des_CompiledDesign.md), [des_ComponentPart](https://altiumdeveloper.github.io/cdm/llms/classes/des_ComponentPart.md), [des_DesignParameter](https://altiumdeveloper.github.io/cdm/llms/classes/des_DesignParameter.md), [des_DifferentialPair](https://altiumdeveloper.github.io/cdm/llms/classes/des_DifferentialPair.md), [des_LayerStack](https://altiumdeveloper.github.io/cdm/llms/classes/des_LayerStack.md), [des_Net](https://altiumdeveloper.github.io/cdm/llms/classes/des_Net.md), [des_NetClass](https://altiumdeveloper.github.io/cdm/llms/classes/des_NetClass.md), [des_NetItem](https://altiumdeveloper.github.io/cdm/llms/classes/des_NetItem.md), [des_Pad](https://altiumdeveloper.github.io/cdm/llms/classes/des_Pad.md), [des_PcbComponent](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbComponent.md), [des_PcbLayout](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbLayout.md), [des_PcbNet](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbNet.md), [des_PinInstance](https://altiumdeveloper.github.io/cdm/llms/classes/des_PinInstance.md), [des_PlacedComponent](https://altiumdeveloper.github.io/cdm/llms/classes/des_PlacedComponent.md), [des_Point2D](https://altiumdeveloper.github.io/cdm/llms/classes/des_Point2D.md), [des_ProjectParameter](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectParameter.md), [des_ProjectVariant](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectVariant.md), [des_Rectangle2D](https://altiumdeveloper.github.io/cdm/llms/classes/des_Rectangle2D.md), [des_SchematicSheet](https://altiumdeveloper.github.io/cdm/llms/classes/des_SchematicSheet.md), [des_Stackup](https://altiumdeveloper.github.io/cdm/llms/classes/des_Stackup.md), [des_Track](https://altiumdeveloper.github.io/cdm/llms/classes/des_Track.md), [des_VariantVariation](https://altiumdeveloper.github.io/cdm/llms/classes/des_VariantVariation.md), [des_Via](https://altiumdeveloper.github.io/cdm/llms/classes/des_Via.md), [des_Wire](https://altiumdeveloper.github.io/cdm/llms/classes/des_Wire.md), [dm_AddressBlock](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressBlock.md), [dm_AddressMap](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressMap.md), [dm_AddressSegment](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressSegment.md), [dm_ConfiguredDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/dm_ConfiguredDeviceModel.md), [dm_FieldEnum](https://altiumdeveloper.github.io/cdm/llms/classes/dm_FieldEnum.md), [dm_Memory](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Memory.md), [dm_Peripheral](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Peripheral.md), [dm_PeripheralConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralConfiguration.md), [dm_PeripheralInstance](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralInstance.md), [dm_PeripheralMode](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralMode.md), [dm_PeripheralParameter](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralParameter.md), [dm_PeripheralPinConfig](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralPinConfig.md), [dm_PeripheralPinDependencyConfig](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralPinDependencyConfig.md), [dm_Pin](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Pin.md), [dm_Port](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Port.md), [dm_PortConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfiguration.md), [dm_PortConfigurationDependency](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfigurationDependency.md), [dm_PortConfigurationEnumValue](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfigurationEnumValue.md), [dm_PortConnection](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConnection.md), [dm_PortFunction](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortFunction.md), [dm_Processor](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Processor.md), [dm_Register](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Register.md), [dm_RegisterField](https://altiumdeveloper.github.io/cdm/llms/classes/dm_RegisterField.md), [lib_ComponentParameter](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentParameter.md), [lib_PartChoice](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartChoice.md), [lib_PartChoiceList](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartChoiceList.md), [lib_Pin](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Pin.md), [ota_DeploymentAssignment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentAssignment.md), [ota_DeviceMetrics](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeviceMetrics.md), [ota_MetricDataPoint](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricDataPoint.md), [ota_MetricSeries](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricSeries.md), [ota_PackageHash](https://altiumdeveloper.github.io/cdm/llms/classes/ota_PackageHash.md), [plt_LifecycleStage](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleStage.md), [plt_LifecycleState](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleState.md), [pro_BomIssue](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomIssue.md), [pro_BomItem](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomItem.md), [pro_BomItemElement](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomItemElement.md), [req_Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/req_Artifact.md), [sft_PinAssignment](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignment.md), [sft_PinAssignmentModel](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignmentModel.md), [system_Connection](https://altiumdeveloper.github.io/cdm/llms/classes/system_Connection.md), [system_Endpoint](https://altiumdeveloper.github.io/cdm/llms/classes/system_Endpoint.md), [system_FunctionalBlock](https://altiumdeveloper.github.io/cdm/llms/classes/system_FunctionalBlock.md), [system_HardwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/system_HardwareProject.md), [system_KeyComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_KeyComponent.md), [system_Parameter](https://altiumdeveloper.github.io/cdm/llms/classes/system_Parameter.md), [system_Port](https://altiumdeveloper.github.io/cdm/llms/classes/system_Port.md), [system_PortAssociation](https://altiumdeveloper.github.io/cdm/llms/classes/system_PortAssociation.md), [system_SdmAuthoringApplication](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmAuthoringApplication.md), [system_SdmClientMetadata](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmClientMetadata.md), [system_SdmConnection](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmConnection.md), [system_SdmDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmDeviceModel.md), [system_SdmEndpoint](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmEndpoint.md), [system_SdmFunctionalBlock](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmFunctionalBlock.md), [system_SdmFunctionalModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmFunctionalModel.md), [system_SdmHardwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmHardwareComponent.md), [system_SdmHardwareModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmHardwareModel.md), [system_SdmPort](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmPort.md), [system_SdmSoftwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareComponent.md), [system_SdmSoftwareModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareModel.md), [system_SdmSoftwareSpecification](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareSpecification.md), [system_SdmSoftwareStackInstance](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareStackInstance.md), [system_SdmSystemModelVersionMetadata](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModelVersionMetadata.md), [system_SoftwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SoftwareComponent.md), [system_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/system_SoftwareProject.md)
+- Subclasses: [col_Comment](https://altiumdeveloper.github.io/cdm/llms/classes/col_Comment.md), [des_BoardLayer](https://altiumdeveloper.github.io/cdm/llms/classes/des_BoardLayer.md), [des_CompiledDesign](https://altiumdeveloper.github.io/cdm/llms/classes/des_CompiledDesign.md), [des_ComponentPart](https://altiumdeveloper.github.io/cdm/llms/classes/des_ComponentPart.md), [des_DesignParameter](https://altiumdeveloper.github.io/cdm/llms/classes/des_DesignParameter.md), [des_DifferentialPair](https://altiumdeveloper.github.io/cdm/llms/classes/des_DifferentialPair.md), [des_LayerStack](https://altiumdeveloper.github.io/cdm/llms/classes/des_LayerStack.md), [des_Net](https://altiumdeveloper.github.io/cdm/llms/classes/des_Net.md), [des_NetClass](https://altiumdeveloper.github.io/cdm/llms/classes/des_NetClass.md), [des_NetItem](https://altiumdeveloper.github.io/cdm/llms/classes/des_NetItem.md), [des_Pad](https://altiumdeveloper.github.io/cdm/llms/classes/des_Pad.md), [des_PcbComponent](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbComponent.md), [des_PcbLayout](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbLayout.md), [des_PcbNet](https://altiumdeveloper.github.io/cdm/llms/classes/des_PcbNet.md), [des_PinInstance](https://altiumdeveloper.github.io/cdm/llms/classes/des_PinInstance.md), [des_PlacedComponent](https://altiumdeveloper.github.io/cdm/llms/classes/des_PlacedComponent.md), [des_Point2D](https://altiumdeveloper.github.io/cdm/llms/classes/des_Point2D.md), [des_ProjectParameter](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectParameter.md), [des_ProjectVariant](https://altiumdeveloper.github.io/cdm/llms/classes/des_ProjectVariant.md), [des_Rectangle2D](https://altiumdeveloper.github.io/cdm/llms/classes/des_Rectangle2D.md), [des_SchematicSheet](https://altiumdeveloper.github.io/cdm/llms/classes/des_SchematicSheet.md), [des_Stackup](https://altiumdeveloper.github.io/cdm/llms/classes/des_Stackup.md), [des_Track](https://altiumdeveloper.github.io/cdm/llms/classes/des_Track.md), [des_VariantVariation](https://altiumdeveloper.github.io/cdm/llms/classes/des_VariantVariation.md), [des_Via](https://altiumdeveloper.github.io/cdm/llms/classes/des_Via.md), [des_Wire](https://altiumdeveloper.github.io/cdm/llms/classes/des_Wire.md), [dm_AddressBlock](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressBlock.md), [dm_AddressMap](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressMap.md), [dm_AddressSegment](https://altiumdeveloper.github.io/cdm/llms/classes/dm_AddressSegment.md), [dm_ConfiguredDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/dm_ConfiguredDeviceModel.md), [dm_FieldEnum](https://altiumdeveloper.github.io/cdm/llms/classes/dm_FieldEnum.md), [dm_Memory](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Memory.md), [dm_Peripheral](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Peripheral.md), [dm_PeripheralConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralConfiguration.md), [dm_PeripheralInstance](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralInstance.md), [dm_PeripheralMode](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralMode.md), [dm_PeripheralParameter](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralParameter.md), [dm_PeripheralPinConfig](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralPinConfig.md), [dm_PeripheralPinDependencyConfig](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PeripheralPinDependencyConfig.md), [dm_Pin](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Pin.md), [dm_Port](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Port.md), [dm_PortConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfiguration.md), [dm_PortConfigurationDependency](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfigurationDependency.md), [dm_PortConfigurationEnumValue](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConfigurationEnumValue.md), [dm_PortConnection](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortConnection.md), [dm_PortFunction](https://altiumdeveloper.github.io/cdm/llms/classes/dm_PortFunction.md), [dm_Processor](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Processor.md), [dm_Register](https://altiumdeveloper.github.io/cdm/llms/classes/dm_Register.md), [dm_RegisterField](https://altiumdeveloper.github.io/cdm/llms/classes/dm_RegisterField.md), [lib_ComponentParameter](https://altiumdeveloper.github.io/cdm/llms/classes/lib_ComponentParameter.md), [lib_PartChoice](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartChoice.md), [lib_PartChoiceList](https://altiumdeveloper.github.io/cdm/llms/classes/lib_PartChoiceList.md), [lib_Pin](https://altiumdeveloper.github.io/cdm/llms/classes/lib_Pin.md), [ota_DeploymentAssignment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentAssignment.md), [ota_DeviceMetrics](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeviceMetrics.md), [ota_MetricDataPoint](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricDataPoint.md), [ota_MetricSeries](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricSeries.md), [ota_PackageHash](https://altiumdeveloper.github.io/cdm/llms/classes/ota_PackageHash.md), [plt_LifecycleStage](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleStage.md), [plt_LifecycleState](https://altiumdeveloper.github.io/cdm/llms/classes/plt_LifecycleState.md), [pro_BomIssue](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomIssue.md), [pro_BomItem](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomItem.md), [pro_BomItemElement](https://altiumdeveloper.github.io/cdm/llms/classes/pro_BomItemElement.md), [req_Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/req_Artifact.md), [sft_PinAssignment](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignment.md), [sft_PinAssignmentModel](https://altiumdeveloper.github.io/cdm/llms/classes/sft_PinAssignmentModel.md), [sft_TouchGroupConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md), [sft_TouchInterface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md), [sft_TouchInterfacePin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md), [sft_TouchMeasurementPacket](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md), [sft_TouchMeasurementValue](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md), [sft_TouchTuningParameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md), [system_Connection](https://altiumdeveloper.github.io/cdm/llms/classes/system_Connection.md), [system_Endpoint](https://altiumdeveloper.github.io/cdm/llms/classes/system_Endpoint.md), [system_FunctionalBlock](https://altiumdeveloper.github.io/cdm/llms/classes/system_FunctionalBlock.md), [system_HardwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/system_HardwareProject.md), [system_KeyComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_KeyComponent.md), [system_Parameter](https://altiumdeveloper.github.io/cdm/llms/classes/system_Parameter.md), [system_Port](https://altiumdeveloper.github.io/cdm/llms/classes/system_Port.md), [system_PortAssociation](https://altiumdeveloper.github.io/cdm/llms/classes/system_PortAssociation.md), [system_SdmAuthoringApplication](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmAuthoringApplication.md), [system_SdmClientMetadata](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmClientMetadata.md), [system_SdmConnection](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmConnection.md), [system_SdmDeviceModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmDeviceModel.md), [system_SdmEndpoint](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmEndpoint.md), [system_SdmFunctionalBlock](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmFunctionalBlock.md), [system_SdmFunctionalModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmFunctionalModel.md), [system_SdmHardwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmHardwareComponent.md), [system_SdmHardwareModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmHardwareModel.md), [system_SdmPort](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmPort.md), [system_SdmSoftwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareComponent.md), [system_SdmSoftwareModel](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareModel.md), [system_SdmSoftwareSpecification](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareSpecification.md), [system_SdmSoftwareStackInstance](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSoftwareStackInstance.md), [system_SdmSystemModelVersionMetadata](https://altiumdeveloper.github.io/cdm/llms/classes/system_SdmSystemModelVersionMetadata.md), [system_SoftwareComponent](https://altiumdeveloper.github.io/cdm/llms/classes/system_SoftwareComponent.md), [system_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/system_SoftwareProject.md)
 - Mixins (instantiates): [core_WithPlatformAPI](https://altiumdeveloper.github.io/cdm/llms/classes/core_WithPlatformAPI.md)
 - HTML page: [classes/core_Resource/](https://altiumdeveloper.github.io/cdm/classes/core_Resource/)
 
@@ -7546,6 +7570,35 @@ The configuration of a device (e.g. an MCU placed as a hardware component in an 
 
 ---
 
+# File: llms/classes/sft_HidProject.md
+
+# Human Interface Device Project (sft_HidProject)
+
+- Name: `sft_HidProject`
+- IRI: `sft:HidProject` (https://w3id.org/altium/cdm/software/HidProject)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Activity
+- Is a: [core_Activity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Activity.md)
+- Mixins: [plt_SolutionItem](https://altiumdeveloper.github.io/cdm/llms/classes/plt_SolutionItem.md)
+- Maturity: EXPERIMENTAL
+- HTML page: [classes/sft_HidProject/](https://altiumdeveloper.github.io/cdm/classes/sft_HidProject/)
+
+A human interface device (HID) project of a Renesas 365 solution: the setup of the capacitive touch inputs, such as buttons, sliders and wheels, of a device. It holds the touch configurations that set up and tune the capacitive touch sensing.
+
+## GRID
+
+`grid:workspace:{workspace-id}:software:hid-project/{id}`
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| touchConfigurations | [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | * | The touch configurations of the project. | core_hasPart |  |
+| partOfSolution | [plt_Solution](https://altiumdeveloper.github.io/cdm/llms/classes/plt_Solution.md) | * |  | core_partOf | [plt_SolutionItem](https://altiumdeveloper.github.io/cdm/llms/classes/plt_SolutionItem.md) |
+| id | GRID | 1 | Globally unique identifier across the whole platform. |  | [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md) |
+
+---
+
 # File: llms/classes/sft_PinAssignment.md
 
 # Pin Assignment (sft_PinAssignment)
@@ -7694,6 +7747,299 @@ The software part of a Renesas 365 solution, developed in the built-in Web IDE (
 | From | Field | Cardinality | Relation |
 | --- | --- | --- | --- |
 | [sft_SoftwareProject](https://altiumdeveloper.github.io/cdm/llms/classes/sft_SoftwareProject.md) | releases | * | core_releases |
+
+---
+
+# File: llms/classes/sft_TouchConfiguration.md
+
+# Touch Configuration (sft_TouchConfiguration)
+
+- Name: `sft_TouchConfiguration`
+- IRI: `sft:TouchConfiguration` (https://w3id.org/altium/cdm/software/TouchConfiguration)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Artifact
+- Is a: [core_Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/core_Artifact.md)
+- Maturity: EXPERIMENTAL
+- HTML page: [classes/sft_TouchConfiguration/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchConfiguration/)
+
+The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the pins they use, and the groups they are sensed in. Tuning results and monitoring logs are recorded against it.
+
+## GRID
+
+`grid:workspace:{workspace-id}:software:touch-configuration/{id}`
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| presetNumber | integer | 0..1 | The number of the preset the configuration uses. |  |  |
+| locked | boolean | 0..1 | Whether the configuration is locked against changes. |  |  |
+| touchInterfaces | [sft_TouchInterface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) | * | The touch interfaces of the configuration. |  |  |
+| groupConfigurations | [sft_TouchGroupConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) | * | The groups the touch interfaces are sensed in. |  |  |
+| tuningResults | [sft_TouchTuningResult](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) | * | The tuning results recorded for the configuration. | core_hasPart |  |
+| monitoringLogs | [sft_TouchMonitoringLog](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) | * | The monitoring logs recorded for the configuration. | core_hasPart |  |
+| id | GRID | 1 | Globally unique identifier across the whole platform. |  | [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md) |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_HidProject](https://altiumdeveloper.github.io/cdm/llms/classes/sft_HidProject.md) | touchConfigurations | * | core_hasPart |
+
+---
+
+# File: llms/classes/sft_TouchGroupConfiguration.md
+
+# Touch Group Configuration (sft_TouchGroupConfiguration)
+
+- Name: `sft_TouchGroupConfiguration`
+- IRI: `sft:TouchGroupConfiguration` (https://w3id.org/altium/cdm/software/TouchGroupConfiguration)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchGroupConfiguration/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchGroupConfiguration/)
+
+A group of touch interfaces of a touch configuration that share one sensing method (self or mutual capacitance) and its settings.
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| id | string | 1 | Local unique identifier within a given context. |  |  |
+| touchInterfaces | [sft_TouchInterface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) | * | The touch interfaces in the group, referenced by their IDs. |  |  |
+| sensingMethod | [sft_TouchSensingMethod](https://altiumdeveloper.github.io/cdm/llms/enums/sft_TouchSensingMethod.md) | 0..1 | Whether the group uses self-capacitance or mutual-capacitance sensing. |  |  |
+| enable1 | boolean | 0..1 | The first enable flag of the group. |  |  |
+| enable2 | boolean | 0..1 | The second enable flag of the group. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | groupConfigurations | * |  |
+| [sft_TouchTuningParameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) | group | 0..1 |  |
+
+---
+
+# File: llms/classes/sft_TouchInterface.md
+
+# Touch Interface (sft_TouchInterface)
+
+- Name: `sft_TouchInterface`
+- IRI: `sft:TouchInterface` (https://w3id.org/altium/cdm/software/TouchInterface)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchInterface/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchInterface/)
+
+A touch input of a touch configuration, such as a button, slider or wheel, sensed through one or more pins of the device.
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| id | string | 1 | Local unique identifier within a given context. |  |  |
+| type | string | 0..1 | The kind of touch interface, for example button, slider or wheel. |  |  |
+| pins | [sft_TouchInterfacePin](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterfacePin.md) | * | The device pins the touch interface is sensed through. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | touchInterfaces | * |  |
+| [sft_TouchGroupConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) | touchInterfaces | * |  |
+| [sft_TouchTuningParameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) | touchInterface | 0..1 |  |
+
+---
+
+# File: llms/classes/sft_TouchInterfacePin.md
+
+# Touch Interface Pin (sft_TouchInterfacePin)
+
+- Name: `sft_TouchInterfacePin`
+- IRI: `sft:TouchInterfacePin` (https://w3id.org/altium/cdm/software/TouchInterfacePin)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchInterfacePin/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchInterfacePin/)
+
+A device pin that a touch interface is sensed through, with the resistance on its sensor line.
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| pinNumber | string | 1 | The number of the device pin. |  |  |
+| resistance | float | 0..1 | The resistance on the sensor line connected to the pin. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchInterface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) | pins | * |  |
+
+---
+
+# File: llms/classes/sft_TouchMeasurementPacket.md
+
+# Touch Measurement Packet (sft_TouchMeasurementPacket)
+
+- Name: `sft_TouchMeasurementPacket`
+- IRI: `sft:TouchMeasurementPacket` (https://w3id.org/altium/cdm/software/TouchMeasurementPacket)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchMeasurementPacket/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchMeasurementPacket/)
+
+The measurement results a device reported at one point in time, with a header of metadata.
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| timestamp | datetime | 0..1 | The time the measurements were taken. |  |  |
+| header | string | 0..1 | The metadata header of the packet. |  |  |
+| values | [sft_TouchMeasurementValue](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementValue.md) | * | The measured values in the packet. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchMonitoringLog](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMonitoringLog.md) | packets | * |  |
+
+---
+
+# File: llms/classes/sft_TouchMeasurementValue.md
+
+# Touch Measurement Value (sft_TouchMeasurementValue)
+
+- Name: `sft_TouchMeasurementValue`
+- IRI: `sft:TouchMeasurementValue` (https://w3id.org/altium/cdm/software/TouchMeasurementValue)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchMeasurementValue/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchMeasurementValue/)
+
+One named value in a measurement packet, such as the measurement of a button or the threshold of a slider.
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| name | string | 1 | What the value measures, for example Button1 or Slider Threshold. |  |  |
+| value | float | 1 | The measured value. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchMeasurementPacket](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) | values | * |  |
+
+---
+
+# File: llms/classes/sft_TouchMonitoringLog.md
+
+# Touch Monitoring Log (sft_TouchMonitoringLog)
+
+- Name: `sft_TouchMonitoringLog`
+- IRI: `sft:TouchMonitoringLog` (https://w3id.org/altium/cdm/software/TouchMonitoringLog)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Artifact
+- Is a: [core_Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/core_Artifact.md)
+- Maturity: EXPERIMENTAL
+- HTML page: [classes/sft_TouchMonitoringLog/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchMonitoringLog/)
+
+A record of the capacitive touch measurements a device reported while running a touch configuration, as a series of measurement packets over time.
+
+## GRID
+
+`grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}`
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| packets | [sft_TouchMeasurementPacket](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchMeasurementPacket.md) | * | The measurement packets of the log, in time order. |  |  |
+| id | GRID | 1 | Globally unique identifier across the whole platform. |  | [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md) |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | monitoringLogs | * | core_hasPart |
+
+---
+
+# File: llms/classes/sft_TouchTuningParameters.md
+
+# Touch Tuning Parameters (sft_TouchTuningParameters)
+
+- Name: `sft_TouchTuningParameters`
+- IRI: `sft:TouchTuningParameters` (https://w3id.org/altium/cdm/software/TouchTuningParameters)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Resource
+- Is a: [core_Resource](https://altiumdeveloper.github.io/cdm/llms/classes/core_Resource.md)
+- HTML page: [classes/sft_TouchTuningParameters/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchTuningParameters/)
+
+The tuned sensing parameters of one touch interface in one group: detection settings (threshold, hysteresis and offset), parasitic capacitances, drive and measurement timing, and the settings of the device's capacitive touch sensing unit (CTSU).
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| group | [sft_TouchGroupConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) | 0..1 | The group the parameters apply to, referenced by its ID. |  |  |
+| touchInterface | [sft_TouchInterface](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchInterface.md) | 0..1 | The touch interface the parameters apply to, referenced by its ID. |  |  |
+| interfaceKind | string | 0..1 | The kind of the tuned touch interface, for example button, slider or wheel. |  |  |
+| parasiticCapacitance | float | 0..1 | The parasitic capacitance of the sensor electrode. |  |  |
+| txParasiticCapacitance | float | 0..1 | The parasitic capacitance of the transmit (TX) electrode, for mutual-capacitance sensing. |  |  |
+| rxParasiticCapacitance | float | 0..1 | The parasitic capacitance of the receive (RX) electrode, for mutual-capacitance sensing. |  |  |
+| drivePulse | float | 0..1 | The drive pulse setting used to charge the sensor electrode. |  |  |
+| threshold | integer | 0..1 | The measurement change above which a touch is detected. |  |  |
+| offsetValue | integer | 0..1 | The offset value applied to the measurement. |  |  |
+| hysteresis | integer | 0..1 | The hysteresis applied to the threshold, so that a touch is not released on small changes. |  |  |
+| measurementTime | float | 0..1 | The time one measurement takes. |  |  |
+| ctsuDiv | integer | 0..1 | The value of the CTSUDIV setting of the CTSU. |  |  |
+| ctsuSnum | integer | 0..1 | The value of the CTSUSNUM setting of the CTSU. |  |  |
+| ctsuSo | integer | 0..1 | The value of the CTSUSO setting of the CTSU. |  |  |
+| ctsuSdpa | integer | 0..1 | The value of the CTSUSDPA setting of the CTSU. |  |  |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchTuningResult](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningResult.md) | parameters | * |  |
+
+---
+
+# File: llms/classes/sft_TouchTuningResult.md
+
+# Touch Tuning Result (sft_TouchTuningResult)
+
+- Name: `sft_TouchTuningResult`
+- IRI: `sft:TouchTuningResult` (https://w3id.org/altium/cdm/software/TouchTuningResult)
+- Bounded context: [software](https://altiumdeveloper.github.io/cdm/llms/software.md)
+- Kind: Artifact
+- Is a: [core_Artifact](https://altiumdeveloper.github.io/cdm/llms/classes/core_Artifact.md)
+- Maturity: EXPERIMENTAL
+- HTML page: [classes/sft_TouchTuningResult/](https://altiumdeveloper.github.io/cdm/classes/sft_TouchTuningResult/)
+
+The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces and groups.
+
+## GRID
+
+`grid:workspace:{workspace-id}:software:touch-tuning-result/{id}`
+
+## Attributes
+
+| Field | Range | Cardinality | Description | Relation | Inherited from |
+| --- | --- | --- | --- | --- | --- |
+| parameters | [sft_TouchTuningParameters](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchTuningParameters.md) | * | The tuning parameters, one set per touch interface and group. |  |  |
+| id | GRID | 1 | Globally unique identifier across the whole platform. |  | [core_Entity](https://altiumdeveloper.github.io/cdm/llms/classes/core_Entity.md) |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchConfiguration.md) | tuningResults | * | core_hasPart |
 
 ---
 
@@ -9754,6 +10100,32 @@ The method used to aggregate the values a device reported within one time bucket
 | From | Field | Cardinality | Relation |
 | --- | --- | --- | --- |
 | [ota_MetricSeries](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricSeries.md) | aggregationMethod | 0..1 |  |
+
+---
+
+# File: llms/enums/sft_TouchSensingMethod.md
+
+# Touch Sensing Method (sft_TouchSensingMethod)
+
+- Name: `sft_TouchSensingMethod`
+- IRI: `sft:TouchSensingMethod` (https://w3id.org/altium/cdm/software/TouchSensingMethod)
+- Kind: enumeration
+- HTML page: [enums/sft_TouchSensingMethod/](https://altiumdeveloper.github.io/cdm/enums/sft_TouchSensingMethod/)
+
+The capacitive sensing method used for a group of touch interfaces.
+
+## Values
+
+| Value | Description |
+| --- | --- |
+| `Self` | Self-capacitance sensing, which measures each electrode against ground. |
+| `Mutual` | Mutual-capacitance sensing, which measures the capacitance between a transmit (TX) and a receive (RX) electrode. |
+
+## Referenced by
+
+| From | Field | Cardinality | Relation |
+| --- | --- | --- | --- |
+| [sft_TouchGroupConfiguration](https://altiumdeveloper.github.io/cdm/llms/classes/sft_TouchGroupConfiguration.md) | sensingMethod | 0..1 |  |
 
 ---
 

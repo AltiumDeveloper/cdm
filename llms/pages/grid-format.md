@@ -212,8 +212,12 @@ Bounded context page: [Software](../software.md).
 | [AI Model](../classes/sft_AIModel.md) | `grid:workspace:{workspace-id}:software:ai-model/{id}` |
 | [Device Configuration](../classes/sft_DeviceConfiguration.md) | `grid:workspace:{workspace-id}:software:device-configuration/{id}` |
 | [Device Configuration Revision](../classes/sft_DeviceConfigurationRevision.md) | `grid:workspace:{workspace-id}:software:device-configuration-revision/{id}` |
+| [Human Interface Device Project](../classes/sft_HidProject.md) | `grid:workspace:{workspace-id}:software:hid-project/{id}` |
 | [Software Project](../classes/sft_SoftwareProject.md) | `grid:workspace:{workspace-id}:software:software-project/{id}` |
 | [Software Release](../classes/sft_SoftwareRelease.md) | `grid:workspace:{workspace-id}:software:software-release/{id}` |
+| [Touch Configuration](../classes/sft_TouchConfiguration.md) | `grid:workspace:{workspace-id}:software:touch-configuration/{id}` |
+| [Touch Monitoring Log](../classes/sft_TouchMonitoringLog.md) | `grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}` |
+| [Touch Tuning Result](../classes/sft_TouchTuningResult.md) | `grid:workspace:{workspace-id}:software:touch-tuning-result/{id}` |
 
 ### Over-the-Air Updates
 

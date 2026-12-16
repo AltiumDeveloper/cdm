@@ -4099,6 +4099,25 @@
    "subset": "software",
    "title": "Device Configuration Revision"
   },
+  "sft_HidProject": {
+   "class_uri": "sft:HidProject",
+   "grid": "grid:workspace:{workspace-id}:software:hid-project/{id}",
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Human Interface Device Project"
+  },
   "sft_PinAssignment": {
    "class_uri": "sft:PinAssignment",
    "grid": null,
@@ -4201,6 +4220,177 @@
    },
    "subset": "software",
    "title": "Software Release"
+  },
+  "sft_TouchConfiguration": {
+   "class_uri": "sft:TouchConfiguration",
+   "grid": "grid:workspace:{workspace-id}:software:touch-configuration/{id}",
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Configuration"
+  },
+  "sft_TouchGroupConfiguration": {
+   "class_uri": "sft:TouchGroupConfiguration",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Group Configuration"
+  },
+  "sft_TouchInterface": {
+   "class_uri": "sft:TouchInterface",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Interface"
+  },
+  "sft_TouchInterfacePin": {
+   "class_uri": "sft:TouchInterfacePin",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Interface Pin"
+  },
+  "sft_TouchMeasurementPacket": {
+   "class_uri": "sft:TouchMeasurementPacket",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Measurement Packet"
+  },
+  "sft_TouchMeasurementValue": {
+   "class_uri": "sft:TouchMeasurementValue",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Measurement Value"
+  },
+  "sft_TouchMonitoringLog": {
+   "class_uri": "sft:TouchMonitoringLog",
+   "grid": "grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}",
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Monitoring Log"
+  },
+  "sft_TouchTuningParameters": {
+   "class_uri": "sft:TouchTuningParameters",
+   "grid": null,
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Tuning Parameters"
+  },
+  "sft_TouchTuningResult": {
+   "class_uri": "sft:TouchTuningResult",
+   "grid": "grid:workspace:{workspace-id}:software:touch-tuning-result/{id}",
+   "hub": {
+    "ad_sdk": [],
+    "ad_sdk_missing": [],
+    "api": null,
+    "api_from": null,
+    "api_missing": null,
+    "links": [],
+    "mappings": [],
+    "nexar": null,
+    "nexar_missing": null,
+    "product_docs_none": false,
+    "terms": []
+   },
+   "subset": "software",
+   "title": "Touch Tuning Result"
   },
   "sup_Company": {
    "class_uri": "sup:Company",

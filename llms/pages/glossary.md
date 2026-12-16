@@ -121,6 +121,7 @@ Product terms and class names of the model. A term used by several classes is li
 | Hardware Project Release | [Hardware Project Release](../classes/des_ProjectRelease.md) (`des_ProjectRelease`) | design | title | [Design Project Release](https://www.altium.com/documentation/altium-designer/preparing-for-manufacture/design-release) |
 | Hardware Project Variant | [Hardware Project Variant](../classes/des_ProjectVariant.md) (`des_ProjectVariant`) | design | title | [Design Variants](https://www.altium.com/documentation/altium-designer/design-variants) |
 | Harness Project | [Harness Project](../classes/des_HarnessProject.md) (`des_HarnessProject`) | design | title | [Harness Design](https://www.altium.com/documentation/altium-designer/harness-design) |
+| Human Interface Device Project | [Human Interface Device Project](../classes/sft_HidProject.md) (`sft_HidProject`) | software | title |  |
 
 **Hardware Component — 2 meanings**
 
@@ -317,6 +318,15 @@ Product terms and class names of the model. A term used by several classes is li
 | Term | Class | Bounded context | Kind | Product documentation |
 | --- | --- | --- | --- | --- |
 | Task | [Task](../classes/col_Task.md) (`col_Task`) | collaboration | title | [Working with Tasks](https://www.altium.com/documentation/altium-365/tasks) |
+| Touch Configuration | [Touch Configuration](../classes/sft_TouchConfiguration.md) (`sft_TouchConfiguration`) | software | title |  |
+| Touch Group Configuration | [Touch Group Configuration](../classes/sft_TouchGroupConfiguration.md) (`sft_TouchGroupConfiguration`) | software | title |  |
+| Touch Interface | [Touch Interface](../classes/sft_TouchInterface.md) (`sft_TouchInterface`) | software | title |  |
+| Touch Interface Pin | [Touch Interface Pin](../classes/sft_TouchInterfacePin.md) (`sft_TouchInterfacePin`) | software | title |  |
+| Touch Measurement Packet | [Touch Measurement Packet](../classes/sft_TouchMeasurementPacket.md) (`sft_TouchMeasurementPacket`) | software | title |  |
+| Touch Measurement Value | [Touch Measurement Value](../classes/sft_TouchMeasurementValue.md) (`sft_TouchMeasurementValue`) | software | title |  |
+| Touch Monitoring Log | [Touch Monitoring Log](../classes/sft_TouchMonitoringLog.md) (`sft_TouchMonitoringLog`) | software | title |  |
+| Touch Tuning Parameters | [Touch Tuning Parameters](../classes/sft_TouchTuningParameters.md) (`sft_TouchTuningParameters`) | software | title |  |
+| Touch Tuning Result | [Touch Tuning Result](../classes/sft_TouchTuningResult.md) (`sft_TouchTuningResult`) | software | title |  |
 | Track | [Track](../classes/des_Track.md) (`des_Track`) | design | title |  |
 
 ## U

@@ -665,6 +665,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_HidProject/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://w3id.org/altium/cdm/classes/sft_PinAssignment/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -678,6 +682,42 @@
     </url>
     <url>
          <loc>https://w3id.org/altium/cdm/classes/sft_SoftwareRelease/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchConfiguration/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchGroupConfiguration/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchInterface/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchInterfacePin/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchMeasurementPacket/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchMeasurementValue/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchMonitoringLog/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchTuningParameters/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/classes/sft_TouchTuningResult/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -926,6 +966,10 @@
     </url>
     <url>
          <loc>https://w3id.org/altium/cdm/enums/ota_MetricAggregationMethod/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/enums/sft_TouchSensingMethod/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
@@ -2549,6 +2593,10 @@
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_HidProject_touchConfigurations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
          <loc>https://w3id.org/altium/cdm/slots/sft_PinAssignmentModel_pins/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
@@ -2598,6 +2646,150 @@
     </url>
     <url>
          <loc>https://w3id.org/altium/cdm/slots/sft_SoftwareRelease_title/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_groupConfigurations/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_locked/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_monitoringLogs/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_presetNumber/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_touchInterfaces/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchConfiguration_tuningResults/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchGroupConfiguration_enable1/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchGroupConfiguration_enable2/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchGroupConfiguration_sensingMethod/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchGroupConfiguration_touchInterfaces/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchInterfacePin_pinNumber/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchInterfacePin_resistance/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchInterface_pins/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchInterface_type/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMeasurementPacket_header/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMeasurementPacket_timestamp/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMeasurementPacket_values/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMeasurementValue_name/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMeasurementValue_value/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchMonitoringLog_packets/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_ctsuDiv/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_ctsuSdpa/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_ctsuSnum/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_ctsuSo/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_drivePulse/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_group/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_hysteresis/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_interfaceKind/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_measurementTime/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_offsetValue/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_parasiticCapacitance/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_rxParasiticCapacitance/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_threshold/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_touchInterface/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningParameters_txParasiticCapacitance/</loc>
+         <lastmod>2026-12-16</lastmod>
+    </url>
+    <url>
+         <loc>https://w3id.org/altium/cdm/slots/sft_TouchTuningResult_parameters/</loc>
          <lastmod>2026-12-16</lastmod>
     </url>
     <url>
