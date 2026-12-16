@@ -9,6 +9,10 @@
 
 Deployment Assignment assigns a package to the ECUs with a given hardware identifier. Deployment requests may name packages only; the provider then resolves the hardware identifier from the package and the target device's ECUs.
 
+## In the API
+
+- Platform API type: `OtaDeploymentAssignment` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |

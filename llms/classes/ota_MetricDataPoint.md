@@ -9,6 +9,10 @@
 
 Metric Data Point is the value of a metric at a point in time.
 
+## In the API
+
+- Platform API type: `OtaMetricDataPoint` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |

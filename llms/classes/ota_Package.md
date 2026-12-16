@@ -10,6 +10,10 @@
 
 Package represents one version of a software package registered for OTA deployment. A package is identified by its name and version; the version list of a package is the set of packages sharing the same name.
 
+## In the API
+
+- Platform API type: `OtaPackage` (object)
+
 ## GRID
 
 `grid:workspace:{workspace-id}:ota:package/{id}`

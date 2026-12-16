@@ -10,6 +10,10 @@
 
 Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. It is kept apart from the deployment, which records the request: the request is fixed when it is created, while the result is updated from the reports of the device as the update progresses. A device deployment has one result; a fleet deployment has one result per device of the fleet.
 
+## In the API
+
+- Platform API type: `OtaDeploymentResult` (object)
+
 ## GRID
 
 `grid:workspace:{workspace-id}:ota:deployment-result/{id}`

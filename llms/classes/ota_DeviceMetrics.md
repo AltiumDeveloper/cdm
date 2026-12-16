@@ -9,6 +9,10 @@
 
 The metric series reported by one device.
 
+## In the API
+
+- Platform API type: `OtaDeviceMetrics` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |

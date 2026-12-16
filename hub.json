@@ -2825,7 +2825,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaDeployment",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2844,7 +2848,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaDeploymentAssignment",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2863,7 +2871,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaDeploymentResult",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2882,7 +2894,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaDevice",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2901,7 +2917,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaDeviceMetrics",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2920,7 +2940,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaFleet",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2939,7 +2963,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaMetricDataPoint",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2958,7 +2986,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaMetricSeries",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2977,7 +3009,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaPackage",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -2996,7 +3032,11 @@
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
-    "api": null,
+    "api": {
+     "kind": "OBJECT",
+     "type_name": "OtaPackageHash",
+     "url": null
+    },
     "api_from": null,
     "api_missing": null,
     "links": [],
@@ -5193,7 +5233,7 @@
   }
  },
  "schema": {
-  "api_snapshot_retrieved": "2026-09-29",
+  "api_snapshot_retrieved": "2026-12-16",
   "id": "https://w3id.org/altium/cdm/",
   "name": "cdm"
  }

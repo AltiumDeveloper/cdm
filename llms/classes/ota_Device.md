@@ -10,6 +10,10 @@
 
 Device represents a physical unit registered for OTA updates. A device consists of one primary ECU and optional secondary ECUs, and may belong to fleets.
 
+## In the API
+
+- Platform API type: `OtaDevice` (object)
+
 ## GRID
 
 `grid:workspace:{workspace-id}:ota:device/{id}`

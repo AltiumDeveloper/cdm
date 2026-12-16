@@ -9,6 +9,10 @@
 
 Package Hash is a checksum of a package binary, used for Uptane target metadata.
 
+## In the API
+
+- Platform API type: `OtaPackageHash` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |

@@ -10,6 +10,10 @@
 
 Fleet represents a named group of devices managed and updated together.
 
+## In the API
+
+- Platform API type: `OtaFleet` (object)
+
 ## GRID
 
 `grid:workspace:{workspace-id}:ota:fleet/{id}`

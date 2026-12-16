@@ -2685,52 +2685,52 @@
 <tr>
 <td><a href="classes/ota_Deployment/">Deployment </a></td>
 <td>Deployment represents the request for an OTA update that assigns packages to the ECUs of its target, either a single device or all devices of a single fleet. It records what was requested, not how it was carried out: the outcome on each targeted device is a separate Deployment Result, which refers to the deployment. Provider-specific scheduling and cancellation restrictions are defined by the corresponding API profile.</td>
-<td></td>
+<td><code>OtaDeployment</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_DeploymentAssignment/">Deployment Assignment </a></td>
 <td>Deployment Assignment assigns a package to the ECUs with a given hardware identifier. Deployment requests may name packages only; the provider then resolves the hardware identifier from the package and the target device's ECUs.</td>
-<td></td>
+<td><code>OtaDeploymentAssignment</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_DeploymentResult/">Deployment Result </a></td>
 <td>Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. It is kept apart from the deployment, which records the request: the request is fixed when it is created, while the result is updated from the reports of the device as the update progresses. A device deployment has one result; a fleet deployment has one result per device of the fleet.</td>
-<td></td>
+<td><code>OtaDeploymentResult</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_Device/">Device </a></td>
 <td>Device represents a physical unit registered for OTA updates. A device consists of one primary ECU and optional secondary ECUs, and may belong to fleets.</td>
-<td></td>
+<td><code>OtaDevice</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_DeviceMetrics/">Device Metrics </a></td>
 <td>The metric series reported by one device.</td>
-<td></td>
+<td><code>OtaDeviceMetrics</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_Fleet/">Fleet </a></td>
 <td>Fleet represents a named group of devices managed and updated together.</td>
-<td></td>
+<td><code>OtaFleet</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_MetricDataPoint/">Metric Data Point </a></td>
 <td>Metric Data Point is the value of a metric at a point in time.</td>
-<td></td>
+<td><code>OtaMetricDataPoint</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_MetricSeries/">Metric Series </a></td>
 <td>Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method.</td>
-<td></td>
+<td><code>OtaMetricSeries</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_Package/">Package </a></td>
 <td>Package represents one version of a software package registered for OTA deployment. A package is identified by its name and version; the version list of a package is the set of packages sharing the same name.</td>
-<td></td>
+<td><code>OtaPackage</code></td>
 </tr>
 <tr>
 <td><a href="classes/ota_PackageHash/">Package Hash </a></td>
 <td>Package Hash is a checksum of a package binary, used for Uptane target metadata.</td>
-<td></td>
+<td><code>OtaPackageHash</code></td>
 </tr>
 </tbody>
 </table>

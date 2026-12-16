@@ -9,6 +9,10 @@
 
 Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method.
 
+## In the API
+
+- Platform API type: `OtaMetricSeries` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |

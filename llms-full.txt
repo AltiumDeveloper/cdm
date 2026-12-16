@@ -11,7 +11,7 @@ The model has 203 classes: 181 concrete domain classes, listed in the catalogues
 - Every domain class other than a mixin specialises a base class of the `core` subset: Artifact or Activity (entities, identified by a GRID), Resource (a lightweight object, usually part of an entity, with no GRID) or Event (a record of something that happened, with no GRID).
 - `llms/<bounded context>.md` lists the classes of a bounded context with their kind, API type and GRID template. `llms/classes/<class>.md` is a class card: name, IRI, bounded context, kind, parent and mixins; the description; product documentation and product terms (In the product); the Platform API or Nexar type (In the API); mappings to standards (In standards); the GRID template; the attributes with range, cardinality and the core relation each specialises; and the slots of other classes that refer to it. `llms/enums/<enumeration>.md` lists the permissible values of an enumeration.
 - `hub.json` holds the product, API and standards data and the GRID template of every concrete domain class.
-- API types are checked against a snapshot of the Platform API schema retrieved on 2026-09-29.
+- API types are checked against a snapshot of the Platform API schema retrieved on 2026-12-16.
 
 ## Start here
 
@@ -1496,16 +1496,16 @@ No public product documentation exists for this bounded context.
 
 ## Classes
 
-- [Deployment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Deployment.md) (`ota_Deployment`): Deployment represents the request for an OTA update that assigns packages to the ECUs of its target, either a single device or all devices of a single fleet. · Activity · GRID `grid:workspace:{workspace-id}:ota:deployment/{id}`
-- [Deployment Assignment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentAssignment.md) (`ota_DeploymentAssignment`): Deployment Assignment assigns a package to the ECUs with a given hardware identifier. · Resource
-- [Deployment Result](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentResult.md) (`ota_DeploymentResult`): Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. · Artifact · GRID `grid:workspace:{workspace-id}:ota:deployment-result/{id}`
-- [Device](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Device.md) (`ota_Device`): Device represents a physical unit registered for OTA updates. · Artifact · GRID `grid:workspace:{workspace-id}:ota:device/{id}`
-- [Device Metrics](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeviceMetrics.md) (`ota_DeviceMetrics`): The metric series reported by one device. · Resource
-- [Fleet](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Fleet.md) (`ota_Fleet`): Fleet represents a named group of devices managed and updated together. · Artifact · GRID `grid:workspace:{workspace-id}:ota:fleet/{id}`
-- [Metric Data Point](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricDataPoint.md) (`ota_MetricDataPoint`): Metric Data Point is the value of a metric at a point in time. · Resource
-- [Metric Series](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricSeries.md) (`ota_MetricSeries`): Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method. · Resource
-- [Package](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Package.md) (`ota_Package`): Package represents one version of a software package registered for OTA deployment. · Artifact · GRID `grid:workspace:{workspace-id}:ota:package/{id}`
-- [Package Hash](https://altiumdeveloper.github.io/cdm/llms/classes/ota_PackageHash.md) (`ota_PackageHash`): Package Hash is a checksum of a package binary, used for Uptane target metadata. · Resource
+- [Deployment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Deployment.md) (`ota_Deployment`): Deployment represents the request for an OTA update that assigns packages to the ECUs of its target, either a single device or all devices of a single fleet. · Activity · API OtaDeployment · GRID `grid:workspace:{workspace-id}:ota:deployment/{id}`
+- [Deployment Assignment](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentAssignment.md) (`ota_DeploymentAssignment`): Deployment Assignment assigns a package to the ECUs with a given hardware identifier. · Resource · API OtaDeploymentAssignment
+- [Deployment Result](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeploymentResult.md) (`ota_DeploymentResult`): Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. · Artifact · API OtaDeploymentResult · GRID `grid:workspace:{workspace-id}:ota:deployment-result/{id}`
+- [Device](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Device.md) (`ota_Device`): Device represents a physical unit registered for OTA updates. · Artifact · API OtaDevice · GRID `grid:workspace:{workspace-id}:ota:device/{id}`
+- [Device Metrics](https://altiumdeveloper.github.io/cdm/llms/classes/ota_DeviceMetrics.md) (`ota_DeviceMetrics`): The metric series reported by one device. · Resource · API OtaDeviceMetrics
+- [Fleet](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Fleet.md) (`ota_Fleet`): Fleet represents a named group of devices managed and updated together. · Artifact · API OtaFleet · GRID `grid:workspace:{workspace-id}:ota:fleet/{id}`
+- [Metric Data Point](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricDataPoint.md) (`ota_MetricDataPoint`): Metric Data Point is the value of a metric at a point in time. · Resource · API OtaMetricDataPoint
+- [Metric Series](https://altiumdeveloper.github.io/cdm/llms/classes/ota_MetricSeries.md) (`ota_MetricSeries`): Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method. · Resource · API OtaMetricSeries
+- [Package](https://altiumdeveloper.github.io/cdm/llms/classes/ota_Package.md) (`ota_Package`): Package represents one version of a software package registered for OTA deployment. · Artifact · API OtaPackage · GRID `grid:workspace:{workspace-id}:ota:package/{id}`
+- [Package Hash](https://altiumdeveloper.github.io/cdm/llms/classes/ota_PackageHash.md) (`ota_PackageHash`): Package Hash is a checksum of a package binary, used for Uptane target metadata. · Resource · API OtaPackageHash
 
 ---
 
@@ -5695,6 +5695,10 @@ A revision of a Symbol: the schematic symbol as saved into the Workspace at one 
 
 Deployment represents the request for an OTA update that assigns packages to the ECUs of its target, either a single device or all devices of a single fleet. It records what was requested, not how it was carried out: the outcome on each targeted device is a separate Deployment Result, which refers to the deployment. Provider-specific scheduling and cancellation restrictions are defined by the corresponding API profile.
 
+## In the API
+
+- Platform API type: `OtaDeployment` (object)
+
 ## GRID
 
 `grid:workspace:{workspace-id}:ota:deployment/{id}`
@@ -5731,6 +5735,10 @@ Deployment represents the request for an OTA update that assigns packages to the
 
 Deployment Assignment assigns a package to the ECUs with a given hardware identifier. Deployment requests may name packages only; the provider then resolves the hardware identifier from the package and the target device's ECUs.
 
+## In the API
+
+- Platform API type: `OtaDeploymentAssignment` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |
@@ -5759,6 +5767,10 @@ Deployment Assignment assigns a package to the ECUs with a given hardware identi
 - HTML page: [classes/ota_DeploymentResult/](https://altiumdeveloper.github.io/cdm/classes/ota_DeploymentResult/)
 
 Deployment Result is the outcome of a deployment on one target device, from the time the device is addressed by the deployment, before its update is created. It is kept apart from the deployment, which records the request: the request is fixed when it is created, while the result is updated from the reports of the device as the update progresses. A device deployment has one result; a fleet deployment has one result per device of the fleet.
+
+## In the API
+
+- Platform API type: `OtaDeploymentResult` (object)
 
 ## GRID
 
@@ -5792,6 +5804,10 @@ Deployment Result is the outcome of a deployment on one target device, from the 
 - HTML page: [classes/ota_Device/](https://altiumdeveloper.github.io/cdm/classes/ota_Device/)
 
 Device represents a physical unit registered for OTA updates. A device consists of one primary ECU and optional secondary ECUs, and may belong to fleets.
+
+## In the API
+
+- Platform API type: `OtaDevice` (object)
 
 ## GRID
 
@@ -5838,6 +5854,10 @@ Device represents a physical unit registered for OTA updates. A device consists 
 
 The metric series reported by one device.
 
+## In the API
+
+- Platform API type: `OtaDeviceMetrics` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |
@@ -5860,6 +5880,10 @@ The metric series reported by one device.
 - HTML page: [classes/ota_Fleet/](https://altiumdeveloper.github.io/cdm/classes/ota_Fleet/)
 
 Fleet represents a named group of devices managed and updated together.
+
+## In the API
+
+- Platform API type: `OtaFleet` (object)
 
 ## GRID
 
@@ -5895,6 +5919,10 @@ Fleet represents a named group of devices managed and updated together.
 
 Metric Data Point is the value of a metric at a point in time.
 
+## In the API
+
+- Platform API type: `OtaMetricDataPoint` (object)
+
 ## Attributes
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |
@@ -5922,6 +5950,10 @@ Metric Data Point is the value of a metric at a point in time.
 - HTML page: [classes/ota_MetricSeries/](https://altiumdeveloper.github.io/cdm/classes/ota_MetricSeries/)
 
 Metric Series is the time series of one metric reported by a device, with the values in each time bucket aggregated by one method.
+
+## In the API
+
+- Platform API type: `OtaMetricSeries` (object)
 
 ## Attributes
 
@@ -5953,6 +5985,10 @@ Metric Series is the time series of one metric reported by a device, with the va
 - HTML page: [classes/ota_Package/](https://altiumdeveloper.github.io/cdm/classes/ota_Package/)
 
 Package represents one version of a software package registered for OTA deployment. A package is identified by its name and version; the version list of a package is the set of packages sharing the same name.
+
+## In the API
+
+- Platform API type: `OtaPackage` (object)
 
 ## GRID
 
@@ -5993,6 +6029,10 @@ Package represents one version of a software package registered for OTA deployme
 - HTML page: [classes/ota_PackageHash/](https://altiumdeveloper.github.io/cdm/classes/ota_PackageHash/)
 
 Package Hash is a checksum of a package binary, used for Uptane target metadata.
+
+## In the API
+
+- Platform API type: `OtaPackageHash` (object)
 
 ## Attributes
 

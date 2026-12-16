@@ -11,7 +11,7 @@ The model has 203 classes: 181 concrete domain classes, listed in the catalogues
 - Every domain class other than a mixin specialises a base class of the `core` subset: Artifact or Activity (entities, identified by a GRID), Resource (a lightweight object, usually part of an entity, with no GRID) or Event (a record of something that happened, with no GRID).
 - `llms/<bounded context>.md` lists the classes of a bounded context with their kind, API type and GRID template. `llms/classes/<class>.md` is a class card: name, IRI, bounded context, kind, parent and mixins; the description; product documentation and product terms (In the product); the Platform API or Nexar type (In the API); mappings to standards (In standards); the GRID template; the attributes with range, cardinality and the core relation each specialises; and the slots of other classes that refer to it. `llms/enums/<enumeration>.md` lists the permissible values of an enumeration.
 - `hub.json` holds the product, API and standards data and the GRID template of every concrete domain class.
-- API types are checked against a snapshot of the Platform API schema retrieved on 2026-09-29.
+- API types are checked against a snapshot of the Platform API schema retrieved on 2026-12-16.
 
 ## Start here
 
