@@ -31,6 +31,8 @@ enums:
     in_subset: ota
     enum_uri: ota:DeviceStatus
     description: The OTA update status of a device.
+    annotations:
+      platformAPI: OtaDeviceStatus
     implements:
       - owl:NamedIndividual
     permissible_values:
@@ -54,6 +56,8 @@ enums:
     description: >-
       The status of a deployment on one target device, reported by its Deployment Result.
       Success or failure of a completed deployment is reported by the result's isSuccessful.
+    annotations:
+      platformAPI: OtaDeploymentStatus
     implements:
       - owl:NamedIndividual
     permissible_values:
@@ -77,6 +81,8 @@ enums:
     in_subset: ota
     enum_uri: ota:MetricAggregationMethod
     description: The method used to aggregate the values a device reported within one time bucket.
+    annotations:
+      platformAPI: OtaMetricAggregationMethod
     implements:
       - owl:NamedIndividual
     permissible_values:
@@ -107,6 +113,7 @@ classes:
       one primary ECU and optional secondary ECUs, and may belong to fleets.
     annotations:
       grid: grid:workspace:{workspace-id}:ota:device/{id}
+      platformAPI: OtaDevice
       maturity: EXPERIMENTAL
     slots:
       - core_name
@@ -208,6 +215,7 @@ classes:
       Fleet represents a named group of devices managed and updated together.
     annotations:
       grid: grid:workspace:{workspace-id}:ota:fleet/{id}
+      platformAPI: OtaFleet
       maturity: EXPERIMENTAL
     slots:
       - core_name
@@ -246,6 +254,7 @@ classes:
       the set of packages sharing the same name.
     annotations:
       grid: grid:workspace:{workspace-id}:ota:package/{id}
+      platformAPI: OtaPackage
       maturity: EXPERIMENTAL
     slots:
       - core_name
@@ -318,6 +327,8 @@ classes:
     title: Package Hash
     description: >-
       Package Hash is a checksum of a package binary, used for Uptane target metadata.
+    annotations:
+      platformAPI: OtaPackageHash
     attributes:
       ota_PackageHash_algorithm:
         slot_uri: ota:PackageHash_algorithm
@@ -351,6 +362,7 @@ classes:
       cancellation restrictions are defined by the corresponding API profile.
     annotations:
       grid: grid:workspace:{workspace-id}:ota:deployment/{id}
+      platformAPI: OtaDeployment
       maturity: EXPERIMENTAL
     exactly_one_of:
       - slot_conditions:
@@ -422,6 +434,8 @@ classes:
       Deployment Assignment assigns a package to the ECUs with a given hardware identifier.
       Deployment requests may name packages only; the provider then resolves the hardware
       identifier from the package and the target device's ECUs.
+    annotations:
+      platformAPI: OtaDeploymentAssignment
     attributes:
       ota_DeploymentAssignment_hardwareId:
         slot_uri: ota:DeploymentAssignment_hardwareId
@@ -457,6 +471,7 @@ classes:
       device deployment has one result; a fleet deployment has one result per device of the fleet.
     annotations:
       grid: grid:workspace:{workspace-id}:ota:deployment-result/{id}
+      platformAPI: OtaDeploymentResult
       maturity: EXPERIMENTAL
     attributes:
       ota_DeploymentResult_deployment:
@@ -525,6 +540,8 @@ classes:
     class_uri: ota:DeviceMetrics
     title: Device Metrics
     description: The metric series reported by one device.
+    annotations:
+      platformAPI: OtaDeviceMetrics
     attributes:
       ota_DeviceMetrics_device:
         slot_uri: ota:DeviceMetrics_device
@@ -553,6 +570,8 @@ classes:
     description: >-
       Metric Series is the time series of one metric reported by a device, with the values in each
       time bucket aggregated by one method.
+    annotations:
+      platformAPI: OtaMetricSeries
     attributes:
       ota_MetricSeries_name:
         slot_uri: ota:MetricSeries_name
@@ -595,6 +614,8 @@ classes:
     class_uri: ota:MetricDataPoint
     title: Metric Data Point
     description: Metric Data Point is the value of a metric at a point in time.
+    annotations:
+      platformAPI: OtaMetricDataPoint
     attributes:
       ota_MetricDataPoint_timestamp:
         slot_uri: ota:MetricDataPoint_timestamp

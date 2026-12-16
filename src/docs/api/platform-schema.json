@@ -2,7 +2,7 @@
  "endpoint": "https://usw.365.altium.com/api/graphql",
  "mutation_type": "Mutation",
  "query_type": "Query",
- "retrieved": "2026-09-29",
+ "retrieved": "2026-12-16",
  "types": {
   "ApplyPolicy": {
    "kind": "ENUM"
@@ -54,6 +54,22 @@
    "fields": {
     "componentId": "String!",
     "componentRevisionId": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "BomCostedBomsConnection": {
+   "fields": {
+    "edges": "[BomCostedBomsEdge!]",
+    "nodes": "[BomWip!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "BomCostedBomsEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "BomWip!"
    },
    "kind": "OBJECT"
   },
@@ -606,6 +622,7 @@
   "BomWip": {
    "fields": {
     "bomId": "String!",
+    "costedBoms": "BomCostedBomsConnection",
     "createdAt": "DateTime!",
     "healthChecks": "[BomHealthCheck!]!",
     "id": "ID!",
@@ -695,6 +712,7 @@
     "DesAnnotationDesignReviewBinding",
     "DesAnnotationDocumentBinding",
     "DesAnnotationManagedBomRowBinding",
+    "DesAnnotationManagedPartBinding",
     "DesAnnotationReleaseBinding",
     "DesAnnotationRequirementBinding",
     "DesAnnotationRevisionBinding"
@@ -716,6 +734,12 @@
   "DesAnnotationManagedBomRowBinding": {
    "fields": {
     "rowId": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesAnnotationManagedPartBinding": {
+   "fields": {
+    "partId": "String!"
    },
    "kind": "OBJECT"
   },
@@ -1365,13 +1389,28 @@
     "context": "DesCommentContext!",
     "createdAt": "DateTime!",
     "createdBy": "DesUser!",
+    "id": "ID!",
     "modifiedAt": "DateTime!",
     "modifiedBy": "DesUser!",
     "originalStateScreenshotUrl": "String",
+    "properties": "[DesCommentThreadProperty!]!",
     "status": "Int!",
     "threadNumber": "Int!"
    },
+   "interfaces": [
+    "Node"
+   ],
    "kind": "OBJECT"
+  },
+  "DesCommentThreadProperty": {
+   "fields": {
+    "name": "String!",
+    "value": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesCommentThreadPropertyInput": {
+   "kind": "INPUT_OBJECT"
   },
   "DesCommentThreadStatus": {
    "kind": "ENUM"
@@ -2218,6 +2257,15 @@
    },
    "kind": "OBJECT"
   },
+  "DesMentionInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "DesMentionOperationType": {
+   "kind": "ENUM"
+  },
+  "DesMentionType": {
+   "kind": "ENUM"
+  },
   "DesMesh3D": {
    "fields": {
     "glbFile": "DesDownloadableFile"
@@ -2332,6 +2380,7 @@
     "supplyPart": "DesPartSupplyPart",
     "tags": "[DesPartTag!]!",
     "usages": "DesPartUsages",
+    "usedBy": "DesPartUsedBy",
     "z2DataPart": "DesPartProviderPart"
    },
    "kind": "OBJECT"
@@ -2417,6 +2466,33 @@
    },
    "kind": "OBJECT"
   },
+  "DesPartBomOrProjectUsage": {
+   "fields": {
+    "alternativeForElementIds": "[String!]!",
+    "alternativePartsForElementIds": "[DesPartBomAlternativePartsEntry!]!",
+    "designators": "[String!]!",
+    "elementIds": "[String!]!",
+    "entityId": "ID!",
+    "linkedComponentIds": "[ID!]!",
+    "variantId": "String"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartBomOrProjectUsagesConnection": {
+   "fields": {
+    "edges": "[DesPartBomOrProjectUsagesEdge!]",
+    "nodes": "[DesPartBomOrProjectUsage!]",
+    "pageInfo": "PageInfo!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartBomOrProjectUsagesEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "DesPartBomOrProjectUsage!"
+   },
+   "kind": "OBJECT"
+  },
   "DesPartBomUsage": {
    "fields": {
     "alternativeForElementIds": "[String!]",
@@ -2484,10 +2560,32 @@
    },
    "kind": "OBJECT"
   },
+  "DesPartComponentRevisionUsage": {
+   "fields": {
+    "componentRevisionId": "ID!",
+    "partChoiceIds": "[String!]!"
+   },
+   "kind": "OBJECT"
+  },
   "DesPartComponentUsage": {
    "fields": {
     "id": "ID!",
     "partChoiceIds": "[String!]!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartComponentUsagesConnection": {
+   "fields": {
+    "edges": "[DesPartComponentUsagesEdge!]",
+    "nodes": "[DesPartComponentRevisionUsage!]",
+    "pageInfo": "PageInfo!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartComponentUsagesEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "DesPartComponentRevisionUsage!"
    },
    "kind": "OBJECT"
   },
@@ -2919,6 +3017,9 @@
    "fields": {
     "categoryNames": "[DesPartSearchFacetValue!]!",
     "hasBomOrProjectUsages": "[DesPartSearchFacetValue!]!",
+    "hasComponentsUsages": "[DesPartSearchFacetValue!]!",
+    "hasStock": "[DesPartSearchFacetValue!]!",
+    "lifecycleStates": "[DesPartSearchFacetValue!]!",
     "manufacturerNames": "[DesPartSearchFacetValue!]!",
     "overallHealthCheckStatuses": "[DesPartSearchFacetValue!]!",
     "tags": "[DesPartSearchFacetValue!]!"
@@ -3075,11 +3176,28 @@
    },
    "kind": "OBJECT"
   },
+  "DesPartTopBomOrProjectUsages": {
+   "fields": {
+    "hasMore": "Boolean!",
+    "usages": "[DesPartBomOrProjectUsage!]!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartTopComponentUsages": {
+   "fields": {
+    "hasMore": "Boolean!",
+    "usages": "[DesPartComponentRevisionUsage!]!"
+   },
+   "kind": "OBJECT"
+  },
   "DesPartUploadComponentOperationResult": {
    "fields": {
-    "errorMessage": "String",
+    "componentStatus": "String!",
+    "errorDetails": "String",
+    "message": "String!",
+    "partChoiceStatus": "String!",
     "partId": "DesPartManufacturerPartIdWithIpn!",
-    "status": "String!"
+    "revisionId": "String"
    },
    "kind": "OBJECT"
   },
@@ -3116,7 +3234,8 @@
   },
   "DesPartUploadLibraryPartOperationResult": {
    "fields": {
-    "errorMessage": "String",
+    "errorDetails": "String",
+    "message": "String!",
     "partId": "DesPartManufacturerPartId!",
     "status": "String!"
    },
@@ -3153,6 +3272,7 @@
    "fields": {
     "componentsColumnMapping": "DesPartUploadComponentsColumnMapping",
     "createdAt": "DateTime!",
+    "failureReason": "String",
     "fileId": "String!",
     "fileName": "String!",
     "finishedAt": "DateTime",
@@ -3194,6 +3314,16 @@
     "wipConsolidatedBomUsages": "[DesPartBomUsage!]"
    },
    "kind": "OBJECT"
+  },
+  "DesPartUsedBy": {
+   "fields": {
+    "bomOrProjectUsages": "DesPartTopBomOrProjectUsages!",
+    "componentUsages": "DesPartTopComponentUsages!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesPartWorkspaceLibraryFilter": {
+   "kind": "ENUM"
   },
   "DesPayloadError": {
    "fields": {
@@ -3323,6 +3453,7 @@
   },
   "DesProject": {
    "fields": {
+    "childProjects": "[DesProject!]",
     "collaborationLatestRevision": "DesCollaborationRevision",
     "collaborationRevisions": "DesCollaborationRevisionConnection",
     "createdAt": "DateTime!",
@@ -4589,7 +4720,8 @@
   "DesWorkspaceInsInitializeInsightsIfRequiredPayload": {
    "fields": {
     "errors": "[DesWorkspaceInsInsightErrorPayload!]!",
-    "isSuccess": "Boolean!"
+    "isSuccess": "Boolean!",
+    "status": "String!"
    },
    "kind": "OBJECT"
   },
@@ -4601,6 +4733,7 @@
     "id": "ID!",
     "isAck": "Boolean!",
     "name": "String!",
+    "relatedComments": "[DesWorkspaceInsInsightCommentLink!]!",
     "relatedEntities": "DesWorkspaceInsRelatedEntities!",
     "relatedTasks": "DesWorkspaceInsRelatedTasks!",
     "severity": "String!",
@@ -4629,6 +4762,19 @@
    "fields": {
     "created": "DesWorkspaceInsUserActionTimestamp!",
     "id": "ID!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesWorkspaceInsInsightCommentLink": {
+   "fields": {
+    "created": "DesWorkspaceInsUserActionTimestamp!",
+    "id": "ID!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesWorkspaceInsInsightCommentLinksChangedAction": {
+   "fields": {
+    "newComments": "[ID!]!"
    },
    "kind": "OBJECT"
   },
@@ -4669,6 +4815,13 @@
    },
    "kind": "OBJECT"
   },
+  "DesWorkspaceInsInsightDesignReviewLink": {
+   "fields": {
+    "created": "DesWorkspaceInsUserActionTimestamp!",
+    "id": "ID!"
+   },
+   "kind": "OBJECT"
+  },
   "DesWorkspaceInsInsightEntityLinksChangedAction": {
    "fields": {
     "newEntities": "[ID!]!",
@@ -4688,6 +4841,7 @@
   "DesWorkspaceInsInsightHistoryAction": {
    "kind": "UNION",
    "possible_types": [
+    "DesWorkspaceInsInsightCommentLinksChangedAction",
     "DesWorkspaceInsInsightDataChangedAction",
     "DesWorkspaceInsInsightEntityLinksChangedAction",
     "DesWorkspaceInsInsightSeverityChangedAction",
@@ -4749,6 +4903,15 @@
     "newTasks": "[ID!]!"
    },
    "kind": "OBJECT"
+  },
+  "DesWorkspaceInsInsightTypesSettingsGql": {
+   "fields": {
+    "excludedInsightTypes": "[String!]!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesWorkspaceInsInsightTypesSettingsInputGqlInput": {
+   "kind": "INPUT_OBJECT"
   },
   "DesWorkspaceInsInsightUserActionInput": {
    "kind": "INPUT_OBJECT"
@@ -4837,6 +5000,7 @@
     "components": "[DesWorkspaceInsInsightComponentLink!]!",
     "consolidatedBomReleases": "[DesWorkspaceInsInsightConsolidatedBomReleaseLink!]!",
     "consolidatedBoms": "[DesWorkspaceInsInsightConsolidatedBomLink!]!",
+    "designReviews": "[DesWorkspaceInsInsightDesignReviewLink!]!",
     "parts": "[DesWorkspaceInsInsightPartLink!]!",
     "projects": "[DesWorkspaceInsInsightProjectLink!]!"
    },
@@ -4891,6 +5055,7 @@
   },
   "DesWorkspaceInsUserSettings": {
    "fields": {
+    "insightTypesSettings": "DesWorkspaceInsInsightTypesSettingsGql!",
     "projectsSettings": "DesWorkspaceInsProjectsSettings!"
    },
    "kind": "OBJECT"
@@ -4945,10 +5110,12 @@
     "groups": "[DesWorkspaceGroup!]!",
     "id": "ID!",
     "isActive": "Boolean!",
+    "isDigitalUser": "Boolean!",
     "isOnline": "Boolean",
     "lastName": "String!",
     "licenseFeatures": "[String!]",
     "profilePicture": "URL",
+    "tags": "[DesWorkspaceUserTag!]!",
     "type": "DesWorkspaceUserType!",
     "userId": "String!"
    },
@@ -4991,8 +5158,12 @@
   "DesWorkspaceUserProfilePictureSize": {
    "kind": "ENUM"
   },
-  "DesWorkspaceUserSortInput": {
-   "kind": "INPUT_OBJECT"
+  "DesWorkspaceUserTag": {
+   "fields": {
+    "hrid": "String!",
+    "name": "String!"
+   },
+   "kind": "OBJECT"
   },
   "DesWorkspaceUserType": {
    "kind": "ENUM"
@@ -5199,6 +5370,17 @@
    },
    "kind": "OBJECT"
   },
+  "DesignDataQueries": {
+   "fields": {
+    "byDesignId": "DesignData_Preview",
+    "byReleaseId": "DesignData_Preview",
+    "byUploadId": "DesignData_Preview",
+    "isGeneratingByDesignId": "Boolean!",
+    "isGeneratingByReleaseId": "Boolean!",
+    "isGeneratingByUploadId": "Boolean!"
+   },
+   "kind": "OBJECT"
+  },
   "DesignDataRectangle_Preview": {
    "fields": {
     "bottom": "Int!",
@@ -5280,10 +5462,12 @@
   },
   "DesignQueries": {
    "fields": {
+    "designData": "DesignDataQueries!",
     "latestGeneration": "LatestGenerationQueries!",
     "preview": "DesignPreviewQueries!",
     "ruleCheck": "RuleCheckQueries!",
-    "ruleCheckExecution": "RuleCheckExecutionQueries!"
+    "ruleCheckExecution": "RuleCheckExecutionQueries!",
+    "ruleCheckScriptGeneration": "DesignRuleCheckScriptGenerationQueries!"
    },
    "kind": "OBJECT"
   },
@@ -5321,6 +5505,91 @@
   },
   "DesignRuleCheckExecutionConfigurationItemInput": {
    "kind": "INPUT_OBJECT"
+  },
+  "DesignRuleCheckScriptGeneration": {
+   "fields": {
+    "createdAt": "DateTime!",
+    "error": "DesignRuleCheckScriptGenerationError",
+    "generationId": "String!",
+    "script": "String",
+    "scriptKind": "String!",
+    "startedByUserId": "ID!",
+    "status": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationError": {
+   "fields": {
+    "code": "String!",
+    "message": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationExecuteError": {
+   "kind": "UNION",
+   "possible_types": [
+    "DesignRuleCheckScriptGenerationFeatureDisabledError",
+    "DesignRuleCheckScriptGenerationInvalidPromptError",
+    "DesignRuleCheckScriptGenerationInvalidScriptKindError"
+   ]
+  },
+  "DesignRuleCheckScriptGenerationExecuteInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationExecutePayload": {
+   "fields": {
+    "errors": "[DesignRuleCheckScriptGenerationExecuteError!]!",
+    "ruleCheckScriptGeneration": "DesignRuleCheckScriptGeneration"
+   },
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationFeatureDisabledError": {
+   "fields": {
+    "code": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "DesignRuleCheckScriptGenerationMutationError"
+   ],
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationInvalidPromptError": {
+   "fields": {
+    "code": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "DesignRuleCheckScriptGenerationMutationError"
+   ],
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationInvalidScriptKindError": {
+   "fields": {
+    "code": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "DesignRuleCheckScriptGenerationMutationError"
+   ],
+   "kind": "OBJECT"
+  },
+  "DesignRuleCheckScriptGenerationMutationError": {
+   "fields": {
+    "code": "String!",
+    "message": "String!"
+   },
+   "kind": "INTERFACE",
+   "possible_types": [
+    "DesignRuleCheckScriptGenerationFeatureDisabledError",
+    "DesignRuleCheckScriptGenerationInvalidPromptError",
+    "DesignRuleCheckScriptGenerationInvalidScriptKindError"
+   ]
+  },
+  "DesignRuleCheckScriptGenerationQueries": {
+   "fields": {
+    "byGenerationId": "DesignRuleCheckScriptGeneration"
+   },
+   "kind": "OBJECT"
   },
   "DmAddressBlock": {
    "fields": {
@@ -5928,6 +6197,7 @@
     "flashMemorySizeKB": "Int!",
     "groupNumber": "String!",
     "isArrayPackage": "Boolean!",
+    "onChipMemoryCode": "String!",
     "package": "String!",
     "packing": "String!",
     "partNumber": "String!",
@@ -6104,6 +6374,7 @@
    "kind": "INTERFACE",
    "possible_types": [
     "GloAppAlreadyInstalledError",
+    "GloAppAutoInstallableForbiddenError",
     "GloAppClientExistsError",
     "GloAppClientSecretNotAddedError",
     "GloAppClientSecretNotRemovedError",
@@ -6125,11 +6396,27 @@
     "GloAppOAuthClientNotRestoredError",
     "GloAppRedirectUriNotUpdatedError",
     "GloAppScopeNotUpdatedError",
+    "GloAppTokenExchangeSourcesDeletedError",
+    "GloAppTokenExchangeSourcesNotUpdatedError",
+    "GlobalTrackedEventContextObjectIdInvalidError",
+    "GlobalTrackedEventNameInvalidError",
+    "OtaAlreadyExistsError",
+    "OtaDeploymentNotCancellableError",
+    "OtaIncompatibleHardwareError",
+    "OtaNotFoundError",
+    "OtaValidationError",
+    "OtaVersionDowngradeError",
+    "PlatformKeyValueStoreEntryExistsError",
+    "PlatformKeyValueStoreEntryNotFoundError",
+    "PlatformKeyValueStoreKeyInvalidError",
+    "PlatformKeyValueStoreQuotaExceededError",
+    "PlatformKeyValueStoreValueTooLargeError",
     "PlatformRefreshTokenCreateNewSecretError",
     "PlatformTokenDeleteFailedError",
     "PlatformTokenDeletePartiallyFailedError",
     "PlatformTokenDeleteRefreshTokenSecretError",
     "PlatformTokenGenerationError",
+    "PlatformTokenInvalidNameError",
     "PlatformTokenInvalidTokenLifetimeError",
     "PlatformTokenNameExistsError",
     "PlatformTokenNotFoundError",
@@ -6227,6 +6514,26 @@
    },
    "kind": "OBJECT"
   },
+  "GloAddAppTokenExchangeSourcesError": {
+   "kind": "UNION",
+   "possible_types": [
+    "GloAppDeletedError",
+    "GloAppMissingOAuthClientError",
+    "GloAppNotFoundError",
+    "GloAppTokenExchangeSourcesDeletedError",
+    "GloAppTokenExchangeSourcesNotUpdatedError"
+   ]
+  },
+  "GloAddAppTokenExchangeSourcesInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "GloAddAppTokenExchangeSourcesPayload": {
+   "fields": {
+    "errors": "[GloAddAppTokenExchangeSourcesError!]",
+    "gloApp": "GloApp"
+   },
+   "kind": "OBJECT"
+  },
   "GloAddUsersToGroupInput": {
    "kind": "INPUT_OBJECT"
   },
@@ -6256,6 +6563,7 @@
     "description": "String!",
     "hrid": "String!",
     "id": "ID!",
+    "isAutoInstallable": "Boolean!",
     "isWorkspaceApp": "Boolean!",
     "name": "String!",
     "oAuthClient": "GloOAuthClient!",
@@ -6266,6 +6574,15 @@
    "kind": "OBJECT"
   },
   "GloAppAlreadyInstalledError": {
+   "fields": {
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "GloAppAutoInstallableForbiddenError": {
    "fields": {
     "message": "String!"
    },
@@ -6339,6 +6656,9 @@
     "Error"
    ],
    "kind": "OBJECT"
+  },
+  "GloAppInstallationStatus": {
+   "kind": "ENUM"
   },
   "GloAppInvalidEmailError": {
    "fields": {
@@ -6469,6 +6789,24 @@
   "GloAppSortInput": {
    "kind": "INPUT_OBJECT"
   },
+  "GloAppTokenExchangeSourcesDeletedError": {
+   "fields": {
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "GloAppTokenExchangeSourcesNotUpdatedError": {
+   "fields": {
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
   "GloAppsConnection": {
    "fields": {
     "edges": "[GloAppsEdge!]",
@@ -6490,6 +6828,7 @@
   "GloCreateAppError": {
    "kind": "UNION",
    "possible_types": [
+    "GloAppAutoInstallableForbiddenError",
     "GloAppHridExistsError",
     "GloAppInvalidEmailError",
     "GloAppInvalidHridError",
@@ -7120,6 +7459,25 @@
    },
    "kind": "OBJECT"
   },
+  "GloRemoveAppTokenExchangeSourceError": {
+   "kind": "UNION",
+   "possible_types": [
+    "GloAppDeletedError",
+    "GloAppMissingOAuthClientError",
+    "GloAppNotFoundError",
+    "GloAppTokenExchangeSourcesNotUpdatedError"
+   ]
+  },
+  "GloRemoveAppTokenExchangeSourceInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "GloRemoveAppTokenExchangeSourcePayload": {
+   "fields": {
+    "errors": "[GloRemoveAppTokenExchangeSourceError!]",
+    "gloApp": "GloApp"
+   },
+   "kind": "OBJECT"
+  },
   "GloRemoveUsersFromGroupInput": {
    "kind": "INPUT_OBJECT"
   },
@@ -7369,6 +7727,23 @@
    },
    "kind": "OBJECT"
   },
+  "GloSetAppAutoInstallableError": {
+   "kind": "UNION",
+   "possible_types": [
+    "GloAppDeletedError",
+    "GloAppNotFoundError"
+   ]
+  },
+  "GloSetAppAutoInstallableInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "GloSetAppAutoInstallablePayload": {
+   "fields": {
+    "errors": "[GloSetAppAutoInstallableError!]",
+    "gloApp": "GloApp"
+   },
+   "kind": "OBJECT"
+  },
   "GloUninstallAppError": {
    "kind": "UNION",
    "possible_types": [
@@ -7559,17 +7934,47 @@
    },
    "kind": "OBJECT"
   },
-  "GridFilterInput": {
+  "GlobalTrackedEventContextObjectIdInvalidError": {
+   "fields": {
+    "contextObjectId": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "GlobalTrackedEventNameInvalidError": {
+   "fields": {
+    "eventName": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "GlobalTrackedEventReportError": {
+   "kind": "UNION",
+   "possible_types": [
+    "GlobalTrackedEventContextObjectIdInvalidError",
+    "GlobalTrackedEventNameInvalidError"
+   ]
+  },
+  "GlobalTrackedEventReportInput": {
    "kind": "INPUT_OBJECT"
+  },
+  "GlobalTrackedEventReportPayload": {
+   "fields": {
+    "errors": "[GlobalTrackedEventReportError!]"
+   },
+   "kind": "OBJECT"
   },
   "ID": {
    "kind": "SCALAR"
   },
   "Int": {
    "kind": "SCALAR"
-  },
-  "IntOperationFilterInput": {
-   "kind": "INPUT_OBJECT"
   },
   "JSON": {
    "kind": "SCALAR"
@@ -7654,6 +8059,15 @@
   "KgRelationSemantic": {
    "kind": "ENUM"
   },
+  "KgUpdateNodeLastModifiedInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "KgUpdateNodeLastModifiedPayload": {
+   "fields": {
+    "isUpdated": "Boolean!"
+   },
+   "kind": "OBJECT"
+  },
   "LatestGenerationQueries": {
    "fields": {
     "byDesignId": "DesignDataGeneration!",
@@ -7669,12 +8083,6 @@
   },
   "Long": {
    "kind": "SCALAR"
-  },
-  "MotorStudioProjectGridFilterInput": {
-   "kind": "INPUT_OBJECT"
-  },
-  "MotorStudioProjectGridSortInput": {
-   "kind": "INPUT_OBJECT"
   },
   "Mutation": {
    "fields": {
@@ -7771,6 +8179,7 @@
     "designRegisterUpload": "DesignRegisterUploadPayload!",
     "designRuleCheckExecute": "DesignRuleCheckExecutePayload!",
     "designRuleCheckExecuteOnUpload": "DesignRuleCheckExecuteOnUploadPayload!",
+    "designRuleCheckScriptGenerationExecute": "DesignRuleCheckScriptGenerationExecutePayload!",
     "dmExecuteDeviceEvaluation": "DmExecuteDeviceEvaluationPayload!",
     "dmExecuteDeviceEvaluationByFamily": "DmExecuteDeviceEvaluationByFamilyPayload!",
     "dmExecuteDeviceEvaluationByMpn": "DmExecuteDeviceEvaluationByMpnPayload!",
@@ -7785,6 +8194,7 @@
     "gloAddAppGrantType": "GloAddAppGrantTypePayload!",
     "gloAddAppRedirectUri": "GloAddAppRedirectUriPayload!",
     "gloAddAppScope": "GloAddAppScopePayload!",
+    "gloAddAppTokenExchangeSources": "GloAddAppTokenExchangeSourcesPayload!",
     "gloAddUsersToGroup": "GloAddUsersToGroupPayload!",
     "gloCreateApp": "GloCreateAppPayload!",
     "gloCreateAppFromOAuthClient": "GloCreateAppFromOAuthClientPayload!",
@@ -7806,6 +8216,7 @@
     "gloRemoveAppGrantType": "GloRemoveAppGrantTypePayload!",
     "gloRemoveAppRedirectUri": "GloRemoveAppRedirectUriPayload!",
     "gloRemoveAppScope": "GloRemoveAppScopePayload!",
+    "gloRemoveAppTokenExchangeSource": "GloRemoveAppTokenExchangeSourcePayload!",
     "gloRemoveUsersFromGroup": "GloRemoveUsersFromGroupPayload!",
     "gloRestoreApp": "GloRestoreAppPayload!",
     "gloScrCreateScript": "GloScrCreateScriptPayload!",
@@ -7816,20 +8227,38 @@
     "gloScrRenameScript": "GloScrRenameScriptPayload!",
     "gloScrSetScriptSecrets": "GloScrSetScriptSecretsPayload!",
     "gloScrUpdateScript": "GloScrUpdateScriptPayload!",
+    "gloSetAppAutoInstallable": "GloSetAppAutoInstallablePayload!",
     "gloUninstallApp": "GloUninstallAppPayload!",
     "gloUpdateAppContactEmail": "GloUpdateAppContactEmailPayload!",
     "gloUpdateAppDescription": "GloUpdateAppDescriptionPayload!",
     "gloUpdateAppHrid": "GloUpdateAppHridPayload!",
     "gloUpdateAppName": "GloUpdateAppNamePayload!",
+    "globalTrackedEventReport": "GlobalTrackedEventReportPayload!",
     "kgAddNode": "KgAddNodePayload!",
     "kgDeleteNode": "KgDeleteNodePayload!",
+    "kgUpdateNodeLastModified": "KgUpdateNodeLastModifiedPayload!",
+    "otaDeploymentCancel": "OtaDeploymentCancelPayload!",
+    "otaDeploymentCreateForDevice": "OtaDeploymentCreateForDevicePayload!",
+    "otaDeploymentCreateForFleet": "OtaDeploymentCreateForFleetPayload!",
+    "otaDeviceDelete": "OtaDeviceDeletePayload!",
+    "otaFleetAddDevices": "OtaFleetAddDevicesPayload!",
+    "otaFleetCreate": "OtaFleetCreatePayload!",
+    "otaFleetDelete": "OtaFleetDeletePayload!",
+    "otaFleetRemoveDevices": "OtaFleetRemoveDevicesPayload!",
+    "otaFleetUpdate": "OtaFleetUpdatePayload!",
+    "otaPackageCreate": "OtaPackageCreatePayload!",
+    "otaPackageDelete": "OtaPackageDeletePayload!",
+    "otaProvisioningTokenCreate": "OtaProvisioningTokenCreatePayload!",
+    "platformKeyValueStoreAdd": "PlatformKeyValueStoreAddPayload!",
+    "platformKeyValueStoreDelete": "PlatformKeyValueStoreDeletePayload!",
+    "platformKeyValueStoreUpdate": "PlatformKeyValueStoreUpdatePayload!",
     "platformTokenDelete": "PlatformTokenDeletePayload!",
     "platformTokenUpdate": "PlatformTokenUpdatePayload!",
     "platformWorkspaceRefreshTokenCreate": "PlatformWorkspaceRefreshTokenCreatePayload!",
     "platformWorkspaceRefreshTokenCreateNewSecret": "PlatformWorkspaceRefreshTokenCreateNewSecretPayload!",
     "platformWorkspaceRefreshTokenDeleteSecret": "PlatformWorkspaceRefreshTokenDeleteSecretPayload!",
     "platformWorkspaceTokenCreate": "PlatformWorkspaceTokenCreatePayload!",
-    "rsaMotorStudioCreateEasyModeConfig": "RsaMotorStudioCreateEasyModeConfigPayload!",
+    "rsaMotorStudioCreateMonitorAndControlConfig": "RsaMotorStudioCreateMonitorAndControlConfigPayload!",
     "rsaMotorStudioCreateProject": "RsaMotorStudioCreateProjectPayload!",
     "rsaMotorStudioCreateScopeCapture": "RsaMotorStudioCreateScopeCapturePayload!",
     "rsaMotorStudioCreateScopeConfig": "RsaMotorStudioCreateScopeConfigPayload!",
@@ -7837,7 +8266,7 @@
     "rsaMotorStudioCreateTuningRevision": "RsaMotorStudioCreateTuningRevisionPayload!",
     "rsaMotorStudioCreateVariableSet": "RsaMotorStudioCreateVariableSetPayload!",
     "rsaMotorStudioCreateVariableSetRevision": "RsaMotorStudioCreateVariableSetRevisionPayload!",
-    "rsaMotorStudioDeleteEasyModeConfig": "RsaMotorStudioDeleteEasyModeConfigPayload!",
+    "rsaMotorStudioDeleteMonitorAndControlConfig": "RsaMotorStudioDeleteMonitorAndControlConfigPayload!",
     "rsaMotorStudioDeleteProject": "RsaMotorStudioDeleteProjectPayload!",
     "rsaMotorStudioDeleteScopeCapture": "RsaMotorStudioDeleteScopeCapturePayload!",
     "rsaMotorStudioDeleteScopeConfig": "RsaMotorStudioDeleteScopeConfigPayload!",
@@ -7845,7 +8274,7 @@
     "rsaMotorStudioDeleteVariableSet": "RsaMotorStudioDeleteVariableSetPayload!",
     "rsaMotorStudioLinkTuningToProject": "RsaMotorStudioLinkTuningToProjectPayload!",
     "rsaMotorStudioUnlinkTuningFromProject": "RsaMotorStudioUnlinkTuningFromProjectPayload!",
-    "rsaMotorStudioUpdateEasyModeConfig": "RsaMotorStudioUpdateEasyModeConfigPayload!",
+    "rsaMotorStudioUpdateMonitorAndControlConfig": "RsaMotorStudioUpdateMonitorAndControlConfigPayload!",
     "rsaMotorStudioUpdateProject": "RsaMotorStudioUpdateProjectPayload!",
     "rsaMotorStudioUpdateScopeConfig": "RsaMotorStudioUpdateScopeConfigPayload!",
     "rsaMotorStudioUpdateTuning": "RsaMotorStudioUpdateTuningPayload!",
@@ -7907,10 +8336,11 @@
     "supEvalKitPatchParameters": "SupEvalKitPatchParametersPayload!",
     "supEvalKitSetMainRefDesign": "SupEvalKitSetMainRefDesignPayload!",
     "supEvalKitSetParameters": "SupEvalKitSetParametersPayload!",
-    "supEvalKitSoftwareProjectCompatibleEvalKit": "SupEvalKitSoftwareProjectCompatibleEvalKitPayload!",
     "supEvalKitSortPreviewImages": "SupEvalKitSortPreviewImagesPayload!",
     "supEvalKitUnsetMainRefDesign": "SupEvalKitUnsetMainRefDesignPayload!",
     "supEvalKitUpdateEvalKit": "SupEvalKitUpdateEvalKitPayload!",
+    "supEvalKitUpdateEvalKitStatus": "SupEvalKitUpdateEvalKitStatusPayload!",
+    "supEvalKitUpsertCompatibleEvalKitProjectSources": "SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload!",
     "supSoftwareProjectCreateSoftwareProject": "SupSoftwareProjectCreateSoftwareProjectPayload!",
     "supSoftwareProjectDeleteSoftwareProject": "SupSoftwareProjectDeleteSoftwareProjectPayload!",
     "supSoftwareProjectPatchParameters": "SupSoftwareProjectPatchParametersPayload!",
@@ -7931,11 +8361,13 @@
     "supSolutionTemplatePatchKeyFeatureGroups": "SupSolutionTemplatePatchKeyFeatureGroupsPayload!",
     "supSolutionTemplatePatchParameters": "SupSolutionTemplatePatchParametersPayload!",
     "supSolutionTemplatePatchPreviewImages": "SupSolutionTemplatePatchPreviewImagesPayload!",
+    "supSolutionTemplatePatchRefDesigns": "SupSolutionTemplatePatchRefDesignsPayload!",
     "supSolutionTemplatePatchTags": "SupSolutionTemplatePatchTagsPayload!",
     "supSolutionTemplateSetCompatibleEvalKits": "SupSolutionTemplateSetCompatibleEvalKitsPayload!",
     "supSolutionTemplateSetKeyFeatureGroups": "SupSolutionTemplateSetKeyFeatureGroupsPayload!",
     "supSolutionTemplateSetParameters": "SupSolutionTemplateSetParametersPayload!",
     "supSolutionTemplateSetPreviewImages": "SupSolutionTemplateSetPreviewImagesPayload!",
+    "supSolutionTemplateSetRefDesigns": "SupSolutionTemplateSetRefDesignsPayload!",
     "supSolutionTemplateSetTags": "SupSolutionTemplateSetTagsPayload!",
     "supSolutionTemplateUpdateSolutionTemplate": "SupSolutionTemplateUpdateSolutionTemplatePayload!",
     "supSolutionTemplateUpdateSolutionTemplateApplication": "SupSolutionTemplateUpdateSolutionTemplateApplicationPayload!",
@@ -7944,10 +8376,13 @@
     "sysEsdDeleteDocument": "SysEsdDeleteDocumentPayload!",
     "sysEsdExportDocument": "SysEsdExportDocumentPayload!",
     "sysEsdImportDocument": "SysEsdImportDocumentPayload!",
+    "sysEsdPushSdmIfChanged": "SysEsdPushSdmIfChangedPayload!",
     "sysEsdUpdateDocument": "SysEsdUpdateDocumentPayload!",
     "sysLibDeleteSoftwareLibrary": "SysLibDeleteSoftwareLibraryPayload!",
     "sysLibUploadSoftwareLibrary": "SysLibUploadSoftwareLibraryPayload!",
-    "sysSdmCreateSystemModelVersion": "SysSdmCreateSystemModelVersionPayload!"
+    "sysSdmBuildSystemModelFromSolution": "SysSdmBuildSystemModelFromSolutionPayload!",
+    "sysSdmCreateSystemModelVersion": "SysSdmCreateSystemModelVersionPayload!",
+    "sysSdmSyncSystemModelFromSolution": "SysSdmSyncSystemModelFromSolutionPayload!"
    },
    "kind": "OBJECT"
   },
@@ -7957,6 +8392,7 @@
    },
    "kind": "INTERFACE",
    "possible_types": [
+    "DesCommentThread",
     "DesComponent",
     "DesComponentTemplate",
     "DesComponentTemplateRevision",
@@ -7974,6 +8410,540 @@
     "DesWorkspace"
    ]
   },
+  "OtaAlreadyExistsError": {
+   "fields": {
+    "field": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "OtaDeployment": {
+   "fields": {
+    "assignments": "[OtaDeploymentAssignment!]!",
+    "createdAt": "DateTime",
+    "id": "ID!",
+    "results": "OtaDeploymentResultConnection",
+    "scheduledFor": "DateTime",
+    "targetDevice": "OtaDevice",
+    "targetFleet": "OtaFleet"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentAssignment": {
+   "fields": {
+    "hardwareId": "String",
+    "package": "OtaPackage!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentAssignmentInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeploymentCancelError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaDeploymentNotCancellableError",
+    "OtaNotFoundError"
+   ]
+  },
+  "OtaDeploymentCancelInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeploymentCancelPayload": {
+   "fields": {
+    "deployment": "OtaDeployment",
+    "errors": "[OtaDeploymentCancelError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentConnection": {
+   "fields": {
+    "edges": "[OtaDeploymentEdge!]",
+    "nodes": "[OtaDeployment!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentCreateForDeviceError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaIncompatibleHardwareError",
+    "OtaNotFoundError",
+    "OtaValidationError",
+    "OtaVersionDowngradeError"
+   ]
+  },
+  "OtaDeploymentCreateForDeviceInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeploymentCreateForDevicePayload": {
+   "fields": {
+    "deployment": "OtaDeployment",
+    "errors": "[OtaDeploymentCreateForDeviceError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentCreateForFleetError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaIncompatibleHardwareError",
+    "OtaNotFoundError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaDeploymentCreateForFleetInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeploymentCreateForFleetPayload": {
+   "fields": {
+    "deployment": "OtaDeployment",
+    "errors": "[OtaDeploymentCreateForFleetError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "OtaDeployment!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentNotCancellableError": {
+   "fields": {
+    "message": "String!",
+    "status": "OtaDeploymentStatus!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentQueries": {
+   "fields": {
+    "byId": "OtaDeployment",
+    "byIds": "[OtaDeployment]!",
+    "listByDevice": "OtaDeploymentConnection"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentResult": {
+   "fields": {
+    "completedAt": "DateTime",
+    "deployment": "OtaDeployment!",
+    "device": "OtaDevice!",
+    "id": "ID!",
+    "isSuccessful": "Boolean",
+    "resultCode": "String",
+    "resultDescription": "String",
+    "status": "OtaDeploymentStatus"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentResultConnection": {
+   "fields": {
+    "edges": "[OtaDeploymentResultEdge!]",
+    "nodes": "[OtaDeploymentResult!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentResultEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "OtaDeploymentResult!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentResultQueries": {
+   "fields": {
+    "byId": "OtaDeploymentResult",
+    "byIds": "[OtaDeploymentResult]!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeploymentStatus": {
+   "kind": "ENUM"
+  },
+  "OtaDevice": {
+   "fields": {
+    "activatedAt": "DateTime",
+    "createdAt": "DateTime",
+    "deviceId": "String",
+    "hardwareId": "String",
+    "id": "ID!",
+    "lastSeenAt": "DateTime",
+    "lastUpdatedAt": "DateTime",
+    "name": "String",
+    "packages": "[OtaPackage!]",
+    "status": "OtaDeviceStatus"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceConnection": {
+   "fields": {
+    "edges": "[OtaDeviceEdge!]",
+    "nodes": "[OtaDevice!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceDeleteError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaNotFoundError"
+   ]
+  },
+  "OtaDeviceDeleteInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeviceDeletePayload": {
+   "fields": {
+    "deletedDeviceId": "ID",
+    "errors": "[OtaDeviceDeleteError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "OtaDevice!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceListInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeviceMetrics": {
+   "fields": {
+    "device": "OtaDevice!",
+    "series": "[OtaMetricSeries!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceMetricsInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeviceQueries": {
+   "fields": {
+    "byId": "OtaDevice",
+    "byIds": "[OtaDevice]!",
+    "list": "OtaDeviceConnection"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaDeviceSortInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaDeviceStatus": {
+   "kind": "ENUM"
+  },
+  "OtaFleet": {
+   "fields": {
+    "createdAt": "DateTime",
+    "devices": "OtaDeviceConnection",
+    "id": "ID!",
+    "name": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetAddDevicesError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaNotFoundError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaFleetAddDevicesInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetAddDevicesPayload": {
+   "fields": {
+    "errors": "[OtaFleetAddDevicesError!]",
+    "fleet": "OtaFleet"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetConnection": {
+   "fields": {
+    "edges": "[OtaFleetEdge!]",
+    "nodes": "[OtaFleet!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetCreateError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaAlreadyExistsError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaFleetCreateInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetCreatePayload": {
+   "fields": {
+    "errors": "[OtaFleetCreateError!]",
+    "fleet": "OtaFleet"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetDeleteError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaNotFoundError"
+   ]
+  },
+  "OtaFleetDeleteInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetDeletePayload": {
+   "fields": {
+    "deletedFleetId": "ID",
+    "errors": "[OtaFleetDeleteError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "OtaFleet!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetListInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetQueries": {
+   "fields": {
+    "byId": "OtaFleet",
+    "byIds": "[OtaFleet]!",
+    "list": "OtaFleetConnection"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetRemoveDevicesError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaNotFoundError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaFleetRemoveDevicesInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetRemoveDevicesPayload": {
+   "fields": {
+    "errors": "[OtaFleetRemoveDevicesError!]",
+    "fleet": "OtaFleet"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaFleetSortField": {
+   "kind": "ENUM"
+  },
+  "OtaFleetUpdateError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaAlreadyExistsError",
+    "OtaNotFoundError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaFleetUpdateInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaFleetUpdatePayload": {
+   "fields": {
+    "errors": "[OtaFleetUpdateError!]",
+    "fleet": "OtaFleet"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaIncompatibleHardwareError": {
+   "fields": {
+    "hardwareId": "String!",
+    "message": "String!",
+    "packageId": "ID!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "OtaMetricAggregationMethod": {
+   "kind": "ENUM"
+  },
+  "OtaMetricDataPoint": {
+   "fields": {
+    "timestamp": "DateTime!",
+    "value": "Float"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaMetricSeries": {
+   "fields": {
+    "aggregationBucket": "String",
+    "aggregationMethod": "OtaMetricAggregationMethod",
+    "dataPoints": "[OtaMetricDataPoint!]",
+    "name": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaMetricsQueries": {
+   "fields": {
+    "byDevice": "OtaDeviceMetrics"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaNotFoundError": {
+   "fields": {
+    "message": "String!",
+    "resourceId": "ID!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "OtaPackage": {
+   "fields": {
+    "createdAt": "DateTime",
+    "description": "String",
+    "hardwareIds": "[String!]",
+    "hashes": "[OtaPackageHash!]",
+    "id": "ID!",
+    "name": "String!",
+    "size": "Long",
+    "version": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageConnection": {
+   "fields": {
+    "edges": "[OtaPackageEdge!]",
+    "nodes": "[OtaPackage!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageCreateError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaAlreadyExistsError",
+    "OtaNotFoundError",
+    "OtaValidationError"
+   ]
+  },
+  "OtaPackageCreateInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaPackageCreatePayload": {
+   "fields": {
+    "errors": "[OtaPackageCreateError!]",
+    "package": "OtaPackage"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageDeleteError": {
+   "kind": "UNION",
+   "possible_types": [
+    "OtaNotFoundError"
+   ]
+  },
+  "OtaPackageDeleteInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaPackageDeletePayload": {
+   "fields": {
+    "deletedPackageId": "ID",
+    "errors": "[OtaPackageDeleteError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "OtaPackage!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageHash": {
+   "fields": {
+    "algorithm": "String!",
+    "value": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageListInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaPackageQueries": {
+   "fields": {
+    "byId": "OtaPackage",
+    "byIds": "[OtaPackage]!",
+    "list": "OtaPackageConnection"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaPackageSortInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "OtaProvisioningToken": {
+   "fields": {
+    "gatewayUrl": "String!",
+    "provisioningUrl": "String!",
+    "token": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaProvisioningTokenCreatePayload": {
+   "fields": {
+    "provisioningToken": "OtaProvisioningToken"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaQueries": {
+   "fields": {
+    "deployment": "OtaDeploymentQueries!",
+    "deploymentResult": "OtaDeploymentResultQueries!",
+    "device": "OtaDeviceQueries!",
+    "fleet": "OtaFleetQueries!",
+    "metrics": "OtaMetricsQueries!",
+    "package": "OtaPackageQueries!"
+   },
+   "kind": "OBJECT"
+  },
+  "OtaValidationError": {
+   "fields": {
+    "field": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "OtaVersionDowngradeError": {
+   "fields": {
+    "hardwareId": "String!",
+    "installedVersion": "String!",
+    "message": "String!",
+    "requestedVersion": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
   "PageInfo": {
    "fields": {
     "endCursor": "String",
@@ -7983,14 +8953,157 @@
    },
    "kind": "OBJECT"
   },
-  "ParamSource": {
-   "kind": "ENUM"
+  "PlatformKeyValueStoreAddError": {
+   "kind": "UNION",
+   "possible_types": [
+    "PlatformKeyValueStoreEntryExistsError",
+    "PlatformKeyValueStoreKeyInvalidError",
+    "PlatformKeyValueStoreQuotaExceededError",
+    "PlatformKeyValueStoreValueTooLargeError"
+   ]
   },
-  "PathFilterInput": {
+  "PlatformKeyValueStoreAddInput": {
    "kind": "INPUT_OBJECT"
+  },
+  "PlatformKeyValueStoreAddPayload": {
+   "fields": {
+    "entry": "PlatformKeyValueStoreEntry",
+    "errors": "[PlatformKeyValueStoreAddError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreDeleteError": {
+   "kind": "UNION",
+   "possible_types": [
+    "PlatformKeyValueStoreKeyInvalidError"
+   ]
+  },
+  "PlatformKeyValueStoreDeleteInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "PlatformKeyValueStoreDeletePayload": {
+   "fields": {
+    "errors": "[PlatformKeyValueStoreDeleteError!]",
+    "isDeleted": "Boolean"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntry": {
+   "fields": {
+    "createdAt": "DateTime!",
+    "key": "String!",
+    "sizeBytes": "Int!",
+    "updatedAt": "DateTime!",
+    "value": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntryExistsError": {
+   "fields": {
+    "key": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntryNotFoundError": {
+   "fields": {
+    "key": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntrySummary": {
+   "fields": {
+    "createdAt": "DateTime!",
+    "key": "String!",
+    "sizeBytes": "Int!",
+    "updatedAt": "DateTime!"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntrySummaryConnection": {
+   "fields": {
+    "edges": "[PlatformKeyValueStoreEntrySummaryEdge!]",
+    "nodes": "[PlatformKeyValueStoreEntrySummary!]",
+    "pageInfo": "PageInfo!"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreEntrySummaryEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "PlatformKeyValueStoreEntrySummary!"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreKeyInvalidError": {
+   "fields": {
+    "key": "String!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreQueries": {
+   "fields": {
+    "all": "PlatformKeyValueStoreEntrySummaryConnection!",
+    "byKey": "PlatformKeyValueStoreEntry",
+    "byKeys": "[PlatformKeyValueStoreEntry]!"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreQuotaExceededError": {
+   "fields": {
+    "maxEntryCount": "Int!",
+    "maxTotalSizeBytes": "Int!",
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreUpdateError": {
+   "kind": "UNION",
+   "possible_types": [
+    "PlatformKeyValueStoreEntryNotFoundError",
+    "PlatformKeyValueStoreKeyInvalidError",
+    "PlatformKeyValueStoreQuotaExceededError",
+    "PlatformKeyValueStoreValueTooLargeError"
+   ]
+  },
+  "PlatformKeyValueStoreUpdateInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "PlatformKeyValueStoreUpdatePayload": {
+   "fields": {
+    "entry": "PlatformKeyValueStoreEntry",
+    "errors": "[PlatformKeyValueStoreUpdateError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "PlatformKeyValueStoreValueTooLargeError": {
+   "fields": {
+    "maxSizeBytes": "Int!",
+    "message": "String!",
+    "sizeBytes": "Int!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
   },
   "PlatformQueries": {
    "fields": {
+    "keyValueStore": "PlatformKeyValueStoreQueries!",
     "token": "TokenQueries!"
    },
    "kind": "OBJECT"
@@ -8093,6 +9206,15 @@
    ],
    "kind": "OBJECT"
   },
+  "PlatformTokenInvalidNameError": {
+   "fields": {
+    "message": "String!"
+   },
+   "interfaces": [
+    "Error"
+   ],
+   "kind": "OBJECT"
+  },
   "PlatformTokenInvalidTokenLifetimeError": {
    "fields": {
     "message": "String!"
@@ -8135,6 +9257,7 @@
   "PlatformTokenUpdateError": {
    "kind": "UNION",
    "possible_types": [
+    "PlatformTokenInvalidNameError",
     "PlatformTokenNameExistsError",
     "PlatformTokenUpdateFailedError",
     "PlatformTokenUpdateInvalidError"
@@ -8202,6 +9325,7 @@
    "kind": "UNION",
    "possible_types": [
     "PlatformTokenGenerationError",
+    "PlatformTokenInvalidNameError",
     "PlatformTokenInvalidTokenLifetimeError",
     "PlatformTokenNameExistsError",
     "PlatformTokenQuotaExceededError",
@@ -8277,6 +9401,7 @@
    "kind": "UNION",
    "possible_types": [
     "PlatformTokenGenerationError",
+    "PlatformTokenInvalidNameError",
     "PlatformTokenInvalidTokenLifetimeError",
     "PlatformTokenNameExistsError",
     "PlatformTokenQuotaExceededError",
@@ -8324,9 +9449,11 @@
     "desLifeCycleDefinitions": "[DesLifeCycleDefinition!]!",
     "desManufacturePackages": "[DesManufacturePackage!]!",
     "desPartAttributesByProvider": "DesPartAttributes!",
+    "desPartBomOrProjectUsages": "DesPartBomOrProjectUsagesConnection",
     "desPartById": "DesPart",
     "desPartByIds": "[DesPart]!",
     "desPartCategoriesByProvider": "DesPartCategoriesByProviders!",
+    "desPartComponentUsages": "DesPartComponentUsagesConnection",
     "desPartGlobalPartByIds": "[DesPartGlobalPart]!",
     "desPartGlobalSearch": "DesPartGlobalSearchConnection",
     "desPartManufacturersByProvider": "DesPartManufacturers!",
@@ -8386,6 +9513,7 @@
     "desWorkspaceInsInsightStatuses": "[String!]!",
     "desWorkspaceInsInsightTypes": "[String!]!",
     "desWorkspaceInsInsights": "DesWorkspaceInsInsightsConnection",
+    "desWorkspaceInsInsightsInitialized": "Boolean!",
     "desWorkspaceInsNotificationSettings": "DesWorkspaceInsNotificationSettings!",
     "desWorkspaceInsSettings": "DesWorkspaceInsUserSettings!",
     "desWorkspaceLocations": "[DesWorkspaceLocation!]!",
@@ -8409,6 +9537,7 @@
     "dmSoftwareModelFromConfigurationXml": "DmSoftwareModel!",
     "gloAppByClientId": "GloApp",
     "gloAppById": "GloApp",
+    "gloAppInstallationStatus": "GloAppInstallationStatus",
     "gloAppInstalledApps": "[GloApp!]",
     "gloApps": "GloAppsConnection",
     "gloCusExtensionPoints": "[GloCusExtensionPoint!]!",
@@ -8426,13 +9555,15 @@
     "gloUserGroups": "GloUserGroupConnection",
     "gloUsers": "GloUserConnection",
     "gloUsersByIds": "[GloUser]!",
+    "globalTrackedEvent": "String!",
     "kgNode": "KgNode!",
     "kgNodes": "[KgNode!]!",
     "node": "Node",
+    "ota": "OtaQueries!",
     "platform": "PlatformQueries!",
     "requirements": "RequirementsQueries!",
-    "rsaMotorStudioEasyModeConfigById": "RsaMotorStudioEasyModeConfig",
-    "rsaMotorStudioEasyModeConfigs": "[RsaMotorStudioEasyModeConfig!]!",
+    "rsaMotorStudioMonitorAndControlConfigById": "RsaMotorStudioMonitorAndControlConfig",
+    "rsaMotorStudioMonitorAndControlConfigs": "[RsaMotorStudioMonitorAndControlConfig!]!",
     "rsaMotorStudioProjectById": "RsaMotorStudioProject!",
     "rsaMotorStudioProjects": "[RsaMotorStudioProject!]!",
     "rsaMotorStudioProjectsByIds": "[RsaMotorStudioProject!]!",
@@ -8470,6 +9601,7 @@
     "solSolutionsByIds": "[SolSolution]!",
     "solSolutionsByPage": "[SolSolution!]!",
     "solSolutionsByPagev2": "SolSolutionsByPagePayload!",
+    "solSupportedGrids": "[SolSupportedGrid!]!",
     "supEvalKitById": "SupEvalKit",
     "supEvalKitDetailsByRefDesignId": "SupEvalKitConnection",
     "supEvalKitParameterInfos": "[SupEvalKitParameterInfo!]!",
@@ -8477,6 +9609,8 @@
     "supEvalKitSoftwareProjectCompatibleEvalKitBySoftwareProjectIdAndEvalKitId": "SupSoftwareProjectEvalKitSource",
     "supEvalKitSoftwareProjectCompatibleEvalKitSearch": "SupSoftwareProjectEvalKitSourceConnection",
     "supEvalKitSoftwareProjectCompatibleEvalKitsBySoftwareProjectId": "[SupSoftwareProjectEvalKitSource!]",
+    "supEvalKitSoftwareProjectToolchains": "SupEvalKitSoftwareProjectToolchainConnection",
+    "supEvalKitTaskStatuses": "[SupEvalKitTaskStatusPayload]!",
     "supEvalKits": "[SupEvalKit]!",
     "supEvalKitsByIds": "[SupEvalKit]!",
     "supPartGroupById": "SupPartGroup!",
@@ -8513,10 +9647,11 @@
     "sysEsdDocumentById": "SysEsdDocument",
     "sysEsdDocuments": "[SysEsdDocument!]!",
     "sysEsdDocumentsByIds": "[SysEsdDocument!]!",
+    "sysEsdSystemDataModelByEsdId": "String!",
     "sysLibSoftwareComponentById": "SysLibSoftwareComponent",
     "sysLibSoftwareComponents": "[SysLibSoftwareComponent]!",
     "sysLibSoftwareLibraryDownloads": "[SysLibSoftwareLibraryDownload!]!",
-    "sysSdmSchemaVersionRegistry": "[SchemaRegistryEntry!]!",
+    "sysSdmSchemaVersionRegistry": "[SysSdmSchemaRegistryEntry!]!",
     "sysSdmSystemModelById": "SysSdmSystemModel!",
     "sysSdmSystemModelVersionById": "SysSdmSystemModelVersion!",
     "sysSdmSystemModelsByIds": "[SysSdmSystemModel]!"
@@ -8546,12 +9681,44 @@
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioCreateEasyModeConfigInput": {
+  "RsaMotorStudioChart": {
+   "fields": {
+    "chartId": "String!",
+    "isAutoScale": "Boolean!",
+    "maxValue": "Float",
+    "minValue": "Float",
+    "variableNames": "[String!]!"
+   },
+   "kind": "OBJECT"
+  },
+  "RsaMotorStudioChartInput": {
    "kind": "INPUT_OBJECT"
   },
-  "RsaMotorStudioCreateEasyModeConfigPayload": {
+  "RsaMotorStudioControlVariable": {
    "fields": {
-    "config": "RsaMotorStudioEasyModeConfig!"
+    "defaultValue": "Float",
+    "description": "String",
+    "displayName": "String!",
+    "isReadOnly": "Boolean!",
+    "max": "Float!",
+    "min": "Float!",
+    "snap": "Boolean!",
+    "step": "Float",
+    "unit": "String",
+    "variableId": "String!",
+    "variableName": "String!"
+   },
+   "kind": "OBJECT"
+  },
+  "RsaMotorStudioControlVariableInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "RsaMotorStudioCreateMonitorAndControlConfigInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "RsaMotorStudioCreateMonitorAndControlConfigPayload": {
+   "fields": {
+    "config": "RsaMotorStudioMonitorAndControlConfig!"
    },
    "kind": "OBJECT"
   },
@@ -8586,9 +9753,6 @@
    "kind": "OBJECT"
   },
   "RsaMotorStudioCreateScopeViewInput": {
-   "kind": "INPUT_OBJECT"
-  },
-  "RsaMotorStudioCreateSliderInput": {
    "kind": "INPUT_OBJECT"
   },
   "RsaMotorStudioCreateTuningInput": {
@@ -8627,10 +9791,10 @@
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioDeleteEasyModeConfigInput": {
+  "RsaMotorStudioDeleteMonitorAndControlConfigInput": {
    "kind": "INPUT_OBJECT"
   },
-  "RsaMotorStudioDeleteEasyModeConfigPayload": {
+  "RsaMotorStudioDeleteMonitorAndControlConfigPayload": {
    "fields": {
     "isDeleted": "Boolean!"
    },
@@ -8681,17 +9845,18 @@
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioEasyModeConfig": {
+  "RsaMotorStudioGauge": {
    "fields": {
-    "configId": "String!",
-    "modifiedAt": "DateTime",
-    "modifiedBy": "DesWorkspaceUser",
-    "modifiedById": "ID",
-    "path": "String!",
-    "projectId": "ID!",
-    "sliders": "[RsaMotorStudioSlider!]!"
+    "gaugeId": "String!",
+    "isAutoScale": "Boolean!",
+    "limit": "Float",
+    "unit": "String",
+    "variableName": "String!"
    },
    "kind": "OBJECT"
+  },
+  "RsaMotorStudioGaugeInput": {
+   "kind": "INPUT_OBJECT"
   },
   "RsaMotorStudioLinkTuningToProjectInput": {
    "kind": "INPUT_OBJECT"
@@ -8699,6 +9864,21 @@
   "RsaMotorStudioLinkTuningToProjectPayload": {
    "fields": {
     "isSuccess": "Boolean!"
+   },
+   "kind": "OBJECT"
+  },
+  "RsaMotorStudioMonitorAndControlConfig": {
+   "fields": {
+    "charts": "[RsaMotorStudioChart!]!",
+    "configId": "String!",
+    "gauges": "[RsaMotorStudioGauge!]!",
+    "modifiedAt": "DateTime",
+    "modifiedBy": "DesWorkspaceUser",
+    "modifiedById": "ID",
+    "path": "String!",
+    "projectId": "ID!",
+    "tuningParameterKeys": "[String!]!",
+    "variables": "[RsaMotorStudioControlVariable!]!"
    },
    "kind": "OBJECT"
   },
@@ -8711,12 +9891,12 @@
     "createdBy": "DesWorkspaceUser!",
     "createdById": "ID!",
     "description": "String",
-    "easyModeConfigs": "[RsaMotorStudioEasyModeConfig!]!",
     "folderId": "String!",
     "id": "ID!",
     "modifiedAt": "DateTime",
     "modifiedBy": "DesWorkspaceUser",
     "modifiedById": "ID",
+    "monitorAndControlConfigs": "[RsaMotorStudioMonitorAndControlConfig!]!",
     "name": "String!",
     "parentSolutions": "[SolSolution!]!",
     "scopeCaptures": "[RsaMotorStudioScopeCapture!]!",
@@ -8726,12 +9906,6 @@
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioProjectFilterInput": {
-   "kind": "INPUT_OBJECT"
-  },
-  "RsaMotorStudioProjectSortInput": {
-   "kind": "INPUT_OBJECT"
-  },
   "RsaMotorStudioScopeCapture": {
    "fields": {
     "captureId": "String!",
@@ -8740,6 +9914,7 @@
     "capturedDataUrl": "String!",
     "createdBy": "DesWorkspaceUser!",
     "createdById": "ID!",
+    "name": "String",
     "projectId": "ID!",
     "scopeConfigId": "String!"
    },
@@ -8748,10 +9923,7 @@
   "RsaMotorStudioScopeChannelConfig": {
    "fields": {
     "channelId": "String!",
-    "color": "String!",
     "index": "Int!",
-    "offset": "Float",
-    "scale": "Float",
     "variableName": "String"
    },
    "kind": "OBJECT"
@@ -8775,9 +9947,9 @@
     "projectId": "ID!",
     "samplePeriodNs": "Int!",
     "samplesLength": "Int!",
-    "triggerEdge": "TriggerEdge!",
+    "triggerEdge": "RsaScopeTriggerEdge!",
     "triggerLevel": "Float!",
-    "triggerMode": "TriggerMode!",
+    "triggerMode": "RsaScopeTriggerMode!",
     "triggerSourceChannelIndex": "Int!",
     "views": "[RsaMotorStudioScopeView!]!",
     "virtualVariables": "[String!]!"
@@ -8786,23 +9958,22 @@
   },
   "RsaMotorStudioScopeView": {
    "fields": {
-    "channelIndexes": "[Int!]!",
+    "channels": "[RsaMotorStudioScopeViewChannel!]!",
     "viewId": "String!"
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioSlider": {
+  "RsaMotorStudioScopeViewChannel": {
    "fields": {
-    "defaultValue": "String",
-    "description": "String",
-    "displayName": "String!",
-    "max": "Float!",
-    "min": "Float!",
-    "sliderId": "String!",
-    "unit": "String",
-    "variableName": "String!"
+    "channelIndex": "Int!",
+    "color": "String!",
+    "offset": "Float",
+    "scale": "Float"
    },
    "kind": "OBJECT"
+  },
+  "RsaMotorStudioScopeViewChannelInput": {
+   "kind": "INPUT_OBJECT"
   },
   "RsaMotorStudioTuning": {
    "fields": {
@@ -8820,13 +9991,13 @@
     "name": "String!",
     "path": "String!",
     "revisions": "[RsaMotorStudioTuningRevision!]!",
-    "tuningType": "TuningType!"
+    "tuningType": "RsaTuningType!"
    },
    "kind": "OBJECT"
   },
   "RsaMotorStudioTuningModule": {
    "fields": {
-    "moduleType": "TuningModuleType!",
+    "moduleType": "RsaTuningModuleType!",
     "parameters": "[RsaMotorStudioTuningParameter!]!",
     "path": "String!"
    },
@@ -8840,7 +10011,7 @@
     "evidence": "RsaMotorStudioTuningParameterEvidence",
     "name": "String!",
     "path": "String!",
-    "source": "ParamSource!",
+    "source": "RsaTuningParamSource!",
     "units": "String",
     "value": "String!"
    },
@@ -8881,12 +10052,12 @@
    },
    "kind": "OBJECT"
   },
-  "RsaMotorStudioUpdateEasyModeConfigInput": {
+  "RsaMotorStudioUpdateMonitorAndControlConfigInput": {
    "kind": "INPUT_OBJECT"
   },
-  "RsaMotorStudioUpdateEasyModeConfigPayload": {
+  "RsaMotorStudioUpdateMonitorAndControlConfigPayload": {
    "fields": {
-    "config": "RsaMotorStudioEasyModeConfig!"
+    "config": "RsaMotorStudioMonitorAndControlConfig!"
    },
    "kind": "OBJECT"
   },
@@ -8909,9 +10080,6 @@
    "kind": "OBJECT"
   },
   "RsaMotorStudioUpdateScopeViewInput": {
-   "kind": "INPUT_OBJECT"
-  },
-  "RsaMotorStudioUpdateSliderInput": {
    "kind": "INPUT_OBJECT"
   },
   "RsaMotorStudioUpdateTuningInput": {
@@ -8973,6 +10141,21 @@
     "variableSetId": "String!"
    },
    "kind": "OBJECT"
+  },
+  "RsaScopeTriggerEdge": {
+   "kind": "ENUM"
+  },
+  "RsaScopeTriggerMode": {
+   "kind": "ENUM"
+  },
+  "RsaTuningModuleType": {
+   "kind": "ENUM"
+  },
+  "RsaTuningParamSource": {
+   "kind": "ENUM"
+  },
+  "RsaTuningType": {
+   "kind": "ENUM"
   },
   "RuleCheck": {
    "fields": {
@@ -9056,7 +10239,8 @@
     "byId": "RuleCheckExecution",
     "byIds": "[RuleCheckExecution]!",
     "byReleaseId": "[RuleCheckExecution!]!",
-    "byReleaseIdAggregated": "RuleCheckAggregateExecution!"
+    "byReleaseIdAggregated": "RuleCheckAggregateExecution!",
+    "byReleaseIdCombinedErc": "DesignDataCombinedErcExecution!"
    },
    "kind": "OBJECT"
   },
@@ -9154,21 +10338,6 @@
     "ruleType": "String!",
     "variantId": "String",
     "variantName": "String"
-   },
-   "kind": "OBJECT"
-  },
-  "SchemaRegistryEntry": {
-   "fields": {
-    "cdmReleaseUrl": "String!",
-    "cdmVersion": "String!",
-    "description": "String!",
-    "isLatest": "Boolean!",
-    "isOnlySemantic": "Boolean!",
-    "isPullDeprecated": "Boolean!",
-    "isPushDeprecated": "Boolean!",
-    "migrationNotes": "String!",
-    "schemaVersion": "String!",
-    "status": "String!"
    },
    "kind": "OBJECT"
   },
@@ -9829,6 +10998,13 @@
    },
    "kind": "OBJECT"
   },
+  "SolSupportedGrid": {
+   "fields": {
+    "entityType": "String!",
+    "gridTemplate": "String!"
+   },
+   "kind": "OBJECT"
+  },
   "SolUnlinkItemFromSolutionInput": {
    "kind": "INPUT_OBJECT"
   },
@@ -9895,6 +11071,7 @@
     "refDesignIds": "[String!]!",
     "refDesigns": "[SupRefDesign!]!",
     "sourceUrl": "String",
+    "status": "SupEvalKitStatus!",
     "title": "String!",
     "updatedAt": "DateTime!",
     "updatedById": "String",
@@ -10003,9 +11180,6 @@
     "id": "ID"
    },
    "kind": "OBJECT"
-  },
-  "SupEvalKitCreateSoftwareProjectCompatibleEvalKitInput": {
-   "kind": "INPUT_OBJECT"
   },
   "SupEvalKitDeleteDevicesError": {
    "kind": "UNION",
@@ -10177,9 +11351,6 @@
    },
    "kind": "OBJECT"
   },
-  "SupEvalKitRemoveSoftwareProjectCompatibleEvalKitInput": {
-   "kind": "INPUT_OBJECT"
-  },
   "SupEvalKitSearchFilterInput": {
    "kind": "INPUT_OBJECT"
   },
@@ -10217,22 +11388,34 @@
    },
    "kind": "OBJECT"
   },
-  "SupEvalKitSoftwareProjectCompatibleEvalKitError": {
-   "kind": "UNION",
-   "possible_types": [
-    "SupEvalKitOperationFailedError"
-   ]
-  },
-  "SupEvalKitSoftwareProjectCompatibleEvalKitInput": {
-   "kind": "INPUT_OBJECT"
-  },
-  "SupEvalKitSoftwareProjectCompatibleEvalKitPayload": {
+  "SupEvalKitSoftwareProjectToolchain": {
    "fields": {
-    "errors": "[SupEvalKitSoftwareProjectCompatibleEvalKitError!]"
+    "name": "String!",
+    "supportedVersions": "[String!]!",
+    "toolchainId": "String!"
    },
    "kind": "OBJECT"
   },
-  "SupEvalKitSoftwareProjectCompatibleEvalKitProjectSourceInput": {
+  "SupEvalKitSoftwareProjectToolchainConnection": {
+   "fields": {
+    "edges": "[SupEvalKitSoftwareProjectToolchainEdge!]",
+    "nodes": "[SupEvalKitSoftwareProjectToolchain!]",
+    "pageInfo": "PageInfo!",
+    "totalCount": "Int!"
+   },
+   "kind": "OBJECT"
+  },
+  "SupEvalKitSoftwareProjectToolchainEdge": {
+   "fields": {
+    "cursor": "String!",
+    "node": "SupEvalKitSoftwareProjectToolchain!"
+   },
+   "kind": "OBJECT"
+  },
+  "SupEvalKitSoftwareProjectToolchainFilterInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupEvalKitSoftwareProjectToolchainSortInput": {
    "kind": "INPUT_OBJECT"
   },
   "SupEvalKitSortInput": {
@@ -10251,6 +11434,21 @@
   "SupEvalKitSortPreviewImagesPayload": {
    "fields": {
     "errors": "[SupEvalKitSortPreviewImagesError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "SupEvalKitStatus": {
+   "kind": "ENUM"
+  },
+  "SupEvalKitTaskStatus": {
+   "kind": "ENUM"
+  },
+  "SupEvalKitTaskStatusPayload": {
+   "fields": {
+    "createdAt": "DateTime!",
+    "id": "String!",
+    "status": "SupEvalKitTaskStatus!",
+    "updatedAt": "DateTime!"
    },
    "kind": "OBJECT"
   },
@@ -10287,8 +11485,54 @@
    },
    "kind": "OBJECT"
   },
-  "SupEvalKitUpdateSoftwareProjectCompatibleEvalKitInput": {
+  "SupEvalKitUpdateEvalKitStatusError": {
+   "kind": "UNION",
+   "possible_types": [
+    "SupEvalKitNotFoundError",
+    "SupEvalKitOperationFailedError"
+   ]
+  },
+  "SupEvalKitUpdateEvalKitStatusInput": {
    "kind": "INPUT_OBJECT"
+  },
+  "SupEvalKitUpdateEvalKitStatusPayload": {
+   "fields": {
+    "errors": "[SupEvalKitUpdateEvalKitStatusError!]"
+   },
+   "kind": "OBJECT"
+  },
+  "SupEvalKitUpsertCompatibleEvalKitProjectSourceInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupEvalKitUpsertCompatibleEvalKitProjectSourcesError": {
+   "kind": "UNION",
+   "possible_types": [
+    "SupEvalKitNotFoundError",
+    "SupEvalKitOperationFailedError"
+   ]
+  },
+  "SupEvalKitUpsertCompatibleEvalKitProjectSourcesInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupEvalKitUpsertCompatibleEvalKitProjectSourcesPayload": {
+   "fields": {
+    "errors": "[SupEvalKitUpsertCompatibleEvalKitProjectSourcesError!]",
+    "projectSources": "[SupEvalKitUpsertedCompatibleEvalKitProjectSource!]",
+    "success": "Boolean"
+   },
+   "kind": "OBJECT"
+  },
+  "SupEvalKitUpsertProjectSourceFileInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupEvalKitUpsertedCompatibleEvalKitProjectSource": {
+   "fields": {
+    "deduplicated": "Boolean!",
+    "projectSourceId": "String!",
+    "reference": "String!",
+    "taskId": "String"
+   },
+   "kind": "OBJECT"
   },
   "SupImage": {
    "fields": {
@@ -10662,12 +11906,26 @@
   },
   "SupSoftwareProjectEvalKitProjectSource": {
    "fields": {
+    "artifact": "SupSoftwareProjectEvalKitProjectSourceArtifact",
     "artifactVersion": "String",
     "configXmlUrl": "String!",
     "family": "SupSoftwareProjectEvalKitProjectSourceDeviceFamily",
     "framework": "SupSoftwareProjectEvalKitProjectSourceFramework",
+    "projectSourceId": "String!",
     "sourceUrl": "String!",
+    "toolchain": "SupEvalKitSoftwareProjectToolchain",
+    "toolchainVersion": "String",
     "type": "SupSoftwareProjectEvalKitProjectSourceType!",
+    "updatedAt": "DateTime!"
+   },
+   "kind": "OBJECT"
+  },
+  "SupSoftwareProjectEvalKitProjectSourceArtifact": {
+   "fields": {
+    "downloadUrl": "String!",
+    "fileName": "String!",
+    "fileSizeInBytes": "Long!",
+    "outputSdmUrl": "String!",
     "updatedAt": "DateTime!"
    },
    "kind": "OBJECT"
@@ -10942,6 +12200,8 @@
     "parameters": "[SupSolutionTemplateParameterBundle!]!",
     "previewImages": "[SupImage!]",
     "publisherId": "String!",
+    "refDesignIds": "[String!]!",
+    "refDesigns": "[SupRefDesign!]!",
     "releaseDate": "DateTime",
     "requirementTemplate": "String",
     "softwareProjectIds": "[ID!]!",
@@ -11353,6 +12613,23 @@
    },
    "kind": "OBJECT"
   },
+  "SupSolutionTemplatePatchRefDesignsError": {
+   "kind": "UNION",
+   "possible_types": [
+    "SupSolutionTemplateNotFoundError",
+    "SupSolutionTemplateOperationFailedError"
+   ]
+  },
+  "SupSolutionTemplatePatchRefDesignsInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupSolutionTemplatePatchRefDesignsPayload": {
+   "fields": {
+    "errors": "[SupSolutionTemplatePatchRefDesignsError!]",
+    "success": "Boolean"
+   },
+   "kind": "OBJECT"
+  },
   "SupSolutionTemplatePatchTagsError": {
    "kind": "UNION",
    "possible_types": [
@@ -11520,6 +12797,23 @@
    },
    "kind": "OBJECT"
   },
+  "SupSolutionTemplateSetRefDesignsError": {
+   "kind": "UNION",
+   "possible_types": [
+    "SupSolutionTemplateNotFoundError",
+    "SupSolutionTemplateOperationFailedError"
+   ]
+  },
+  "SupSolutionTemplateSetRefDesignsInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SupSolutionTemplateSetRefDesignsPayload": {
+   "fields": {
+    "errors": "[SupSolutionTemplateSetRefDesignsError!]",
+    "success": "Boolean"
+   },
+   "kind": "OBJECT"
+  },
   "SupSolutionTemplateSetTagsError": {
    "kind": "UNION",
    "possible_types": [
@@ -11644,6 +12938,7 @@
     "createdAt": "DateTime!",
     "createdBy": "DesWorkspaceUser!",
     "createdById": "ID!",
+    "description": "String!",
     "folderId": "String!",
     "id": "ID!",
     "isScaffolding": "Boolean!",
@@ -11723,6 +13018,15 @@
    },
    "kind": "OBJECT"
   },
+  "SysEsdPushSdmIfChangedInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SysEsdPushSdmIfChangedPayload": {
+   "fields": {
+    "sdmVersionId": "String!"
+   },
+   "kind": "OBJECT"
+  },
   "SysEsdSoftwareComponent": {
    "fields": {
     "id": "String!",
@@ -11794,10 +13098,19 @@
    },
    "kind": "OBJECT"
   },
+  "SysSdmBuildSystemModelFromSolutionInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SysSdmBuildSystemModelFromSolutionPayload": {
+   "fields": {
+    "sysSdmSystemDataModelContent": "SysSdmSystemDataModelContent"
+   },
+   "kind": "OBJECT"
+  },
   "SysSdmConnection": {
    "fields": {
     "endpoints": "[SysSdmEndpoint!]",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "parameters": "[SysSdmParameter!]"
    },
@@ -11815,7 +13128,7 @@
   "SysSdmDeviceModel": {
    "fields": {
     "boardName": "String",
-    "id": "String!",
+    "id": "ID!",
     "mpn": "String!",
     "peripherals": "[SysSdmPeripheral!]",
     "ports": "[SysSdmDmPort!]"
@@ -11827,7 +13140,7 @@
   },
   "SysSdmDmPeripheralConfiguration": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "parameters": "[SysSdmDmPeripheralParameter!]",
     "pinConfigs": "[SysSdmDmPeripheralPinConfig!]",
     "pinDependencyConfigs": "[SysSdmDmPeripheralPinDependencyConfig!]"
@@ -11836,7 +13149,7 @@
   },
   "SysSdmDmPeripheralInstance": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "interfaceType": "String",
     "modes": "[SysSdmDmPeripheralMode!]",
     "name": "String",
@@ -11886,7 +13199,7 @@
     "connections": "[SysSdmDmPortConnection!]",
     "description": "String",
     "functions": "[SysSdmDmPortFunction!]",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "pin": "String",
     "symbolicName": "String"
@@ -11896,7 +13209,7 @@
   "SysSdmDmPortConfiguration": {
    "fields": {
     "enumValues": "[SysSdmDmPortConfigurationEnumValue!]",
-    "id": "String!",
+    "id": "ID!",
     "name": "String"
    },
    "kind": "OBJECT"
@@ -11916,14 +13229,14 @@
   "SysSdmDmPortConfigurationEnumValue": {
    "fields": {
     "dependencies": "[SysSdmDmPortConfigurationDependency!]",
-    "id": "String!",
+    "id": "ID!",
     "name": "String"
    },
    "kind": "OBJECT"
   },
   "SysSdmDmPortConnection": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "name": "String"
    },
    "kind": "OBJECT"
@@ -11948,7 +13261,7 @@
   "SysSdmFunctionalBlock": {
    "fields": {
     "hardwareComponentIds": "[String!]",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "parameters": "[SysSdmParameter!]",
     "ports": "[SysSdmPort!]",
@@ -11960,7 +13273,7 @@
    "fields": {
     "connections": "[SysSdmConnection!]",
     "functionalBlocks": "[SysSdmFunctionalBlock!]",
-    "id": "String!",
+    "id": "ID!",
     "implementedBy": "String",
     "name": "String"
    },
@@ -11969,7 +13282,7 @@
   "SysSdmHardwareComponent": {
    "fields": {
     "deviceModelId": "String",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "parameters": "[SysSdmParameter!]",
     "sdmReferenceDesignator": "String!"
@@ -11980,7 +13293,7 @@
    "fields": {
     "functionalBlockIds": "[String!]",
     "hardwareComponents": "[SysSdmHardwareComponent!]",
-    "id": "String!",
+    "id": "ID!",
     "implementedBy": "String",
     "name": "String",
     "sdmReferenceDesignator": "String!"
@@ -11989,7 +13302,7 @@
   },
   "SysSdmParameter": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "value": "String!"
    },
@@ -11997,7 +13310,7 @@
   },
   "SysSdmPeripheral": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "instances": "[SysSdmDmPeripheralInstance!]",
     "name": "String"
    },
@@ -12006,7 +13319,7 @@
   "SysSdmPort": {
    "fields": {
     "hardwareComponentId": "String",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "parameters": "[SysSdmParameter!]",
     "peripheralInstanceId": "String",
@@ -12016,9 +13329,24 @@
    },
    "kind": "OBJECT"
   },
+  "SysSdmSchemaRegistryEntry": {
+   "fields": {
+    "cdmReleaseUrl": "String!",
+    "cdmVersion": "String!",
+    "description": "String!",
+    "isLatest": "Boolean!",
+    "isOnlySemantic": "Boolean!",
+    "isPullDeprecated": "Boolean!",
+    "isPushDeprecated": "Boolean!",
+    "migrationNotes": "String!",
+    "schemaVersion": "String!",
+    "status": "String!"
+   },
+   "kind": "OBJECT"
+  },
   "SysSdmSoftwareComponent": {
    "fields": {
-    "id": "String!",
+    "id": "ID!",
     "implementedBy": "[String!]",
     "libraryComponentId": "String",
     "name": "String",
@@ -12033,7 +13361,7 @@
   "SysSdmSoftwareModel": {
    "fields": {
     "deviceModelId": "String",
-    "id": "String!",
+    "id": "ID!",
     "implementedBy": "String",
     "name": "String",
     "sdmReferenceDesignator": "String!",
@@ -12055,11 +13383,27 @@
   "SysSdmSoftwareStackInstance": {
    "fields": {
     "dependencyIds": "[String!]!",
-    "id": "String!",
+    "id": "ID!",
     "name": "String",
     "parameters": "[SysSdmParameter!]",
     "peripheralInstanceId": "String",
     "specification": "SysSdmSoftwareSpecification!"
+   },
+   "kind": "OBJECT"
+  },
+  "SysSdmSyncSystemModelFromSolutionInput": {
+   "kind": "INPUT_OBJECT"
+  },
+  "SysSdmSyncSystemModelFromSolutionPayload": {
+   "fields": {
+    "sysSdmSystemModelVersion": "SysSdmSystemModelVersion"
+   },
+   "kind": "OBJECT"
+  },
+  "SysSdmSystemDataModelContent": {
+   "fields": {
+    "content": "String!",
+    "downloadUrl": "String!"
    },
    "kind": "OBJECT"
   },
@@ -12104,18 +13448,6 @@
    },
    "kind": "OBJECT"
   },
-  "TriggerEdge": {
-   "kind": "ENUM"
-  },
-  "TriggerMode": {
-   "kind": "ENUM"
-  },
-  "TuningModuleType": {
-   "kind": "ENUM"
-  },
-  "TuningType": {
-   "kind": "ENUM"
-  },
   "URL": {
    "kind": "SCALAR"
   },
@@ -12130,9 +13462,6 @@
     "uploadId": "String!"
    },
    "kind": "OBJECT"
-  },
-  "UuidOperationFilterInput": {
-   "kind": "INPUT_OBJECT"
   }
  }
 }
