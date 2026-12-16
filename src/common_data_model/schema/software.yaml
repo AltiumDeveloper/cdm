@@ -292,24 +292,24 @@ classes:
 
   ### Human interface devices: capacitive touch sensing (data model shared by Renesas)
 
-  sft_HumanInterfaceDeviceProject:
+  sft_HidProject:
     is_a: core_Activity
     in_subset: software
-    class_uri: sft:HumanInterfaceDeviceProject
+    class_uri: sft:HidProject
     title: Human Interface Device Project
     description: >-
       A human interface device (HID) project of a Renesas 365 solution: the setup of the capacitive touch inputs,
       such as buttons, sliders and wheels, of a device. It holds the touch configurations that set up and tune
       the capacitive touch sensing.
     annotations:
-      grid: grid:workspace:{workspace-id}:software:human-interface-device-project/{id}
+      grid: grid:workspace:{workspace-id}:software:hid-project/{id}
       maturity: EXPERIMENTAL
     mixins:
       - plt_SolutionItem
     attributes:
-      sft_HumanInterfaceDeviceProject_touchConfigurations:
+      sft_HidProject_touchConfigurations:
         is_a: core_hasPart
-        slot_uri: sft:HumanInterfaceDeviceProject_touchConfigurations
+        slot_uri: sft:HidProject_touchConfigurations
         alias: touchConfigurations
         title: touch configurations
         description: The touch configurations of the project.
