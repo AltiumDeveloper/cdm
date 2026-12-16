@@ -1,6 +1,6 @@
 #Ignore auto-generated files and folders
 project/
-examples/
+/examples/
 src/common_data_model/datamodel/
 
 schema.json
