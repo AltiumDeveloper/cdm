@@ -67,11 +67,18 @@ gen-esd-schema:
 		"SystemESDDocument" \
 		"ESD Compiled Model"
 
+gen-hid-schema:
+	python3 prune-schema.py \
+		"$(JSON_SCHEMA_PATH)" \
+		"$(JSON_SCHEMA_DIR)/hid_compiled_model.schema.json" \
+		"SftHidProject" \
+		"Human Interface Device Project"
+
 ###
 ### CI targets
 ###
 
-ci-generate: clean install gen-project gen-schema gen-sdm-schema gen-esd-schema
+ci-generate: clean install gen-project gen-schema gen-sdm-schema gen-esd-schema gen-hid-schema
 ci-test: lint test
 
 lint:
