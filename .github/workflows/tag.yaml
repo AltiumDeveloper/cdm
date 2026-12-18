@@ -43,3 +43,4 @@ jobs:
             project/jsonschema/common_data_model.schema.json
             project/jsonschema/system_data_model.schema.json
             project/jsonschema/esd_compiled_model.schema.json
+            project/jsonschema/hid_compiled_model.schema.json

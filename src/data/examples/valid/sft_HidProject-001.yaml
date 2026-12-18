@@ -1,7 +1,55 @@
-# Example for a valid human interface device project in a solution, with one touch configuration
+# Example for a valid human interface device project in a solution. Its one touch configuration has three buttons
+# sensed with self capacitance and a slider sensed with mutual capacitance, one tuning result and one monitoring log
+# (values are illustrative)
 ---
 id: grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:hid-project/2c4e6a8b-0d1f-4b3a-9c5e-7f8a9b0c1d2e
 partOfSolution:
   - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:platform:solution/9a8b7c6d-5e4f-4a3b-8c2d-1e0f9a8b7c6d
 touchConfigurations:
-  - grid:workspace:8d1c2e4f-0a5b-4c3d-9e7f-1a2b3c4d5e6f:software:touch-configuration/5b7e9c1a-3d2f-4e6a-8b0c-9d1e2f3a4b5c
+  - id: config1
+    presetNumber: 1
+    locked: false
+    touchInterfaces:
+      - {id: button1, type: button, pins: [{pinNumber: TS01, resistance: 560}]}
+      - {id: button2, type: button, pins: [{pinNumber: TS02, resistance: 560}]}
+      - {id: button3, type: button, pins: [{pinNumber: TS03, resistance: 560}]}
+      - id: slider
+        type: slider
+        pins:
+          - {pinNumber: TS04, resistance: 560}
+          - {pinNumber: TS05, resistance: 560}
+          - {pinNumber: TS06, resistance: 560}
+    groupConfigurations:
+      - {id: group1, touchInterfaces: [button1, button2, button3], sensingMethod: Self, enable1: true, enable2: false}
+      - {id: group2, touchInterfaces: [slider], sensingMethod: Mutual, enable1: true, enable2: true}
+    tuningResults:
+      - parameters:
+          - group: group1
+            touchInterface: button1
+            interfaceKind: button
+            parasiticCapacitance: 18.5
+            drivePulse: 2.0
+            threshold: 1500
+            offsetValue: 300
+            hysteresis: 75
+            measurementTime: 0.5
+            ctsuDiv: 1
+            ctsuSnum: 7
+            ctsuSo: 256
+            ctsuSdpa: 3
+    monitoringLogs:
+      - packets:
+          - timestamp: "2026-12-10T09:30:00Z"
+            header: Header
+            values:
+              - {name: Slider Threshold, value: 30}
+              - {name: Button1, value: 6000}
+              - {name: Button2, value: 10420}
+              - {name: Button3, value: 10420}
+          - timestamp: "2026-12-10T09:30:01Z"
+            header: Header
+            values:
+              - {name: Slider Threshold, value: 30}
+              - {name: Button1, value: 6000}
+              - {name: Button2, value: 10420}
+              - {name: Button3, value: 10420}

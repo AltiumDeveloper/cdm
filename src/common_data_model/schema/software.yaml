@@ -308,7 +308,6 @@ classes:
       - plt_SolutionItem
     attributes:
       sft_HidProject_touchConfigurations:
-        is_a: core_hasPart
         slot_uri: sft:HidProject_touchConfigurations
         alias: touchConfigurations
         title: touch configurations
@@ -316,21 +315,22 @@ classes:
         range: sft_TouchConfiguration
         multivalued: true
         required: false
+        inlined: true
+        inlined_as_list: true
 
   sft_TouchConfiguration:
-    is_a: core_Artifact
+    is_a: core_Resource
     in_subset: software
     class_uri: sft:TouchConfiguration
     title: Touch Configuration
     description: >-
-      The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the
-      pins they use, and the groups they are sensed in. Tuning results and monitoring logs are recorded against
-      it.
+      The capacitive touch setup of a device in a human interface device project: its touch interfaces (such as
+      buttons, sliders and wheels) with the pins they use, the groups they are sensed in, and the tuning results
+      and monitoring logs recorded for it.
     todos:
       - Confirm with Renesas what the preset number selects.
-    annotations:
-      grid: grid:workspace:{workspace-id}:software:touch-configuration/{id}
-      maturity: EXPERIMENTAL
+    slots:
+      - core_localId
     attributes:
       sft_TouchConfiguration_presetNumber:
         slot_uri: sft:TouchConfiguration_presetNumber
@@ -369,7 +369,6 @@ classes:
         inlined: true
         inlined_as_list: true
       sft_TouchConfiguration_tuningResults:
-        is_a: core_hasPart
         slot_uri: sft:TouchConfiguration_tuningResults
         alias: tuningResults
         title: tuning results
@@ -377,8 +376,9 @@ classes:
         range: sft_TouchTuningResult
         multivalued: true
         required: false
+        inlined: true
+        inlined_as_list: true
       sft_TouchConfiguration_monitoringLogs:
-        is_a: core_hasPart
         slot_uri: sft:TouchConfiguration_monitoringLogs
         alias: monitoringLogs
         title: monitoring logs
@@ -386,6 +386,8 @@ classes:
         range: sft_TouchMonitoringLog
         multivalued: true
         required: false
+        inlined: true
+        inlined_as_list: true
 
   sft_TouchInterface:
     is_a: core_Resource
@@ -492,16 +494,13 @@ classes:
         required: false
 
   sft_TouchTuningResult:
-    is_a: core_Artifact
+    is_a: core_Resource
     in_subset: software
     class_uri: sft:TouchTuningResult
     title: Touch Tuning Result
     description: >-
       The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces
       and groups.
-    annotations:
-      grid: grid:workspace:{workspace-id}:software:touch-tuning-result/{id}
-      maturity: EXPERIMENTAL
     attributes:
       sft_TouchTuningResult_parameters:
         slot_uri: sft:TouchTuningResult_parameters
@@ -650,16 +649,13 @@ classes:
         required: false
 
   sft_TouchMonitoringLog:
-    is_a: core_Artifact
+    is_a: core_Resource
     in_subset: software
     class_uri: sft:TouchMonitoringLog
     title: Touch Monitoring Log
     description: >-
       A record of the capacitive touch measurements a device reported while running a touch configuration, as a
       series of measurement packets over time.
-    annotations:
-      grid: grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}
-      maturity: EXPERIMENTAL
     attributes:
       sft_TouchMonitoringLog_packets:
         slot_uri: sft:TouchMonitoringLog_packets
