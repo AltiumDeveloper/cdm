@@ -4223,7 +4223,7 @@
   },
   "sft_TouchConfiguration": {
    "class_uri": "sft:TouchConfiguration",
-   "grid": "grid:workspace:{workspace-id}:software:touch-configuration/{id}",
+   "grid": null,
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
@@ -4337,7 +4337,7 @@
   },
   "sft_TouchMonitoringLog": {
    "class_uri": "sft:TouchMonitoringLog",
-   "grid": "grid:workspace:{workspace-id}:software:touch-monitoring-log/{id}",
+   "grid": null,
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],
@@ -4375,7 +4375,7 @@
   },
   "sft_TouchTuningResult": {
    "class_uri": "sft:TouchTuningResult",
-   "grid": "grid:workspace:{workspace-id}:software:touch-tuning-result/{id}",
+   "grid": null,
    "hub": {
     "ad_sdk": [],
     "ad_sdk_missing": [],

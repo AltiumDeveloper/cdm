@@ -1190,30 +1190,6 @@
   </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../classes/sft_TouchConfiguration/">
-<span class="md-ellipsis">
-    Touch Configuration
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../classes/sft_TouchMonitoringLog/">
-<span class="md-ellipsis">
-    Touch Monitoring Log
-    
-  </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="../../classes/sft_TouchTuningResult/">
-<span class="md-ellipsis">
-    Touch Tuning Result
-    
-  </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
@@ -1474,18 +1450,6 @@ context.</p>
 <td><a href="../../classes/sft_SoftwareRelease/">Software Release</a></td>
 <td>TBD</td>
 </tr>
-<tr>
-<td><a href="../../classes/sft_TouchConfiguration/">Touch Configuration</a></td>
-<td>The capacitive touch setup of a device: its touch interfaces (such as buttons, sliders and wheels) with the pins they use, and the groups they are sensed in. Tuning results and monitoring logs are recorded against it.</td>
-</tr>
-<tr>
-<td><a href="../../classes/sft_TouchMonitoringLog/">Touch Monitoring Log</a></td>
-<td>A record of the capacitive touch measurements a device reported while running a touch configuration, as a series of measurement packets over time.</td>
-</tr>
-<tr>
-<td><a href="../../classes/sft_TouchTuningResult/">Touch Tuning Result</a></td>
-<td>The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces and groups.</td>
-</tr>
 </tbody>
 </table>
 <h2 id="resources">Resources</h2>
@@ -1504,6 +1468,10 @@ context.</p>
 <tr>
 <td><a href="../../classes/sft_PinAssignmentModel/">Pin Assignment Model</a></td>
 <td>The set of pin assignments of a device, one part of its device configuration alongside ports, package information and peripherals.</td>
+</tr>
+<tr>
+<td><a href="../../classes/sft_TouchConfiguration/">Touch Configuration</a></td>
+<td>The capacitive touch setup of a device in a human interface device project: its touch interfaces (such as buttons, sliders and wheels) with the pins they use, the groups they are sensed in, and the tuning results and monitoring logs recorded for it.</td>
 </tr>
 <tr>
 <td><a href="../../classes/sft_TouchGroupConfiguration/">Touch Group Configuration</a></td>
@@ -1526,8 +1494,16 @@ context.</p>
 <td>One named value in a measurement packet, such as the measurement of a button or the threshold of a slider.</td>
 </tr>
 <tr>
+<td><a href="../../classes/sft_TouchMonitoringLog/">Touch Monitoring Log</a></td>
+<td>A record of the capacitive touch measurements a device reported while running a touch configuration, as a series of measurement packets over time.</td>
+</tr>
+<tr>
 <td><a href="../../classes/sft_TouchTuningParameters/">Touch Tuning Parameters</a></td>
 <td>The tuned sensing parameters of one touch interface in one group: detection settings (threshold, hysteresis and offset), parasitic capacitances, drive and measurement timing, and the settings of the device's capacitive touch sensing unit (CTSU).</td>
+</tr>
+<tr>
+<td><a href="../../classes/sft_TouchTuningResult/">Touch Tuning Result</a></td>
+<td>The outcome of tuning a touch configuration: the sensing parameters determined for its touch interfaces and groups.</td>
 </tr>
 </tbody>
 </table>

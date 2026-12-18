@@ -19,6 +19,6 @@ A human interface device (HID) project of a Renesas 365 solution: the setup of t
 
 | Field | Range | Cardinality | Description | Relation | Inherited from |
 | --- | --- | --- | --- | --- | --- |
-| touchConfigurations | [sft_TouchConfiguration](sft_TouchConfiguration.md) | * | The touch configurations of the project. | core_hasPart |  |
+| touchConfigurations | [sft_TouchConfiguration](sft_TouchConfiguration.md) | * | The touch configurations of the project. |  |  |
 | partOfSolution | [plt_Solution](plt_Solution.md) | * |  | core_partOf | [plt_SolutionItem](plt_SolutionItem.md) |
 | id | GRID | 1 | Globally unique identifier across the whole platform. |  | [core_Entity](core_Entity.md) |
